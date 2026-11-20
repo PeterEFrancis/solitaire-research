@@ -22,6 +22,7 @@ GUIDE = ROOT / "original/strategy-guide.md"
 SECTIONS = ROOT / "original/guide-sections"
 sys.path.insert(0, str(ROOT / "original"))
 from solitaire.player import PARAMETER_NAMES  # noqa: E402
+from progress_guide import progress_section  # noqa: E402
 
 START = "<!-- BEGIN GENERATED VARIANT STUDY -->"
 END = "<!-- END GENERATED VARIANT STUDY -->"
@@ -464,6 +465,8 @@ def expanded_report(records, prefix, earnings=None):
             "for foundation count, breaking ties by wins and moves. Return intervals use a normal approximation and the recorded foundation "
             "totals and squared totals. They describe the fixed policy and shuffle model, without guaranteeing profit."
         ),
+        progress_section(RESULTS, PROFILES, table) if prefix == "variant-study" else
+        "## Progress and winning {#progress-and-winning}\n\nProgress curves use the frozen full confirmation sample.",
         "## Training, confirmation, and computation limits {#search-confirmation-and-computation-limits}\n\n" + (
             f"Training used {options['train_deals']:,} common deals (seed {seeds['train']}), rule-sensitive starting points, a coordinate sweep, "
             f"and {options['mutations']} sparse mutation proposals per family. The training record contains {min(training_counts):,}–{max(training_counts):,} "

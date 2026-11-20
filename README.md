@@ -6,6 +6,8 @@ Experiments in Klondike strategy, trained computer players, and exact solvabilit
 
 For Vegas, the guide reports the **distribution of net earnings**, using $5 per foundation card less a $52 entry cost. The payout-focused full-information model averaged −$5.73 per deal over 250,000 held-out deals, with a −$17 median and a 25.73% chance of profit. The [complete payout distributions](original/brute_force/results/vegas-earnings.json) cover six frozen policies; these are measured computer outcomes, not established human results.
 
+The [progress graphs and logistic fits](https://peterefrancis.com/solitaire-research/#progress-and-winning) cover all five variants. They show eventual win rates among attempts reaching each foundation-card or observed-card threshold. Their [complete data](original/brute_force/results/progress-study.json) counts each deal once per threshold and distinguishes observed cards from the full-information player's ability to peek.
+
 - [Klondike engine and research](original/README.md)
 - [Exact solvability experiments](original/brute_force/README.md)
 - [One-color solitaire research](one-color/README.md)
@@ -36,5 +38,14 @@ Run `python3 -m unittest discover` separately in `original/` and `one-color/`. S
 From `original/`, `python3 -m brute_force.verify_variant_study` independently checks saved outcomes, confidence intervals, paired comparisons, portfolio aggregation, and provenance. Rebuilt executables can differ by platform; use its optional `--binary` argument only to verify the exact recorded study executable.
 
 From `original/`, `python3 -m brute_force.vegas_earnings --check` verifies the earnings report against the saved outcomes. Omit `--check` to regenerate its JSON. The chart can be regenerated from the repository root with `python3 scripts/plot_vegas_earnings.py`; only this plotting step requires the optional `matplotlib` package.
+
+From `original/`, `python3 -m brute_force.progress_study --check` verifies all progress curves against retained per-deal observations and original confirmation outcomes. To recollect observations, build an isolated instrumented executable and replay the frozen deals:
+
+```sh
+python3 -m brute_force.progress_native --output /tmp/solitaire-progress
+python3 -m brute_force.progress_study --collect --binary /tmp/solitaire-progress
+```
+
+Collection requires byte-for-byte agreement with all original wins and foundation counts. The frozen native source is preserved. From the repository root, `python3 scripts/plot_progress.py` regenerates the PNG/SVG progress figures with Matplotlib; `python3 scripts/fit_progress.py` refits and plots descriptive logistic curves with SciPy and Matplotlib. Its `--check` mode verifies the saved fit arithmetic using only the standard library.
 
 The Pages site renders `docs/index.md`, generated from the canonical guide with `python3 scripts/build_pages.py`. GitHub checks that the page remains synchronized.

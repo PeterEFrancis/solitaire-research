@@ -32,6 +32,11 @@ jobs:
       - name: Verify Vegas earnings distribution
         working-directory: original
         run: python3 -m brute_force.vegas_earnings --check
+      - name: Verify progress curves for all variants
+        working-directory: original
+        run: python3 -m brute_force.progress_study --check
+      - name: Verify descriptive logistic fits
+        run: python3 scripts/fit_progress.py --check
       - name: Verify last-hole preservation experiment
         working-directory: original
         run: python3 -m brute_force.verify_hole_rule_study

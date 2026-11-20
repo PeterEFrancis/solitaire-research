@@ -1,0 +1,476 @@
+{
+  "complete": true,
+  "schema_version": 1,
+  "variants": {
+    "draw1_limited": {
+      "binary_sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03",
+      "build_manifest": {
+        "binary": {
+          "path": "/private/tmp/solitaire-progress-native",
+          "sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03"
+        },
+        "builder": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/progress_native.py",
+          "sha256": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc"
+        },
+        "compile_command": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/private/tmp/solitaire-progress-native.cpp",
+          "-o",
+          "/private/tmp/solitaire-progress-native"
+        ],
+        "compiler": {
+          "command": [
+            "/usr/bin/clang++"
+          ],
+          "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+          "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+          "version_sha256": "a50da2c51d2c1680bcbc7bde95e5d8e4c7c62991beaed0edb8855357e6c7663e"
+        },
+        "experiment": "Cumulative observed-card telemetry",
+        "flags": [
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+        ],
+        "generated_source": {
+          "path": "/private/tmp/solitaire-progress-native.cpp",
+          "sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3"
+        },
+        "measurement": "cumulative distinct identities observed in face-up tableau, foundations, or waste top; terminal count equals maximum observed count",
+        "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+        "restriction": "Observed output requires model-only benchmarks without stock-order/reserve modes; no change to play.",
+        "schema_version": 1,
+        "source": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/native_solver.cpp",
+          "sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a"
+        }
+      },
+      "collected_at_utc": "2026-11-20T22:30:58.481064+00:00",
+      "complete": true,
+      "config": {
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": 3,
+        "n": 13,
+        "t": 7
+      },
+      "cutoffs": 0,
+      "max_steps": 1000,
+      "model_steps": 31448179,
+      "native_elapsed_seconds": 56.5909,
+      "native_source_sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+      "observation_definition": "Cumulative distinct identities actually exposed: initial face-up tableau, later tableau reveals, foundations, and each waste top. Draw-three packet interiors are not counted until exposed. Memory persists through recycling and burial; model peeking and deductions are excluded.",
+      "observed_file": "variant-study-outcomes/draw1_limited.full.observed.u8.gz",
+      "observed_sha256": "0bc56b37860e1c60e20eef130495584d011d14bd7658364baba19fbff5b1acc6",
+      "observed_source_sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3",
+      "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+      "policy": "full",
+      "replay_matches_every_original_win_and_foundation_count": true,
+      "sample_size": 250000,
+      "schema_version": 1,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "foundations_file": "variant-study-outcomes/draw1_limited.full.foundations.u8.gz",
+        "foundations_sha256": "0468e8744d2b26161442c2c47a6d1e772f0b90c77f4ce8e0c81589c1a1a00974",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/draw1_limited.full.wins.u8.gz",
+        "wins_sha256": "7cefe8977a2e86bf41ced357fa432a7bd3b7637ae27c2bca5f335e33c37fd720"
+      },
+      "test_seed": 2026092699,
+      "threads": 8,
+      "variant": "draw1_limited"
+    },
+    "draw1_unlimited": {
+      "binary_sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03",
+      "build_manifest": {
+        "binary": {
+          "path": "/private/tmp/solitaire-progress-native",
+          "sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03"
+        },
+        "builder": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/progress_native.py",
+          "sha256": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc"
+        },
+        "compile_command": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/private/tmp/solitaire-progress-native.cpp",
+          "-o",
+          "/private/tmp/solitaire-progress-native"
+        ],
+        "compiler": {
+          "command": [
+            "/usr/bin/clang++"
+          ],
+          "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+          "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+          "version_sha256": "a50da2c51d2c1680bcbc7bde95e5d8e4c7c62991beaed0edb8855357e6c7663e"
+        },
+        "experiment": "Cumulative observed-card telemetry",
+        "flags": [
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+        ],
+        "generated_source": {
+          "path": "/private/tmp/solitaire-progress-native.cpp",
+          "sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3"
+        },
+        "measurement": "cumulative distinct identities observed in face-up tableau, foundations, or waste top; terminal count equals maximum observed count",
+        "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+        "restriction": "Observed output requires model-only benchmarks without stock-order/reserve modes; no change to play.",
+        "schema_version": 1,
+        "source": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/native_solver.cpp",
+          "sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a"
+        }
+      },
+      "collected_at_utc": "2026-11-20T22:32:28.548207+00:00",
+      "complete": true,
+      "config": {
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "cutoffs": 0,
+      "max_steps": 1000,
+      "model_steps": 39485201,
+      "native_elapsed_seconds": 89.3508,
+      "native_source_sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+      "observation_definition": "Cumulative distinct identities actually exposed: initial face-up tableau, later tableau reveals, foundations, and each waste top. Draw-three packet interiors are not counted until exposed. Memory persists through recycling and burial; model peeking and deductions are excluded.",
+      "observed_file": "variant-study-outcomes/draw1_unlimited.full.observed.u8.gz",
+      "observed_sha256": "102c9ca9c2680791a30c80ffd9e5c3f76f95185308c8f00ef59ae940c518b61f",
+      "observed_source_sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3",
+      "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+      "policy": "full",
+      "replay_matches_every_original_win_and_foundation_count": true,
+      "sample_size": 250000,
+      "schema_version": 1,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "foundations_file": "variant-study-outcomes/draw1_unlimited.full.foundations.u8.gz",
+        "foundations_sha256": "ab853234bd6755f603efab89d1be566126aa4059f82d8d534fbf851615dfc135",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/draw1_unlimited.full.wins.u8.gz",
+        "wins_sha256": "87ed93151b2bdfe06331ec57eb286e199b508feab8d2b5aba46f64f93553ca8d"
+      },
+      "test_seed": 2026092699,
+      "threads": 8,
+      "variant": "draw1_unlimited"
+    },
+    "draw3_limited": {
+      "binary_sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03",
+      "build_manifest": {
+        "binary": {
+          "path": "/private/tmp/solitaire-progress-native",
+          "sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03"
+        },
+        "builder": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/progress_native.py",
+          "sha256": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc"
+        },
+        "compile_command": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/private/tmp/solitaire-progress-native.cpp",
+          "-o",
+          "/private/tmp/solitaire-progress-native"
+        ],
+        "compiler": {
+          "command": [
+            "/usr/bin/clang++"
+          ],
+          "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+          "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+          "version_sha256": "a50da2c51d2c1680bcbc7bde95e5d8e4c7c62991beaed0edb8855357e6c7663e"
+        },
+        "experiment": "Cumulative observed-card telemetry",
+        "flags": [
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+        ],
+        "generated_source": {
+          "path": "/private/tmp/solitaire-progress-native.cpp",
+          "sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3"
+        },
+        "measurement": "cumulative distinct identities observed in face-up tableau, foundations, or waste top; terminal count equals maximum observed count",
+        "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+        "restriction": "Observed output requires model-only benchmarks without stock-order/reserve modes; no change to play.",
+        "schema_version": 1,
+        "source": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/native_solver.cpp",
+          "sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a"
+        }
+      },
+      "collected_at_utc": "2026-11-20T22:33:01.783990+00:00",
+      "complete": true,
+      "config": {
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 3,
+        "k": 2,
+        "max_recycles": 3,
+        "n": 13,
+        "t": 7
+      },
+      "cutoffs": 0,
+      "max_steps": 1000,
+      "model_steps": 19179773,
+      "native_elapsed_seconds": 32.9692,
+      "native_source_sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+      "observation_definition": "Cumulative distinct identities actually exposed: initial face-up tableau, later tableau reveals, foundations, and each waste top. Draw-three packet interiors are not counted until exposed. Memory persists through recycling and burial; model peeking and deductions are excluded.",
+      "observed_file": "variant-study-outcomes/draw3_limited.full.observed.u8.gz",
+      "observed_sha256": "9f1b7e987312319383ce665a0f4fcba2b9fe182be6db496efbdcaa8b46198fc3",
+      "observed_source_sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3",
+      "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+      "policy": "full",
+      "replay_matches_every_original_win_and_foundation_count": true,
+      "sample_size": 250000,
+      "schema_version": 1,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "foundations_file": "variant-study-outcomes/draw3_limited.full.foundations.u8.gz",
+        "foundations_sha256": "232fbf68f6adb185bc108998a194773b4419fc4fe21f5efe2e8e1eb89e53a61a",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/draw3_limited.full.wins.u8.gz",
+        "wins_sha256": "a2983ed0c834256ecce7e658b499584acba5ef467195b024366dd19c5e97b178"
+      },
+      "test_seed": 2026092699,
+      "threads": 8,
+      "variant": "draw3_limited"
+    },
+    "draw3_unlimited": {
+      "binary_sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03",
+      "build_manifest": {
+        "binary": {
+          "path": "/private/tmp/solitaire-progress-native",
+          "sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03"
+        },
+        "builder": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/progress_native.py",
+          "sha256": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc"
+        },
+        "compile_command": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/private/tmp/solitaire-progress-native.cpp",
+          "-o",
+          "/private/tmp/solitaire-progress-native"
+        ],
+        "compiler": {
+          "command": [
+            "/usr/bin/clang++"
+          ],
+          "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+          "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+          "version_sha256": "a50da2c51d2c1680bcbc7bde95e5d8e4c7c62991beaed0edb8855357e6c7663e"
+        },
+        "experiment": "Cumulative observed-card telemetry",
+        "flags": [
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+        ],
+        "generated_source": {
+          "path": "/private/tmp/solitaire-progress-native.cpp",
+          "sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3"
+        },
+        "measurement": "cumulative distinct identities observed in face-up tableau, foundations, or waste top; terminal count equals maximum observed count",
+        "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+        "restriction": "Observed output requires model-only benchmarks without stock-order/reserve modes; no change to play.",
+        "schema_version": 1,
+        "source": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/native_solver.cpp",
+          "sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a"
+        }
+      },
+      "collected_at_utc": "2026-11-20T22:34:05.745624+00:00",
+      "complete": true,
+      "config": {
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 3,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "cutoffs": 0,
+      "max_steps": 1000,
+      "model_steps": 21057916,
+      "native_elapsed_seconds": 63.6321,
+      "native_source_sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+      "observation_definition": "Cumulative distinct identities actually exposed: initial face-up tableau, later tableau reveals, foundations, and each waste top. Draw-three packet interiors are not counted until exposed. Memory persists through recycling and burial; model peeking and deductions are excluded.",
+      "observed_file": "variant-study-outcomes/draw3_unlimited.full.observed.u8.gz",
+      "observed_sha256": "4b654199c7e988e01a9cd4577d83c2912ea051aaa047475e441b083403b56bd6",
+      "observed_source_sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3",
+      "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+      "policy": "full",
+      "replay_matches_every_original_win_and_foundation_count": true,
+      "sample_size": 250000,
+      "schema_version": 1,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "foundations_file": "variant-study-outcomes/draw3_unlimited.full.foundations.u8.gz",
+        "foundations_sha256": "6b85bd97e70ff81cbf767c6b979d6acba77bfa9e190ae4bc821124cf37b87435",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/draw3_unlimited.full.wins.u8.gz",
+        "wins_sha256": "0bcba5330c5c61ea20b5f1e46407518adc9acc05d992f4692e077120896516c5"
+      },
+      "test_seed": 2026092699,
+      "threads": 8,
+      "variant": "draw3_unlimited"
+    },
+    "vegas": {
+      "binary_sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03",
+      "build_manifest": {
+        "binary": {
+          "path": "/private/tmp/solitaire-progress-native",
+          "sha256": "0c56aa18708faacedbd1d57dac716231cf60110b0c0eff5382bc03b6676a5d03"
+        },
+        "builder": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/progress_native.py",
+          "sha256": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc"
+        },
+        "compile_command": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/private/tmp/solitaire-progress-native.cpp",
+          "-o",
+          "/private/tmp/solitaire-progress-native"
+        ],
+        "compiler": {
+          "command": [
+            "/usr/bin/clang++"
+          ],
+          "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+          "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+          "version_sha256": "a50da2c51d2c1680bcbc7bde95e5d8e4c7c62991beaed0edb8855357e6c7663e"
+        },
+        "experiment": "Cumulative observed-card telemetry",
+        "flags": [
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+        ],
+        "generated_source": {
+          "path": "/private/tmp/solitaire-progress-native.cpp",
+          "sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3"
+        },
+        "measurement": "cumulative distinct identities observed in face-up tableau, foundations, or waste top; terminal count equals maximum observed count",
+        "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+        "restriction": "Observed output requires model-only benchmarks without stock-order/reserve modes; no change to play.",
+        "schema_version": 1,
+        "source": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/native_solver.cpp",
+          "sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a"
+        }
+      },
+      "collected_at_utc": "2026-11-20T22:34:29.079951+00:00",
+      "complete": true,
+      "config": {
+        "allow_tableau_stack_splitting": false,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": 0,
+        "n": 13,
+        "t": 7
+      },
+      "cutoffs": 0,
+      "max_steps": 1000,
+      "model_steps": 13134471,
+      "native_elapsed_seconds": 22.8742,
+      "native_source_sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+      "observation_definition": "Cumulative distinct identities actually exposed: initial face-up tableau, later tableau reveals, foundations, and each waste top. Draw-three packet interiors are not counted until exposed. Memory persists through recycling and burial; model peeking and deductions are excluded.",
+      "observed_file": "variant-study-outcomes/vegas.profit.observed.u8.gz",
+      "observed_sha256": "b930546c2ee574be242ef85b2257901f4bd38e50f547e7129052bc5372c38cfa",
+      "observed_source_sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3",
+      "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+      "policy": "profit",
+      "replay_matches_every_original_win_and_foundation_count": true,
+      "sample_size": 250000,
+      "schema_version": 1,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "foundations_file": "variant-study-outcomes/vegas.profit.foundations.u8.gz",
+        "foundations_sha256": "f1aa20c414e6d7d94e6f035e7f2da3e95b8db09f0b19b257654800988aacf4f5",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/vegas.profit.wins.u8.gz",
+        "wins_sha256": "04a74642281d26bd637aa9f05f1683f70810480131abc5fd5f2cf78729de5eff"
+      },
+      "test_seed": 2026092699,
+      "threads": 8,
+      "variant": "vegas"
+    }
+  }
+}

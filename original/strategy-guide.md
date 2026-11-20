@@ -229,6 +229,111 @@ python3 -m brute_force.vegas_earnings --check
 
 To regenerate the chart with the [plotting script](../scripts/plot_vegas_earnings.py), run `python3 scripts/plot_vegas_earnings.py` from the repository root with the optional Matplotlib dependency installed.
 
+## Progress, winning chances, and logistic fits {#progress-and-winning}
+
+This section covers **all five variants**, using the same selected single-attempt players as the main results: the win-focused player for draw one and draw three, and the payout-focused player for Vegas. Each uses 250,000 held-out deals. We replayed the frozen policies to record observations, requiring an exact match to every original win/loss and final foundation count, plus aggregate moves and cutoffs. No player was retuned.
+
+At a threshold x, each graph asks: **among attempts that reached at least x cards, what fraction eventually won?** Each deal counts once per threshold, regardless of how long it stayed there. These are fixed-policy continuation rates; they do not determine whether a different continuation could win.
+
+> **Conditional win rate = winning attempts reaching x ÷ all attempts reaching x.**
+
+The left graph counts foundation cards. The right counts **distinct cards actually observed**: the initial seven face-up tableau cards, later tableau reveals, and each exposed waste top. Previously seen cards remain counted through burial and recycling, and cards in foundations remain counted. In draw three, the other cards in a newly drawn packet are not counted until individually exposed. This assumes perfect memory and excludes deductions about unseen identities and the model's ability to peek. It measures what has been exposed during the attempt, even though the computer policy itself has access to hidden identities.
+
+All these games forbid foundation returns, so foundation counts never decrease. Cumulative observed counts never decrease either. The maximum reached can therefore be read from the final count. At 52 foundation cards the game is already won; observing all 52 cards is a different milestone.
+
+| Variant | Before play | Reached 20 foundations | Reached 30 foundations | Observed all 52 |
+|:--|:--|:--|:--|:--|
+| Draw one / four passes | 54.36% | 93.14% | 98.86% | 99.81% |
+| Draw one / unlimited | 56.00% | 93.95% | 98.97% | 100.00% |
+| Draw three / four passes | 10.95% | 76.40% | 94.42% | 96.55% |
+| Draw three / unlimited | 16.59% | 84.72% | 97.06% | 98.07% |
+| Vegas / one pass | 2.85% | 50.66% | 92.24% | 60.76% |
+
+**These are conditional comparisons, not causal effects.** Every winner reaches every threshold, so the numerator stays fixed while the qualifying group shrinks. Both empirical curves must be nondecreasing by construction. The curves are not human win rates or optimal-play probabilities. Shading shows pointwise 95% Wilson intervals for the empirical proportions; overlapping thresholds do not provide independent observations or simultaneous bands.
+
+### Reading the logistic fits {#progress-logistic-models}
+
+We fit two simple descriptive families separately to each curve, then display the one with smaller unweighted root-mean-square error (RMSE). Both estimate two coefficients, **b** and **m**:
+
+> **p(x) ≈ c + (1 − c) / (1 + exp[−b(x − m)]).**
+
+For an **ordinary logistic**, c=0. For a **baseline-adjusted logistic**, c is fixed at that player's overall win rate. It is a lower asymptote, not a constraint that the fitted curve exactly match the first empirical point.
+
+**m** is the card count halfway between the curve's asymptotes: its fitted probability is (1+c)/2. It means a 50% chance only when c=0. **b** controls steepness. In the ordinary model, each additional card multiplies the conditional odds by exp(b), and the odds double over ln(2)/b cards. With a nonzero floor, that interpretation applies to the rescaled probability q=(p−c)/(1−c), not to the actual win odds.
+
+The tables give the fitted probability at m in parentheses. Any midpoint outside the measured card-count range is an extrapolation, not a milestone reached during play.
+
+We fit foundation thresholds 0–51, excluding 52 because it is already a win, and observed thresholds 7–52. RMSE and maximum errors below are in **percentage points**. The fits and family choice describe these same data; they have not been independently validated. We do not report coefficient p-values or standard errors that would incorrectly treat the thresholds as independent trials. The exact empirical probabilities remain the primary results.
+
+### Draw one / four passes {#progress-draw1-limited}
+
+![Draw one / four passes: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/draw1_limited-progress-logistic.png)
+
+| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
+|:--|:--|:--|:--|:--|:--|:--|
+| Foundation cards | Baseline-adjusted | 54.3632% | 0.26636 | 12.53 (77.2%) | 1.075 | 2.427 |
+| Observed cards | Baseline-adjusted | 54.3632% | 0.38367 | 44.67 (77.2%) | 1.041 | 3.474 |
+
+Of **136,160 attempts** that observed all 52 cards, **135,908 eventually won (99.81%)**. [Empirical curves without fits](brute_force/results/draw1_limited-progress.png) · [Download fitted-curve SVG](brute_force/results/draw1_limited-progress-logistic.svg).
+
+### Draw one / unlimited {#progress-draw1-unlimited}
+
+![Draw one / unlimited: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/draw1_unlimited-progress-logistic.png)
+
+| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
+|:--|:--|:--|:--|:--|:--|:--|
+| Foundation cards | Baseline-adjusted | 56.0012% | 0.26489 | 11.92 (78.0%) | 1.083 | 2.567 |
+| Observed cards | Baseline-adjusted | 56.0012% | 0.37002 | 44.05 (78.0%) | 1.038 | 3.625 |
+
+Of **140,003 attempts** that observed all 52 cards, **140,003 eventually won (100.00%)**. [Empirical curves without fits](brute_force/results/draw1_unlimited-progress.png) · [Download fitted-curve SVG](brute_force/results/draw1_unlimited-progress-logistic.svg).
+
+### Draw three / four passes {#progress-draw3-limited}
+
+![Draw three / four passes: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/draw3_limited-progress-logistic.png)
+
+| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
+|:--|:--|:--|:--|:--|:--|:--|
+| Foundation cards | Ordinary | 0.0000% | 0.17968 | 13.60 (50.0%) | 0.713 | 2.951 |
+| Observed cards | Baseline-adjusted | 10.9476% | 0.28504 | 46.08 (55.5%) | 2.717 | 10.442 |
+
+Of **28,348 attempts** that observed all 52 cards, **27,369 eventually won (96.55%)**. **The observed-card logistic underestimates the final point by 10.44 percentage points**; it misses part of the sharp final increase. Use the empirical rate for this milestone. [Empirical curves without fits](brute_force/results/draw3_limited-progress.png) · [Download fitted-curve SVG](brute_force/results/draw3_limited-progress-logistic.svg).
+
+### Draw three / unlimited {#progress-draw3-unlimited}
+
+![Draw three / unlimited: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/draw3_unlimited-progress-logistic.png)
+
+| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
+|:--|:--|:--|:--|:--|:--|:--|
+| Foundation cards | Ordinary | 0.0000% | 0.18294 | 10.83 (50.0%) | 0.943 | 4.477 |
+| Observed cards | Baseline-adjusted | 16.5932% | 0.26380 | 44.69 (58.3%) | 2.597 | 8.662 |
+
+Of **42,300 attempts** that observed all 52 cards, **41,483 eventually won (98.07%)**. **The observed-card logistic underestimates the final point by 8.66 percentage points**; it misses part of the sharp final increase. Use the empirical rate for this milestone. [Empirical curves without fits](brute_force/results/draw3_unlimited-progress.png) · [Download fitted-curve SVG](brute_force/results/draw3_unlimited-progress-logistic.svg).
+
+### Vegas / one pass {#progress-vegas}
+
+![Vegas / one pass: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/vegas-progress-logistic.png)
+
+| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
+|:--|:--|:--|:--|:--|:--|:--|
+| Foundation cards | Ordinary | 0.0000% | 0.23487 | 19.86 (50.0%) | 0.635 | 1.920 |
+| Observed cards | Baseline-adjusted | 2.8536% | 0.45045 | 51.52 (51.4%) | 1.121 | 4.045 |
+
+Of **11,742 attempts** that observed all 52 cards, **7,134 eventually won (60.76%)**. [Empirical curves without fits](brute_force/results/vegas-progress.png) · [Download fitted-curve SVG](brute_force/results/vegas-progress-logistic.svg).
+
+### Why the Vegas foundation curve looks logistic {#why-logistic}
+
+The ordinary fit is **p(k) ≈ 1 / (1 + exp[−0.23487(k − 19.86)])**. A memorable approximation is **p(k) ≈ 1 / (1 + 2^((20 − k)/3))**: about 50% at 20 foundation cards, with conditional odds doubling roughly every three additional cards. Its coefficients summarize this policy's attempts; they are not universal constants of Klondike.
+
+There is a direct mathematical interpretation. Let W be the number of wins and L(k) the number of losing attempts that reached at least k foundations. Then **p(k)=W/(W+L(k))**, so **p(k)/(1−p(k))=W/L(k)**. If the remaining group of losing attempts shrinks approximately exponentially with k, the odds grow approximately exponentially and p(k) looks logistic. This is an empirical explanation in terms of the distribution of failed attempts, not a proof that one extra foundation card causes a fixed benefit.
+
+For this fit, RMSE is 0.635 percentage points and maximum error is 1.920 points. The main discrepancy is near the start; a logistic also approaches 100% asymptotically, while reaching 52 foundations is an exact win. In Vegas, observing all cards can leave one-pass waste access blocked, so the observed-card curve need not approach 100% over the physically possible range. Do not extrapolate either fit beyond its card-count domain.
+
+### Data and reproduction
+
+The [complete progress data](brute_force/results/progress-study.json) includes every threshold's denominator, win count, probability, and interval. The [fit records](brute_force/results/progress-logistic.json) retain both descriptive families and their errors. [Replay provenance](brute_force/results/progress-study.collection.json) binds observations to the frozen study and an isolated recording build; the original engine source is preserved.
+
+From `original/`, verify with `python3 -m brute_force.progress_study --check`. From the repository root, verify fit arithmetic with `python3 scripts/fit_progress.py --check`. Generate empirical figures with `python3 scripts/plot_progress.py` (Matplotlib), or refit and render fitted figures with `python3 scripts/fit_progress.py` (SciPy and Matplotlib).
+
 ## Training, confirmation, and computation limits {#search-confirmation-and-computation-limits}
 
 Training used 5,000 common deals (seed 2026092601), rule-sensitive starting points, a coordinate sweep, and 24 sparse mutation proposals per family. The training record contains 231–340 distinct candidate evaluations per variant across its families. Up to 4 leading candidates plus the family's starting policy were evaluated on 50,000 different deals (seed 2026092602). Validation selected the single policies. Complete wins were primary, except for the Vegas foundation objective.
