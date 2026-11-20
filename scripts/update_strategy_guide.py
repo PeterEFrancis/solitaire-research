@@ -407,6 +407,7 @@ def expanded_report(records, prefix, earnings=None):
             "design or implementation. A failed attempt does not prove that the deal is unsolvable.\n\n"
             "The test deals were held out from training and model selection; “independent” does not mean an external replication. "
             "Cross-rule comparisons also change selected weights, so they do not isolate the effect of a single rule. "
+            "The [published winnability estimates](#published-results) put these policy win rates in context. "
             "The [earlier-research comparison](#earlier-research) explains why other published win rates need matching rules and methods."
         ),
         "## A scorecard for each rule\n\n" + (
@@ -450,6 +451,8 @@ def expanded_report(records, prefix, earnings=None):
             "The eight-feature scorecards therefore omit all three waste-history features in every variant. The headline computer players "
             "can inspect hidden identities through successor scoring; their rates are not established human-performance rates."
         ),
+        explanation("published-results.md") if prefix == "variant-study" else
+        "## Published winnability results {#published-results}\n\nPolicy win rates and full-information solvability are different quantities.",
         explanation("earlier-research.md") if prefix == "variant-study" else
         "## Earlier research {#earlier-research}\n\nComparisons require matching rules, information, action representation, and stopping conditions.",
         vegas_earnings_section(earnings, frozen) if earnings is not None else "## The Vegas objective: cards returned, not only complete wins\n\n" + (
