@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the rule-variant report from completed, frozen experiment records.
 
-The original report remains below a marked historical heading. Generation is
-idempotent and refuses incomplete or inconsistent inputs. To inspect the small
+The page presents the selected single-attempt players and readable explanations.
+Generation refuses incomplete or inconsistent inputs. To inspect the small
 smoke study without changing the guide:
 
     python3 scripts/update_strategy_guide.py --prefix variant-smoke --output /tmp/guide-smoke.md
@@ -19,6 +19,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "original/brute_force/results"
 GUIDE = ROOT / "original/strategy-guide.md"
+SECTIONS = ROOT / "original/guide-sections"
 sys.path.insert(0, str(ROOT / "original"))
 from solitaire.player import PARAMETER_NAMES  # noqa: E402
 
@@ -233,26 +234,16 @@ def table(headers, rows):
                      + ["| " + " | ".join(map(str, row)) + " |" for row in rows])
 
 
+def explanation(name):
+    """Editorial Markdown uses links relative to the assembled canonical guide."""
+    return (SECTIONS / name).read_text(encoding="utf-8").strip()
+
+
 def vegas_earnings_section(earnings, frozen):
     policies = earnings["policies"]
     main = policies["profit"]
     events = main["events"]
     quantiles = main["quantiles_net_dollars"]
-    attempts = len(frozen["vegas"]["portfolio"])
-    labels = (
-        ("profit", "Payout-focused", "Full deal"),
-        ("full", "Win-focused full", "Full deal"),
-        ("visible", "Visible", "Current visible position"),
-        ("simple_eight", "Eight-feature", "Current visible position"),
-        ("stage8_baseline", "Stage 8", "Full deal"),
-        ("portfolio", "Restart portfolio", f"Full deal; {attempts} attempts"),
-    )
-    comparisons = []
-    for name, label, information in labels:
-        policy = policies[name]
-        comparisons.append((label, information, money(policy["mean_net_dollars"]),
-                            money(policy["median_net_dollars"]), pct(policy["events"]["profit"]["probability"]),
-                            pct(policy["events"]["full_win"]["probability"])))
     groups = []
     for group in main["bins"]:
         low, high = group["foundation_cards_min"], group["foundation_cards_max"]
@@ -261,13 +252,6 @@ def vegas_earnings_section(earnings, frozen):
         if low != high:
             net += " to " + money(5 * high - 52)
         groups.append((cards, net, f"{group['count']:,}", pct(group["probability"])))
-    objective_comparison = ""
-    if (main["mean_net_dollars"] > policies["full"]["mean_net_dollars"]
-            and events["full_win"]["probability"] < policies["full"]["events"]["full_win"]["probability"]):
-        objective_comparison = (
-            "The payout-focused policy earned " + money(main["mean_net_dollars"] - policies["full"]["mean_net_dollars"])
-            + " more per deal on average than the win-focused full policy, despite completing fewer games. "
-        )
     return "## Vegas: what do you earn per $52 deal? {#vegas-earnings}\n\n" + (
         "The advisor-inspired Vegas game uses draw one, one pass, and whole visible-run transfers. Pay **$52 for the deck and receive "
         "$5 per foundation card**: net earnings are **5 × foundation cards − 52**. Turning a card face up earns nothing. These are the "
@@ -293,15 +277,12 @@ def vegas_earnings_section(earnings, frozen):
         f"*Net earnings for the frozen payout-focused policy on {main['sample_size']:,} confirmation deals. The chart and table summarize "
         "the saved outcomes; no new deals or policy fitting were used.*"
     ) + "\n\n" + table(("Foundation cards", "Net earnings", "Deals", "Probability"), groups) + "\n\n" + (
-        "The six existing policies show why complete-win rate and earnings are different objectives. “Visible” and “Eight-feature” use "
-        "audited current-position information; the others can use the full deal. All single-policy rows are one fixed trajectory per deal."
-    ) + "\n\n" + table(("Policy", "Information", "Mean net", "Median net", "Profit probability", "Full-win rate"), comparisons) + "\n\n" + (
-        objective_comparison +
-        f"The portfolio is hypothetical planning with {attempts} attempts on the **same known deal**, reporting the best foundation outcome. "
-        f"Its displayed return charges one $52 stake for that selected trajectory; it is **not {attempts} independently paid plays**, nor an "
-        "ordinary single-pass strategy.\n\n"
+        "**These results do not isolate the value of splitting stacks.** The Vegas rules change both the stock-pass limit and permission "
+        "to split face-up runs. Comparing Vegas with a four-pass game cannot tell us how much of the difference comes from splitting alone. "
+        "That requires a matched one-pass comparison with splitting allowed and forbidden; this study has not performed it.\n\n"
         "The [complete 53-point earnings distributions](brute_force/results/vegas-earnings.json) contain every foundation count, "
-        "net return, probability, quantile, and source hash for all six policies. The "
+        "net return, probability, quantile, and source hash. The payout-focused player is the `profit` record; other research records "
+        "remain available in the data archive. The "
         "[earnings analyzer](brute_force/vegas_earnings.py) reconstructs them from the frozen confirmation outcomes. This is a new "
         "summary of existing test data; it changes no policy and makes no new selection. From the repository root, verify it with:\n\n"
         "```bash\ncd original\npython3 -m brute_force.vegas_earnings --check\n```\n\n"
@@ -317,41 +298,33 @@ def expanded_report(records, prefix, earnings=None):
     frozen = records["selected-policies"]["variants"]
     variants = records["confirmation"]["variants"]
     deals = options["test_deals"]
-    any_cutoffs = any(row["cutoffs"] > 0 for variant in variants.values()
-                      for row in variant["evaluations"].values() if "cutoffs" in row)
+    headline = {profile: "profit" if profile == "vegas" else "full" for profile in PROFILES}
+    any_cutoffs = any(variants[profile]["evaluations"][family]["cutoffs"] > 0
+                      for profile, family in headline.items())
     cutoff_summary = (
         f"**Some tested runs reached the {options['max_steps']:,}-move limit without winning.**"
         if any_cutoffs else
         f"**No tested run was stopped by the {options['max_steps']:,}-move limit.**"
     )
-    rule_rows, result_rows, gain_rows, cutoff_rows, coefficient_rows = [], [], [], [], []
+    rule_rows, result_rows, cutoff_rows, coefficient_rows, scorecard_results = [], [], [], [], []
     for profile, (label, draw, recycles, split) in PROFILES.items():
         selected, evaluations = frozen[profile], variants[profile]["evaluations"]
         rule_rows.append((label, draw, "Unlimited" if recycles is None else recycles + 1,
                           "Allowed" if split else "Whole visible run only"))
-        def interval_rate(name):
-            row = evaluations[name]
-            return pct(row["win_rate"]) + " (" + ci(row["win_rate_wilson_95_ci"], percent=True) + ")"
-        result_rows.append((label, pct(evaluations["stage8_baseline"]["win_rate"]), interval_rate("full"),
-                            pct(evaluations["visible"]["win_rate"]), pct(evaluations["simple_eight"]["win_rate"]), interval_rate("portfolio")))
-        def gain(pair):
-            return signed(pair["delta_percentage_points"]) + " (" + ci(pair["paired_normal_95_ci_percentage_points"]) + ")"
-        gain_rows.append((label, gain(evaluations["full"]["paired_vs_stage8"]),
-                          gain(evaluations["portfolio"]["paired_vs_selected_full"]),
-                          "/".join(str(active(selected["policies"][family])) for family in ("full", "visible", "simple_eight")),
-                          len(selected["portfolio"])))
-        attempts = sum(evaluations[name]["cutoffs"] for name in evaluations["portfolio"]["members"])
-        cutoff_rows.append((label, *(f"{evaluations[family]['cutoffs']:,}" for family in ("stage8_baseline", "full", "visible", "simple_eight")),
-                            f"{attempts:,} / {deals * len(selected['portfolio']):,}"))
+        family = headline[profile]
+        row = evaluations[family]
+        result_rows.append((label, "Earnings / foundation cards" if profile == "vegas" else "Complete wins",
+                            f"{row['wins']:,}", pct(row["win_rate"]),
+                            ci(row["win_rate_wilson_95_ci"], percent=True), active(selected["policies"][family])))
+        cutoff_rows.append((label, f"{row['cutoffs']:,}", f"{deals:,}"))
+        compact = evaluations["simple_eight"]
+        scorecard_results.append((label, pct(compact["win_rate"]), ci(compact["win_rate_wilson_95_ci"], percent=True)))
         simple = selected["policies"]["simple_eight"]
         coefficient_rows.append((label, *(coefficient(simple[name]) for name in SIMPLE.values())))
     vegas = variants["vegas"]["evaluations"]
-    vegas_rows = []
-    for family, label in (("stage8_baseline", "Stage 8"), ("full", "Win-focused full"), ("visible", "Visible"),
-                          ("simple_eight", "Eight-feature"), ("profit", "Foundation-focused"), ("portfolio", "Restart portfolio")):
-        row = vegas[family]
-        vegas_rows.append((label, pct(row["win_rate"]), f"{row['mean_foundation_cards']:.4f}", money(row["mean_net_dollars"]),
-                           " to ".join(money(value) for value in row["mean_net_dollars_95_ci"])))
+    payout = vegas["profit"]
+    vegas_rows = [("Selected payout player", pct(payout["win_rate"]), f"{payout['mean_foundation_cards']:.4f}",
+                   money(payout["mean_net_dollars"]), " to ".join(money(value) for value in payout["mean_net_dollars_95_ci"]))]
     training_counts = [records["training"]["variants"][profile]["training_evaluations"] for profile in PROFILES]
     simple_policies = [frozen[profile]["policies"]["simple_eight"] for profile in PROFILES]
     simplify = all(policy["tableau_build"] == -1 and policy["productive_stack_length"] == 1
@@ -383,59 +356,102 @@ def expanded_report(records, prefix, earnings=None):
         f"{coefficient(simple_policies[1]['stock_action'] + simple_policies[1]['recycle'])}. "
         "A foundation move failing the support test starts at 0 and still receives any reveal bonus."
     )
+    draw_one = simple_policies[1]
+    transfer_score = (3 * draw_one["tableau_build"] + draw_one["reveal_hidden"]
+                      + 4 * draw_one["reveal_depth"] + 3 * draw_one["productive_stack_length"])
+    worked_example = (
+        "### Worked example: adding the contributions\n\n"
+        "In draw-one/unlimited, suppose a legal three-card tableau transfer uncovers a card in a source with four hidden cards. "
+        "The four contributing scorecard features have values B=3, R=1, H=4, and P=3. Multiplying by that row's weights gives:\n\n"
+        f"> **3 × ({coefficient(draw_one['tableau_build'])}) + {coefficient(draw_one['reveal_hidden'])} "
+        f"+ 4 × {coefficient(draw_one['reveal_depth'])} + 3 × {coefficient(draw_one['productive_stack_length'])} "
+        f"= {coefficient(transfer_score)}.**\n\n"
+        f"A foundation move passing the support test without revealing a card scores {coefficient(draw_one['safe_foundation'])}; "
+        f"drawing scores {coefficient(draw_one['stock_action'])}. The player compares the totals for all eligible moves. "
+        "If the foundation move also reveals a card, it receives the reveal and depth contributions too."
+    )
     warning = ("> **Smoke-test preview.** These tiny samples test the reporting pipeline and are not research findings.\n\n"
                if deals < 1000 else "")
     sections = [
         warning + (
-            f"This study compares five Klondike versions on **{deals:,} fresh deals per version**, using the same test seed and frozen policies. "
-            f"It separates compact, observable strategies from full-information computer searches. The results measure these algorithms; "
-            f"neither optimal play nor human performance has been established."
+            f"How well can a simple computer scorecard play Klondike, and what can a person learn from it? This guide presents our "
+            f"**best selected single-attempt player for each rule set**, tested on **{deals:,} fresh deals per version**. "
+            "The computer can inspect hidden cards. A separate eight-feature scorecard uses visible information and gives practical "
+            "playing priorities. Neither optimal play nor human performance has been established.\n\n"
+            "Start with [how the player works](#how-the-player-works), inspect the [results](#what-the-independent-test-found), "
+            "or look up a measurement in the [42-feature reference](#feature-catalog)."
         ),
         "## The five games\n\n" + table(("Variant", "Cards per draw", "Maximum stock passes", "Splitting face-up stacks"), rule_rows) + "\n\n" + (
             "All versions use 52 cards, seven tableau columns, alternating descending building, kings in empty columns, and ascending suit "
             "foundations with no return moves. Four passes includes three recycles. Draw three turns up at most three remaining cards; only "
             "the waste's top card is playable. Vegas transfers move the entire visible run; individual top cards may still go to foundations.\n\n"
+            "The **tableau** is the seven working columns. The **stock** is the reserve you draw from; drawn cards accumulate in the "
+            "**waste**, whose top card can be played. The four **foundations** build upward by suit from ace to king. "
+            "**Splitting a stack** means moving only the end of a face-up run, leaving some face-up cards in its source.\n\n"
             f"**Unlimited is a rule, not an unlimited computation.** Every trajectory in this study has a {options['max_steps']:,}-move cap "
             "and repeated-position avoidance. A cutoff is a policy failure within that budget, not a proof that the deal is unsolvable."
         ),
-        "## What the independent test found\n\n" + table(("Variant", "Stage 8 baseline", "Tuned full (95% interval)", "Tuned visible", "Tuned eight-feature", "Restart portfolio (95% interval)"), result_rows) + "\n\n" + (
-            f"Stage 8 is freshly evaluated under each rule. Full policies can use {len(PARAMETER_NAMES)} features and inspect unknown cards. Visible policies use audited current-position "
-            "features; compact policies use at most eight. Both exclude buried-waste memory and hidden identities. These computer rates include "
-            "exact bookkeeping and cycle avoidance; human learnability was not tested.\n\n"
-            "The portfolio restarts up to six frozen policies on the **same completely known deal**, accepting any winning trajectory or the "
-            "highest foundation count. These separate attempts cost extra computation. The bank includes the selected full policy, preserving "
-            "its wins. Success supplies legal winning paths, not an exact solvability probability.\n\n"
-            "Win-rate intervals are 95% Wilson intervals. Gains below use approximate paired normal 95% intervals in percentage points, "
-            "based on common-deal outcomes. They assume IID-uniform sampling as an interpretation of seeded shuffles. Intervals are marginal, "
-            "not simultaneous, and describe frozen policies rather than global optima."
-        ) + "\n\n" + table(("Variant", "Full minus stage 8 (points)", "Portfolio minus full (points)", "Nonzero weights: full / visible / eight", "Restart attempts"), gain_rows) + "\n\n" + (
-            "Negative gains do not trigger reselection. Cross-rule comparisons also change selected weights, so they do not isolate a rules-only "
-            "effect. Nonzero coefficient counts can include terms that never fire under a rule, such as Vegas recycling."
+        explanation("players-and-training.md") if prefix == "variant-study" else
+        "## How the player works {#how-the-player-works}\n\nEach selected player chooses the highest weighted move score and makes one attempt per deal.",
+        "## Results on held-out deals {#what-the-independent-test-found}\n\n" + (
+            "Each row reports **one selected computer player, one attempt per deal**. “Best” means selected on validation deals among "
+            "the candidates searched; it is not a claim of optimality. Each player can inspect the complete deal through its features. "
+            "The first four players were selected for complete wins. Vegas uses the payout-focused player selected for foundation cards "
+            "and earnings, so its full-win rate is a secondary result.\n\n"
+            f"**Complete wins** counts games with all 52 cards in the foundations, out of {deals:,}. **Win rate** is that count divided "
+            "by the number of deals. **Nonzero weights** counts the features with a nonzero coefficient, out of 42 available. "
+            "A coefficient can be nonzero even if its feature never applies under that rule.\n\n"
+        ) + table(("Variant", "Selection objective", "Complete wins", "Win rate", "95% interval", "Nonzero weights"), result_rows) + "\n\n" + (
+            "The 95% Wilson intervals describe sampling uncertainty for each frozen player's win rate. They assume IID-uniform sampling "
+            "as an interpretation of seeded shuffles, are marginal rather than simultaneous, and do not cover uncertainty about model "
+            "design or implementation. A failed attempt does not prove that the deal is unsolvable.\n\n"
+            "The test deals were held out from training and model selection; “independent” does not mean an external replication. "
+            "Cross-rule comparisons also change selected weights, so they do not isolate the effect of a single rule. "
+            "The [earlier-research comparison](#earlier-research) explains why other published win rates need matching rules and methods."
         ),
         "## A scorecard for each rule\n\n" + (
+            "For a playable strategy, use this simpler **eight-feature scorecard**, separately tuned for each rule set. It uses currently "
+            "visible cards and counts, with no hidden identities or buried-waste memory. These are compact alternatives to the full-information "
+            "computer player above, and their measured rates are reported separately below. The eight features were chosen for observability "
+            "and simplicity, informed by fitted weights and feature-removal experiments; they are not a proven best subset.\n\n"
             "Score each eligible legal move and take the highest score. These are the frozen eight-feature weights. **L** is a transferred "
             "stack's length and **h** is the source column's face-down-card count before a revealing move. The feature called **safe foundation** "
             "is an ace, or a legal foundation move whose opposite-color foundations have both reached at least one rank below the moving card. "
             "This tests tableau support; it does not prove that immediately removing a waste card is best under draw-three packet timing. "
             "The benchmark does not force these moves, and failing the test does not make a foundation move illegal."
-        ) + "\n\n" + table(("Variant", "S", "R", "B", "D", "W", "H", "C", "P"), coefficient_rows) + "\n\n" + (
+        ) + "\n\n" + table(("Term", "Meaning and feature value"), (
+            ("[S: Foundation support](#feature-safe-foundation)", "1 for a foundation move passing the support test above; otherwise 0."),
+            ("[R: Reveal](#feature-reveal-hidden)", "1 if the move uncovers a face-down tableau card."),
+            ("[B: Tableau cards](#feature-tableau-build)", "Number of cards placed onto the tableau: 1 from waste or L in a transfer."),
+            ("[D: Stock action](#feature-stock-action)", "1 for drawing or recycling; a draw-three action still counts as 1."),
+            ("[W: Waste play](#feature-waste-to-tableau)", "1 when the waste top moves onto the tableau."),
+            ("[H: Reveal depth](#feature-reveal-depth)", "h hidden cards in the source before a revealing move; 0 if nothing is revealed."),
+            ("[C: Recycle](#feature-recycle)", "1 for a recycle, in addition to D. Drawing alone gives 0 here."),
+            ("[P: Productive transfer](#feature-productive-stack-length)", "L for a tableau transfer revealing a card or emptying its source; otherwise 0."),
+        )) + "\n\n" + table(("Variant", "S", "R", "B", "D", "W", "H", "C", "P"), coefficient_rows) + "\n\n" + (
             "Coefficients: foundation-support test **S**, reveal **R**, tableau cards **B**, stock action **D**, waste-to-tableau **W**, "
             "reveal depth **H**, recycle **C**, productive transfer **P**."
         ) + score_note + "\n\n" + table(("Move", "Draw 1 / four", "Draw 1 / unlimited", "Draw 3 / four", "Draw 3 / unlimited", "Vegas"), score_rows)
-        + "\n\n" + examples + "\n\n" + (
+        + "\n\n" + worked_example + "\n\n" + examples + "\n\n" + (
             "Vegas has no recycle or partial-run transfer. Revealing and emptying are mutually exclusive. The program excludes repeated "
             "positions and redundant whole-column relocations to empty columns. Ties favor stock actions, then waste moves, then tableau "
             "sources left to right; foundations precede transfers, generated longest first. Equivalent empty destinations use the first column."
-        ),
+        ) + "\n\n### Measured performance of the playable scorecards\n\n" + (
+            f"These are **computer-executed scorecards** on the same {deals:,} held-out deals per variant. Exact bookkeeping, "
+            "cycle avoidance, and tie-breaking are part of the experiment. A person may use the priorities, but these percentages "
+            "are not established human win rates. The Vegas scorecard was selected for wins; its earnings have not been separately optimized.\n\n"
+        ) + table(("Variant", "Eight-feature win rate", "95% interval"), scorecard_results),
         "## Turning the scores into play\n\n" + (
             "Uncover blocked columns, use the foundation-support test, and distinguish productive transfers from rearrangement. The coefficients "
             "express competing priorities, not unconditional instructions. A reserve card may still be needed as an intermediate tableau support.\n\n"
             "Unlimited draw-one allows returning later, changing waste urgency compared with a last pass, without guaranteeing progress. Under "
             "draw three, removing cards changes later packet alignment. Inspect the exposed waste card; one-card stock habits need rethinking.\n\n"
             "Some buried draw-three packet cards were never exposed on top. Their identities are not automatically valid memory features. "
-            "Visible and eight-feature policies therefore omit all three waste-history features in every variant. Full policies can inspect "
-            "hidden identities through successor scoring; their and the portfolio's rates are not established human-performance rates."
+            "The eight-feature scorecards therefore omit all three waste-history features in every variant. The headline computer players "
+            "can inspect hidden identities through successor scoring; their rates are not established human-performance rates."
         ),
+        explanation("earlier-research.md") if prefix == "variant-study" else
+        "## Earlier research {#earlier-research}\n\nComparisons require matching rules, information, action representation, and stopping conditions.",
         vegas_earnings_section(earnings, frozen) if earnings is not None else "## The Vegas objective: cards returned, not only complete wins\n\n" + (
             "This advisor-inspired experiment pays **$5 per foundation card, minus $52 for the deck**. Turning a card face up earns nothing. "
             "These explicitly defined rules are not a claim about all casinos. Optimizing complete wins can select a different policy from "
@@ -443,17 +459,17 @@ def expanded_report(records, prefix, earnings=None):
         ) + "\n\n" + table(("Policy", "Win rate", "Mean foundation cards", "Mean net return", "95% interval for mean return"), vegas_rows) + "\n\n" + (
             f"The separately selected foundation-focused policy has {active(frozen['vegas']['policies']['profit'])} nonzero weights and was optimized "
             "for foundation count, breaking ties by wins and moves. Return intervals use a normal approximation and the recorded foundation "
-            "totals and squared totals. They describe the fixed policy and shuffle model, without guaranteeing profit. Portfolio returns use "
-            "full-information planning across multiple attempts."
+            "totals and squared totals. They describe the fixed policy and shuffle model, without guaranteeing profit."
         ),
-        "## Search, confirmation, and computation limits\n\n" + (
+        "## Training, confirmation, and computation limits {#search-confirmation-and-computation-limits}\n\n" + (
             f"Training used {options['train_deals']:,} common deals (seed {seeds['train']}), rule-sensitive starting points, a coordinate sweep, "
             f"and {options['mutations']} sparse mutation proposals per family. The training record contains {min(training_counts):,}–{max(training_counts):,} "
             f"distinct candidate evaluations per variant across its families. Up to {options['finalists']} leading candidates plus the family's "
             f"starting policy were evaluated on {options['validation_deals']:,} different deals (seed {seeds['validation']}). Validation selected "
-            "single policies and the restart bank. Complete wins were primary, except for the Vegas foundation objective.\n\n"
+            "the single policies. Complete wins were primary, except for the Vegas foundation objective.\n\n"
             f"All selections were frozen before the {deals:,}-deal confirmation (seed {seeds['test']}). Every frozen policy was reported. "
-            "The test selected no weights or bank members. This search was not exhaustive. Unlimited-pass models fixed consumed-pass-pressure "
+            "The test selected no weights. The front page presents the selected single-attempt players and playable scorecards; the "
+            "complete research records retain the other evaluations. This search was not exhaustive. Unlimited-pass models fixed consumed-pass-pressure "
             "coefficients to zero.\n\n"
             "### Runs stopped by the move limit\n\n"
         ) + cutoff_summary + " " + (
@@ -461,10 +477,9 @@ def expanded_report(records, prefix, earnings=None):
             "it is not a win count, loss count, or count of unsolvable deals. A run can also stop when no eligible continuation remains "
             "after move pruning and repeated-position avoidance. That is a failure of this policy's trajectory, not a proof that the "
             "deal cannot be won. Increasing the move limit alone cannot extend a trajectory that has already stopped this way.\n\n"
-            f"Single-policy entries count deals out of {deals:,}; the portfolio column counts attempts across its entire bank, so the "
-            "same deal can appear more than once. "
-            f"The separately tested Vegas payout-focused policy had {vegas['profit']['cutoffs']:,} runs stopped by the move limit."
-        ) + "\n\n" + table(("Variant", "Stage 8: hit limit", "Full: hit limit", "Visible: hit limit", "Eight-feature: hit limit", "Portfolio: hit limit / total attempts"), cutoff_rows),
+            "This table follows the selected single-attempt players in the main results, including the payout-focused Vegas player."
+        ) + "\n\n" + table(("Variant", "Attempts stopped by the move limit", "Test deals"), cutoff_rows),
+        explanation("features.md"),
         "## Evidence and reproduction\n\n" + (
             f"The [frozen protocol](brute_force/results/{prefix}.protocol.json), "
             f"[training and validation record](brute_force/results/{prefix}.training.json), "
@@ -474,39 +489,20 @@ def expanded_report(records, prefix, earnings=None):
             "different deals; exact replay requires matching the build.\n\n"
             "Build the native player from the repository root, then run a selected policy in Python:\n\n"
             "```bash\npython3 scripts/build_native.py\ncd original\n"
-            "python3 -m solitaire.play_variant draw3_unlimited --policy simple_eight --seed 7\n```\n\n"
-            "Python's seeded deal is not an indexed native replay. Use `--policy portfolio` for the restart bank; other variants are "
-            "`draw1_limited`, `draw1_unlimited`, `draw3_limited`, and `vegas`. "
+            "python3 -m solitaire.play_variant draw3_unlimited --policy full --seed 7\n```\n\n"
+            "Python's seeded deal is not an indexed native replay. Use `--policy simple_eight` for the playable scorecard, "
+            "or `vegas --policy profit` for the selected Vegas earnings player. Other variants are "
+            "`draw1_limited`, `draw1_unlimited`, and `draw3_limited`. "
             "The [study runner](brute_force/variant_study.py) supplies the experimental protocol; "
-            "[this report generator](../scripts/update_strategy_guide.py) derives tables from completed records. "
-            "The historical report below preserves earlier policies, different samples, and its 500-move limit. Statements there about "
-            "unexamined variants describe the earlier stage, now extended above."
+            "[this report generator](../scripts/update_strategy_guide.py) derives tables from completed records and assembles the "
+            "[explanatory sections](guide-sections/players-and-training.md). Older policies and experiments remain in the repository's research records."
         ),
     ]
     return "\n\n".join(sections)
 
 
-def historical_report(original):
-    if START in original or END in original:
-        require(original.count(START) == original.count(END) == 1, "Unbalanced report markers")
-        require(original.index(START) < original.index(END), "Reversed report markers")
-        return original.split(END, 1)[1].lstrip()
-    title = re.search(r"^#\s+(.+)$", original, re.MULTILINE)
-    require(title is not None, "Historical guide has no title")
-    body = original[:title.start()] + original[title.end():]
-    output, fence = [], None
-    for line in body.splitlines():
-        token = re.match(r"^\s*(`{3,}|~{3,})", line)
-        if token:
-            fence = None if fence and token[1][0] == fence[0] and len(token[1]) >= len(fence) else token[1]
-        if fence is None and re.match(r"^#{1,5}\s", line):
-            line = "#" + line
-        output.append(line)
-    return "## Historical report: " + title[1] + "\n\n" + "\n".join(output).strip() + "\n"
-
-
-def document(original, report):
-    return TITLE + "\n\n" + START + "\n\n" + report + "\n\n" + END + "\n\n" + historical_report(original).rstrip() + "\n"
+def document(report):
+    return TITLE + "\n\n" + START + "\n\n" + report + "\n\n" + END + "\n"
 
 
 def main():
@@ -527,8 +523,7 @@ def main():
             earnings = json.loads((RESULTS / "vegas-earnings.json").read_text(encoding="utf-8"))
             require(earnings == build_report(), "Vegas earnings report is stale or inconsistent with its outcomes")
         report = expanded_report(records, args.prefix, earnings)
-        output = document(GUIDE.read_text(encoding="utf-8"), report)
-        require(document(output, report) == output, "Report generation is not idempotent")
+        output = document(report)
     except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
         parser.exit(1, f"Cannot generate report: {error}\n")
     if args.check:
