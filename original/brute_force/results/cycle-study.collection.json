@@ -1,0 +1,194 @@
+{
+  "complete": true,
+  "schema_version": 1,
+  "variants": {
+    "draw1_unlimited": {
+      "binary_sha256": "dc575f885bc985dbf737dc8f713d173e2b7b9f4a6afc6a37d54491beb5d49c3e",
+      "build_manifest": {
+        "binary": {
+          "path": "/private/tmp/solitaire-cycles-native",
+          "sha256": "dc575f885bc985dbf737dc8f713d173e2b7b9f4a6afc6a37d54491beb5d49c3e"
+        },
+        "builder": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/cycle_native.py",
+          "sha256": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322"
+        },
+        "compile_command": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/private/tmp/solitaire-cycles-native.cpp",
+          "-o",
+          "/private/tmp/solitaire-cycles-native"
+        ],
+        "compiler": {
+          "command": [
+            "/usr/bin/clang++"
+          ],
+          "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+          "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+        },
+        "compiler_helper": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/progress_native.py",
+          "sha256": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc"
+        },
+        "experiment": "Stock passes begun per attempt",
+        "flags": [
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+        ],
+        "generated_source": {
+          "path": "/private/tmp/solitaire-cycles-native.cpp",
+          "sha256": "dd655de4b745544fe1405a08513bce8f390a2e0d5ba019c8d568c8717e387d97"
+        },
+        "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+        "schema_version": 1,
+        "source": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/native_solver.cpp",
+          "sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a"
+        }
+      },
+      "collected_at_utc": "2026-11-20T22:55:25.261255+00:00",
+      "complete": true,
+      "config": {
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "cutoffs": 0,
+      "cycles_bytes": 500000,
+      "cycles_file": "cycle-study-outcomes/draw1_unlimited.full.cycles.u16le.gz",
+      "cycles_gzip_sha256": "9133a00bfeefbecfc3ab4d59c0e605495cead3f1a5e557fef53a16bc92d01d8c",
+      "cycles_sha256": "cac7bdc02f6244578165710962b6113f226057e07cd822d703cb07e51b3e0ff0",
+      "exact_fallbacks": 0,
+      "max_steps": 1000,
+      "model_steps": 39485201,
+      "native_elapsed_seconds": 65.9144,
+      "policy": "full",
+      "replay_matches_every_original_win_and_foundation_count": true,
+      "sample_size": 250000,
+      "schema_version": 1,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "foundations_file": "variant-study-outcomes/draw1_unlimited.full.foundations.u8.gz",
+        "foundations_sha256": "ab853234bd6755f603efab89d1be566126aa4059f82d8d534fbf851615dfc135",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/draw1_unlimited.full.wins.u8.gz",
+        "wins_sha256": "87ed93151b2bdfe06331ec57eb286e199b508feab8d2b5aba46f64f93553ca8d"
+      },
+      "test_seed": 2026092699,
+      "threads": 8,
+      "variant": "draw1_unlimited"
+    },
+    "draw3_unlimited": {
+      "binary_sha256": "dc575f885bc985dbf737dc8f713d173e2b7b9f4a6afc6a37d54491beb5d49c3e",
+      "build_manifest": {
+        "binary": {
+          "path": "/private/tmp/solitaire-cycles-native",
+          "sha256": "dc575f885bc985dbf737dc8f713d173e2b7b9f4a6afc6a37d54491beb5d49c3e"
+        },
+        "builder": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/cycle_native.py",
+          "sha256": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322"
+        },
+        "compile_command": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+          "/private/tmp/solitaire-cycles-native.cpp",
+          "-o",
+          "/private/tmp/solitaire-cycles-native"
+        ],
+        "compiler": {
+          "command": [
+            "/usr/bin/clang++"
+          ],
+          "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+          "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+        },
+        "compiler_helper": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/progress_native.py",
+          "sha256": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc"
+        },
+        "experiment": "Stock passes begun per attempt",
+        "flags": [
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-pthread",
+          "-isysroot",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "-isystem",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+        ],
+        "generated_source": {
+          "path": "/private/tmp/solitaire-cycles-native.cpp",
+          "sha256": "dd655de4b745544fe1405a08513bce8f390a2e0d5ba019c8d568c8717e387d97"
+        },
+        "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+        "schema_version": 1,
+        "source": {
+          "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/native_solver.cpp",
+          "sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a"
+        }
+      },
+      "collected_at_utc": "2026-11-20T22:55:46.056416+00:00",
+      "complete": true,
+      "config": {
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 3,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "cutoffs": 0,
+      "cycles_bytes": 500000,
+      "cycles_file": "cycle-study-outcomes/draw3_unlimited.full.cycles.u16le.gz",
+      "cycles_gzip_sha256": "da4840d6b16ef8d18d90d5568deab6447f127a204ebe5bcb6f284bb440fb9762",
+      "cycles_sha256": "80c79866688c5b9489d81fc03f6bfc9a313c888c7d3ffa660786ee4c2f4d46b6",
+      "exact_fallbacks": 0,
+      "max_steps": 1000,
+      "model_steps": 21057916,
+      "native_elapsed_seconds": 20.0935,
+      "policy": "full",
+      "replay_matches_every_original_win_and_foundation_count": true,
+      "sample_size": 250000,
+      "schema_version": 1,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "foundations_file": "variant-study-outcomes/draw3_unlimited.full.foundations.u8.gz",
+        "foundations_sha256": "6b85bd97e70ff81cbf767c6b979d6acba77bfa9e190ae4bc821124cf37b87435",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/draw3_unlimited.full.wins.u8.gz",
+        "wins_sha256": "0bcba5330c5c61ea20b5f1e46407518adc9acc05d992f4692e077120896516c5"
+      },
+      "test_seed": 2026092699,
+      "threads": 8,
+      "variant": "draw3_unlimited"
+    }
+  }
+}

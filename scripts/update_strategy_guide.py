@@ -235,12 +235,16 @@ def table(headers, rows):
                      + ["| " + " | ".join(map(str, row)) + " |" for row in rows])
 
 
-def explanation(name):
+def explanation(name, values=None):
     """Editorial Markdown uses links relative to the assembled canonical guide."""
-    return (SECTIONS / name).read_text(encoding="utf-8").strip()
+    text = (SECTIONS / name).read_text(encoding="utf-8").strip()
+    for key, value in (values or {}).items():
+        text = text.replace("{{" + key + "}}", str(value))
+    require(not re.search(r"\{\{[a-z_0-9]+\}\}", text), f"Unresolved evidence value in {name}")
+    return text
 
 
-def vegas_earnings_section(earnings, frozen):
+def vegas_earnings_section(earnings, frozen, large=None):
     policies = earnings["policies"]
     main = policies["profit"]
     events = main["events"]
@@ -258,7 +262,7 @@ def vegas_earnings_section(earnings, frozen):
         "$5 per foundation card**: net earnings are **5 × foundation cards − 52**. Turning a card face up earns nothing. These are the "
         "rules of this experiment, not a claim about every casino.\n\n"
         f"The main earnings policy is the **payout-focused policy**, selected before confirmation to maximize foundation cards, with "
-        f"{active(frozen['vegas']['policies']['profit'])} nonzero weights. On {main['sample_size']:,} fresh confirmation deals, its "
+        f"{active(frozen['vegas']['policies']['profit'])} nonzero weights. On {main['sample_size']:,} fresh primary deals, its "
         f"**mean net return was {money(main['mean_net_dollars'])} per deal; the median was {money(main['median_net_dollars'])}.** "
         f"It made a profit on {pct(events['profit']['probability'])} of deals and a loss on {pct(events['loss']['probability'])}. "
         f"It lost the entire $52 stake on {pct(events['full_loss']['probability'])} and completed all 52 foundation cards on "
@@ -275,37 +279,78 @@ def vegas_earnings_section(earnings, frozen):
     ) + "\n\n" + (
         "![Distribution of net earnings from the payout-focused Vegas policy: losses are common, with a smaller positive-return tail "
         "extending to a $208 net win.](brute_force/results/vegas-earnings.png)\n\n"
-        f"*Net earnings for the frozen payout-focused policy on {main['sample_size']:,} confirmation deals. The chart and table summarize "
-        "the saved outcomes; no new deals or policy fitting were used.*"
+        f"*Net earnings for the frozen payout-focused policy on {main['sample_size']:,} primary deals. The chart and table summarize "
+        "the recorded outcomes; the policy was unchanged.*"
     ) + "\n\n" + table(("Foundation cards", "Net earnings", "Deals", "Probability"), groups) + "\n\n" + (
         "**These results do not isolate the value of splitting stacks.** The Vegas rules change both the stock-pass limit and permission "
         "to split face-up runs. Comparing Vegas with a four-pass game cannot tell us how much of the difference comes from splitting alone. "
         "That requires a matched one-pass comparison with splitting allowed and forbidden; this study has not performed it.\n\n"
-        "The [complete 53-point earnings distributions](brute_force/results/vegas-earnings.json) contain every foundation count, "
-        "net return, probability, quantile, and source hash. The payout-focused player is the `profit` record; other research records "
-        "remain available in the data archive. The "
-        "[earnings analyzer](brute_force/vegas_earnings.py) reconstructs them from the frozen confirmation outcomes. This is a new "
-        "summary of existing test data; it changes no policy and makes no new selection. From the repository root, verify it with:\n\n"
-        "```bash\ncd original\npython3 -m brute_force.vegas_earnings --check\n```\n\n"
+        + (f"On the separate {large['replication']['variants']['vegas']['sample_size']:,}-deal check, the same policy's mean net return was "
+           f"{money(large['replication']['variants']['vegas']['earnings']['mean_net_dollars'])}, with a 95% interval of "
+           + " to ".join(money(value) for value in large['replication']['variants']['vegas']['earnings']['mean_net_dollars_95_ci'])
+           + ". These attempts are not pooled into the primary distribution.\n\n" if large is not None else "")
+        + "The [complete enlarged study](brute_force/results/large-sample-study.json) includes the 53-point earnings distribution, "
+        "quantiles, event probabilities, and provenance for both samples. Its Vegas headline record uses the frozen `profit` policy. "
+        "The [study analyzer](brute_force/large_sample_study.py) reconstructs these statistics from the retained outcomes, using the "
+        "[payout analyzer](brute_force/vegas_earnings.py). The [original multi-policy payout study](brute_force/results/vegas-earnings.json) "
+        "remains in the archive. Verify the current results with:\n\n"
+        "```bash\ncd original\npython3 -m brute_force.large_sample_study --check\n```\n\n"
         "To regenerate the chart with the [plotting script](../scripts/plot_vegas_earnings.py), "
-        "run `python3 scripts/plot_vegas_earnings.py` from the repository root "
+        "run `python3 scripts/plot_vegas_earnings.py --report original/brute_force/results/large-sample-study.json --split primary` "
+        "from the repository root "
         "with the optional Matplotlib dependency installed."
     )
 
 
-def expanded_report(records, prefix, earnings=None):
+def enlarged_evaluation(row):
+    """Map a verified enlarged-sample record to the guide's display fields."""
+    return {
+        "deals": row["sample_size"], "wins": row["wins"],
+        "win_rate": row["win_probability"], "win_rate_wilson_95_ci": row["win_wilson_95_ci"],
+        "cutoffs": row["cutoffs"], "steps": row["total_steps"],
+        "mean_foundation_cards": row["mean_foundations"],
+        "mean_net_dollars": row["earnings"]["mean_net_dollars"],
+        "mean_net_dollars_95_ci": row["earnings"]["mean_net_dollars_95_ci"],
+    }
+
+
+def expanded_report(records, prefix, earnings=None, large=None):
     protocol = records["protocol"]
     options, seeds = protocol["options"], protocol["seeds"]
     frozen = records["selected-policies"]["variants"]
     variants = records["confirmation"]["variants"]
-    deals = options["test_deals"]
+    original_deals = options["test_deals"]
+    deals = original_deals
     headline = {profile: "profit" if profile == "vegas" else "full" for profile in PROFILES}
-    any_cutoffs = any(variants[profile]["evaluations"][family]["cutoffs"] > 0
-                      for profile, family in headline.items())
+    if large is not None:
+        primary = large["primary"]["variants"]
+        replication = large["replication"]["variants"]
+        require(set(primary) == set(replication) == set(PROFILES), "Enlarged evaluation omits variants")
+        deals = primary["vegas"]["sample_size"]
+        replication_deals = replication["vegas"]["sample_size"]
+        for split, size in ((primary, deals), (replication, replication_deals)):
+            require(all(row["sample_size"] == row["scorecard"]["sample_size"] == size for row in split.values()),
+                    "Current players must share their split's sample size")
+        variants = {profile: {"evaluations": {
+            headline[profile]: enlarged_evaluation(primary[profile]),
+            "simple_eight": enlarged_evaluation(primary[profile]["scorecard"]),
+        }} for profile in PROFILES}
+        earnings = {"policies": {"profit": primary["vegas"]["earnings"]}}
+    values = {
+        "primary_deals": f"{deals:,}",
+        "replication_deals": f"{replication_deals:,}" if large is not None else "—",
+        "draw1_unlimited_win_rate": pct(variants["draw1_unlimited"]["evaluations"]["full"]["win_rate"], 2),
+        "draw3_unlimited_win_rate": pct(variants["draw3_unlimited"]["evaluations"]["full"]["win_rate"], 2),
+    }
+    any_cutoffs = any(
+        variants[profile]["evaluations"][family]["cutoffs"] > 0
+        for profile in PROFILES
+        for family in ((headline[profile], "simple_eight") if large is not None else (headline[profile],))
+    )
     cutoff_summary = (
-        f"**Some tested runs reached the {options['max_steps']:,}-move limit without winning.**"
+        f"**Some primary-sample runs reached the {options['max_steps']:,}-move limit without winning.**"
         if any_cutoffs else
-        f"**No tested run was stopped by the {options['max_steps']:,}-move limit.**"
+        f"**No primary-sample run was stopped by the {options['max_steps']:,}-move limit.**"
     )
     rule_rows, result_rows, cutoff_rows, coefficient_rows, scorecard_results = [], [], [], [], []
     for profile, (label, draw, recycles, split) in PROFILES.items():
@@ -314,12 +359,20 @@ def expanded_report(records, prefix, earnings=None):
                           "Allowed" if split else "Whole visible run only"))
         family = headline[profile]
         row = evaluations[family]
-        result_rows.append((label, "Earnings / foundation cards" if profile == "vegas" else "Complete wins",
-                            f"{row['wins']:,}", pct(row["win_rate"]),
-                            ci(row["win_rate_wilson_95_ci"], percent=True), active(selected["policies"][family])))
-        cutoff_rows.append((label, f"{row['cutoffs']:,}", f"{deals:,}"))
+        result = [label, "Earnings / foundation cards" if profile == "vegas" else "Complete wins",
+                  f"{row['wins']:,}", pct(row["win_rate"]),
+                  ci(row["win_rate_wilson_95_ci"], percent=True), active(selected["policies"][family])]
+        if large is not None:
+            result.append(pct(replication[profile]["win_probability"]))
+        result_rows.append(result)
         compact = evaluations["simple_eight"]
-        scorecard_results.append((label, pct(compact["win_rate"]), ci(compact["win_rate_wilson_95_ci"], percent=True)))
+        cutoff_rows.append((label, f"{row['cutoffs']:,}")
+                           + ((f"{compact['cutoffs']:,}",) if large is not None else ())
+                           + (f"{deals:,}",))
+        scorecard_result = [label, pct(compact["win_rate"]), ci(compact["win_rate_wilson_95_ci"], percent=True)]
+        if large is not None:
+            scorecard_result.append(pct(replication[profile]["scorecard"]["win_probability"]))
+        scorecard_results.append(scorecard_result)
         simple = selected["policies"]["simple_eight"]
         coefficient_rows.append((label, *(coefficient(simple[name]) for name in SIMPLE.values())))
     vegas = variants["vegas"]["evaluations"]
@@ -376,7 +429,7 @@ def expanded_report(records, prefix, earnings=None):
     sections = [
         warning + (
             f"How well can a simple computer scorecard play Klondike, and what can a person learn from it? This guide presents our "
-            f"**best selected single-attempt player for each rule set**, tested on **{deals:,} fresh deals per version**. "
+            f"**best selected single-attempt player for each rule set**, tested on **{deals:,} fresh primary deals per version**. "
             "The computer can inspect hidden cards. A separate eight-feature scorecard uses visible information and gives practical "
             "playing priorities. Neither optimal play nor human performance has been established.\n\n"
             "Start with [how the player works](#how-the-player-works), inspect the [results](#what-the-independent-test-found), "
@@ -392,7 +445,7 @@ def expanded_report(records, prefix, earnings=None):
             f"**Unlimited is a rule, not an unlimited computation.** Every trajectory in this study has a {options['max_steps']:,}-move cap "
             "and repeated-position avoidance. A cutoff is a policy failure within that budget, not a proof that the deal is unsolvable."
         ),
-        explanation("players-and-training.md") if prefix == "variant-study" else
+        explanation("players-and-training.md", values) if prefix == "variant-study" else
         "## How the player works {#how-the-player-works}\n\nEach selected player chooses the highest weighted move score and makes one attempt per deal.",
         "## Results on held-out deals {#what-the-independent-test-found}\n\n" + (
             "Each row reports **one selected computer player, one attempt per deal**. “Best” means selected on validation deals among "
@@ -402,7 +455,11 @@ def expanded_report(records, prefix, earnings=None):
             f"**Complete wins** counts games with all 52 cards in the foundations, out of {deals:,}. **Win rate** is that count divided "
             "by the number of deals. **Nonzero weights** counts the features with a nonzero coefficient, out of 42 available. "
             "A coefficient can be nonzero even if its feature never applies under that rule.\n\n"
-        ) + table(("Variant", "Selection objective", "Complete wins", "Win rate", "95% interval", "Nonzero weights"), result_rows) + "\n\n" + (
+        ) + table(("Variant", "Selection objective", "Complete wins", "Win rate", "95% interval", "Nonzero weights")
+                  + (("Separate check",) if large is not None else ()), result_rows) + "\n\n" + (
+            (f"Counts and confidence intervals use the {deals:,}-deal primary sample. **Separate check** gives the win rate on "
+             f"{replication_deals:,} additional deals per variant, using the same frozen players; these samples are not pooled.\n\n"
+             if large is not None else "") +
             "The 95% Wilson intervals describe sampling uncertainty for each frozen player's win rate. They assume IID-uniform sampling "
             "as an interpretation of seeded shuffles, are marginal rather than simultaneous, and do not cover uncertainty about model "
             "design or implementation. A failed attempt does not prove that the deal is unsolvable.\n\n"
@@ -442,7 +499,8 @@ def expanded_report(records, prefix, earnings=None):
             f"These are **computer-executed scorecards** on the same {deals:,} held-out deals per variant. Exact bookkeeping, "
             "cycle avoidance, and tie-breaking are part of the experiment. A person may use the priorities, but these percentages "
             "are not established human win rates. The Vegas scorecard was selected for wins; its earnings have not been separately optimized.\n\n"
-        ) + table(("Variant", "Eight-feature win rate", "95% interval"), scorecard_results),
+        ) + table(("Variant", "Eight-feature win rate", "95% interval")
+                  + (("Separate check",) if large is not None else ()), scorecard_results),
         "## Turning the scores into play\n\n" + (
             "Uncover blocked columns, use the foundation-support test, and distinguish productive transfers from rearrangement. The coefficients "
             "express competing priorities, not unconditional instructions. A reserve card may still be needed as an intermediate tableau support.\n\n"
@@ -452,11 +510,11 @@ def expanded_report(records, prefix, earnings=None):
             "The eight-feature scorecards therefore omit all three waste-history features in every variant. The headline computer players "
             "can inspect hidden identities through successor scoring; their rates are not established human-performance rates."
         ),
-        explanation("published-results.md") if prefix == "variant-study" else
+        explanation("published-results.md", values) if prefix == "variant-study" else
         "## Published winnability results {#published-results}\n\nPolicy win rates and full-information solvability are different quantities.",
         explanation("earlier-research.md") if prefix == "variant-study" else
         "## Earlier research {#earlier-research}\n\nComparisons require matching rules, information, action representation, and stopping conditions.",
-        vegas_earnings_section(earnings, frozen) if earnings is not None else "## The Vegas objective: cards returned, not only complete wins\n\n" + (
+        vegas_earnings_section(earnings, frozen, large) if earnings is not None else "## The Vegas objective: cards returned, not only complete wins\n\n" + (
             "This advisor-inspired experiment pays **$5 per foundation card, minus $52 for the deck**. Turning a card face up earns nothing. "
             "These explicitly defined rules are not a claim about all casinos. Optimizing complete wins can select a different policy from "
             "optimizing foundation cards."
@@ -465,7 +523,7 @@ def expanded_report(records, prefix, earnings=None):
             "for foundation count, breaking ties by wins and moves. Return intervals use a normal approximation and the recorded foundation "
             "totals and squared totals. They describe the fixed policy and shuffle model, without guaranteeing profit."
         ),
-        progress_section(RESULTS, PROFILES, table) if prefix == "variant-study" else
+        progress_section(RESULTS, PROFILES, table, large=large) if prefix == "variant-study" else
         "## Progress and winning {#progress-and-winning}\n\nProgress curves use the frozen full confirmation sample.",
         "## Training, confirmation, and computation limits {#search-confirmation-and-computation-limits}\n\n" + (
             f"Training used {options['train_deals']:,} common deals (seed {seeds['train']}), rule-sensitive starting points, a coordinate sweep, "
@@ -473,21 +531,33 @@ def expanded_report(records, prefix, earnings=None):
             f"distinct candidate evaluations per variant across its families. Up to {options['finalists']} leading candidates plus the family's "
             f"starting policy were evaluated on {options['validation_deals']:,} different deals (seed {seeds['validation']}). Validation selected "
             "the single policies. Complete wins were primary, except for the Vegas foundation objective.\n\n"
-            f"All selections were frozen before the {deals:,}-deal confirmation (seed {seeds['test']}). Every frozen policy was reported. "
+            f"All selections were frozen before the original {original_deals:,}-deal confirmation (seed {seeds['test']}). Every frozen policy was reported. "
             "The test selected no weights. The front page presents the selected single-attempt players and playable scorecards; the "
             "complete research records retain the other evaluations. This search was not exhaustive. Unlimited-pass models fixed consumed-pass-pressure "
             "coefficients to zero.\n\n"
+            + (f"The current results evaluate both reported players for every variant on {deals:,} new primary deals and "
+               f"{replication_deals:,} separate replication deals, with unchanged weights and the same move limit. "
+               "The [enlarged-study protocol](brute_force/results/large-sample.protocol.json) records the new seeds, "
+               "indexed chunk ranges, source hashes, and frozen policies. The original training and test samples are excluded.\n\n"
+               if large is not None else "") +
             "### Runs stopped by the move limit\n\n"
         ) + cutoff_summary + " " + (
             "The table counts runs that reached this limit without winning. A zero means no run was cut short by the move budget; "
             "it is not a win count, loss count, or count of unsolvable deals. A run can also stop when no eligible continuation remains "
             "after move pruning and repeated-position avoidance. That is a failure of this policy's trajectory, not a proof that the "
             "deal cannot be won. Increasing the move limit alone cannot extend a trajectory that has already stopped this way.\n\n"
-            "This table follows the selected single-attempt players in the main results, including the payout-focused Vegas player."
-        ) + "\n\n" + table(("Variant", "Attempts stopped by the move limit", "Test deals"), cutoff_rows),
+            "The table follows the headline players, including the payout-focused Vegas player. "
+            + ("The separate eight-feature column reports the scorecards on the same primary deals." if large is not None else "")
+        ) + "\n\n" + table(("Variant", "Headline attempts stopped")
+                            + (("Eight-feature attempts stopped",) if large is not None else ())
+                            + ("Primary deals",), cutoff_rows),
         explanation("features.md"),
         "## Evidence and reproduction\n\n" + (
-            f"The [frozen protocol](brute_force/results/{prefix}.protocol.json), "
+            ("The [current enlarged results](brute_force/results/large-sample-study.json) and "
+             "[enlarged-study protocol](brute_force/results/large-sample.protocol.json) document both current samples, "
+             "including all ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` "
+             "to reconstruct and verify the statistics from retained outcomes.\n\n" if large is not None else "") +
+            f"The original [frozen protocol](brute_force/results/{prefix}.protocol.json), "
             f"[training and validation record](brute_force/results/{prefix}.training.json), "
             f"[confirmation results](brute_force/results/{prefix}.confirmation.json), and "
             f"[selected weights](brute_force/results/{prefix}.selected-policies.json) record the rules, seeds, and outcomes. "
@@ -523,12 +593,12 @@ def main():
         parser.error("Use --output for a smoke/custom study; it must not overwrite the canonical guide")
     try:
         records = load_study(args.prefix)
-        earnings = None
+        earnings = large = None
         if args.prefix == "variant-study":
-            from brute_force.vegas_earnings import build_report
-            earnings = json.loads((RESULTS / "vegas-earnings.json").read_text(encoding="utf-8"))
-            require(earnings == build_report(), "Vegas earnings report is stale or inconsistent with its outcomes")
-        report = expanded_report(records, args.prefix, earnings)
+            from brute_force.large_sample_study import build_report
+            large = json.loads((RESULTS / "large-sample-study.json").read_text(encoding="utf-8"))
+            require(large == build_report(results_dir=RESULTS), "Enlarged study is stale or inconsistent with retained outcomes")
+        report = expanded_report(records, args.prefix, earnings, large)
         output = document(report)
     except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
         parser.exit(1, f"Cannot generate report: {error}\n")

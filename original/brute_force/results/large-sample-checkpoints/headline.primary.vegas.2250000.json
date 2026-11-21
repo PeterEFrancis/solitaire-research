@@ -1,0 +1,68 @@
+{
+  "base_seed": 2026112093,
+  "binary_sha256": "d7065193ab51b826ab3d102fc07ab49bc1f7eb1e7a3e12d2879002d90ca96484",
+  "chunk_seed": 8756434465169391277,
+  "collected_at_utc": "2026-11-20T23:25:19.404444+00:00",
+  "complete": true,
+  "config": {
+    "allow_tableau_stack_splitting": false,
+    "draw_count": 1,
+    "k": 2,
+    "max_recycles": 0,
+    "n": 13,
+    "t": 7
+  },
+  "elapsed_seconds": 6.93119,
+  "frozen_weights_sha256": "7bd0ac1d7785b207da8131ff3f2c7e759de3fb1e4d1d4c566c825f0c2c76fde0",
+  "max_steps": 1000,
+  "native_counters": {
+    "benchmark_cycles_bytes": 500000,
+    "benchmark_deals": 250000,
+    "benchmark_foundations_bytes": 250000,
+    "benchmark_observed_bytes": 250000,
+    "benchmark_outcomes_bytes": 250000,
+    "exact_fallbacks": 0,
+    "model_attempts": 250000,
+    "model_cutoffs": 0,
+    "model_foundation_cards": 2312322,
+    "model_foundation_cards_squared": 40185500,
+    "model_steps": 13137104,
+    "model_wins": 7081
+  },
+  "outcomes": {
+    "cycles": {
+      "bytes": 500000,
+      "file": "large-sample-outcomes/headline.primary.vegas.2250000.cycles.u16le.gz",
+      "gzip_sha256": "8081a6ccdfcd989be38765453e0e8e346888e6fcb0c5ce90a0f9be92ea00de7d",
+      "sha256": "5c769210a95ea6c260ba7f76827eae7d50a91d6c3f02828292232d210bff0a5a"
+    },
+    "foundations": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/headline.primary.vegas.2250000.foundations.u8.gz",
+      "gzip_sha256": "098347b7867080cebc91b5ec9ec2ab9e5a3d380928096abbb62b78358c60952e",
+      "sha256": "d803c3abbf903963b3cb2720c580d45864f3d378a60c4e0473406c34271481cb"
+    },
+    "observed": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/headline.primary.vegas.2250000.observed.u8.gz",
+      "gzip_sha256": "3352b658bd757ae1e4d451ed5406c53bd4c46a9d5ac91f31b42795445791fa20",
+      "sha256": "e110b7885abf7232617fb15d614c44016058458f15e7fa3da38a9fe5dc090c5a"
+    },
+    "wins": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/headline.primary.vegas.2250000.wins.u8.gz",
+      "gzip_sha256": "0a26d2dda1a7362ee1589252148a400380315e73db6ef69d557f32f0f0984347",
+      "sha256": "c6584c3de3f0e3dcbf3baf3f7ddb452ab433c7691997c59a94248662f2cdea16"
+    }
+  },
+  "policy": "profit",
+  "protocol_sha256": "7e2b90a73204ab7d9b6d5c4c933fc4f3f0f0f8d332c19b53b13aa50e12fb8a64",
+  "sample_size": 250000,
+  "schema_version": 1,
+  "selected_policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+  "split": "primary",
+  "start_index": 2250000,
+  "threads": 8,
+  "tier": "headline",
+  "variant": "vegas"
+}

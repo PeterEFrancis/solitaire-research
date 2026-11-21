@@ -24,11 +24,13 @@ Older development versions, alternative policy families, and experiments that re
 
 The features were designed by us; the experiments searched for useful weights. The reported players were selected by directly evaluating changes to the greedy scorecard. The method is **coordinate search**: raise or lower a weight, replay the same training deals, and retain the better candidate. The variant study also tried small random changes to several weights at once. It did not use gradient descent to fit these final policies.
 
-For each variant, the current study used this sequence:
+For each variant, the original training and selection study used this sequence:
 
 1. **Train on 5,000 deals.** Compare starting policies, changes to individual weights, and 24 random mutation proposals per policy family. Each mutation proposes changes to three weights. Reusing the same deals makes candidate comparisons less noisy.
 2. **Select on 50,000 different deals.** Evaluate up to four leading candidates plus the family's starting policy. Select the individual players from these validation results.
 3. **Freeze the choices, then test on 250,000 new deals.** No test result chooses a weight or a feature subset. All the reported players face the same indexed test deals for a given variant.
+
+We then enlarged the evaluation of the same frozen players. The current tables use **{{primary_deals}} new primary deals per variant**, with **{{replication_deals}} additional deals per variant** as a separate replication. Both the headline player and the eight-feature scorecard use these same indexed deals. The primary and replication samples stay separate, and neither chooses weights or features. The original training, selection, and confirmation records remain available.
 
 Most selections prioritize complete wins, breaking ties by foundation cards and then fewer moves. The separate Vegas payout policy prioritizes foundation cards, because each earns $5. The search was limited to the candidates tried; it does not establish the best possible weights or best possible player. The [computation section](#search-confirmation-and-computation-limits) records the seeds, candidate counts, and stopping rules.
 

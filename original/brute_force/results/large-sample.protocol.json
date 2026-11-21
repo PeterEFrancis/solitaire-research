@@ -1,0 +1,273 @@
+{
+  "build_manifest": {
+    "binary": {
+      "path": "/private/tmp/solitaire-large-native",
+      "sha256": "d7065193ab51b826ab3d102fc07ab49bc1f7eb1e7a3e12d2879002d90ca96484"
+    },
+    "compile_command": [
+      "/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-pthread",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "/private/tmp/solitaire-large-native.cpp",
+      "-o",
+      "/private/tmp/solitaire-large-native"
+    ],
+    "compiler": {
+      "command": [
+        "/usr/bin/clang++"
+      ],
+      "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+      "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+    },
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-pthread",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+    ],
+    "generated_source": {
+      "path": "/private/tmp/solitaire-large-native.cpp",
+      "sha256": "c01a9d26bc5c06d61d7db0e44cd79340a78ecc58f05c59a34e4b15c5f44266f7"
+    },
+    "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+    "schema_version": 1,
+    "source_hashes": {
+      "builder": "6765730ae177f385ba10210c2c94fd5dcf9ce63fa77cf38cfd4ed7f927183fdc",
+      "cycle_builder": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+      "generated_source": "c01a9d26bc5c06d61d7db0e44cd79340a78ecc58f05c59a34e4b15c5f44266f7",
+      "native_source": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+      "observation_builder": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc"
+    }
+  },
+  "chunk_size": 250000,
+  "created_at_utc": "2026-11-20T23:01:35.060628+00:00",
+  "cycle_definition": "Passes begun: initial pass is one; each actual selected recycle adds one.",
+  "earnings_definition": "Net dollars = 5 * final foundation cards - 52; financial interpretation applies to the explicitly defined one-pass Vegas variant.",
+  "execution": "One model-only attempt per policy/deal, 1000 selected moves maximum, no exact fallback or policy restarts. Headline players run before scorecards.",
+  "indexed_seed_multiplier": 11400714819323198485,
+  "max_steps": 1000,
+  "observation_definition": "Distinct identities exposed in face-up tableau, foundations, or waste top; packet interiors count only when exposed, with perfect memory.",
+  "original_study": {
+    "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+    "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+    "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d"
+  },
+  "pairing": "Every current policy and rule profile shares the same indexed deals within a stream. Primary and replication and recorded past streams have disjoint RNG seed indices.",
+  "past_streams": {
+    "earlier_progress_validation": {
+      "deals": 50000,
+      "seed": 2026112091
+    },
+    "test": {
+      "deals": 250000,
+      "seed": 2026092699
+    },
+    "train": {
+      "deals": 5000,
+      "seed": 2026092601
+    },
+    "validation": {
+      "deals": 50000,
+      "seed": 2026092602
+    }
+  },
+  "policies": {
+    "headline": {
+      "draw1_limited": {
+        "config": {
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": 3,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "full",
+        "weights_sha256": "20c230552d678729945a0e98c085251f34dca46d53af2cd319091daf5673db73"
+      },
+      "draw1_unlimited": {
+        "config": {
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": null,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "full",
+        "weights_sha256": "41a623d2929b8994e1c0f1d413dcedf29561657435ae01dff9c8d7dacb8f0fc1"
+      },
+      "draw3_limited": {
+        "config": {
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 3,
+          "k": 2,
+          "max_recycles": 3,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "full",
+        "weights_sha256": "fe1c434658a10f1558d21edccf36d61c97e5d550da01e2ab65ffedea75a4548a"
+      },
+      "draw3_unlimited": {
+        "config": {
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 3,
+          "k": 2,
+          "max_recycles": null,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "full",
+        "weights_sha256": "fddef30a161c5b594e18ef0975474b94e93551b96c58d1da21d38bedd1f46ba7"
+      },
+      "vegas": {
+        "config": {
+          "allow_tableau_stack_splitting": false,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": 0,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "profit",
+        "weights_sha256": "7bd0ac1d7785b207da8131ff3f2c7e759de3fb1e4d1d4c566c825f0c2c76fde0"
+      }
+    },
+    "scorecard": {
+      "draw1_limited": {
+        "config": {
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": 3,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "e154315d912720b6a5f3528ca61314429c2fedb8295466439df1866d11c0c237"
+      },
+      "draw1_unlimited": {
+        "config": {
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": null,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "4cca0e8570bd4596387bed19e8e8008b9650a107fa1f0504e5f076c50339e229"
+      },
+      "draw3_limited": {
+        "config": {
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 3,
+          "k": 2,
+          "max_recycles": 3,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "c9b37c012447c1a2025d9cbd603ed3b335c7d884d97cf1ed64251645fc1d0491"
+      },
+      "draw3_unlimited": {
+        "config": {
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 3,
+          "k": 2,
+          "max_recycles": null,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "a8e76d8517626cc3b68eee3423d107e9bc36efe08813154a4c85021cda1f511a"
+      },
+      "vegas": {
+        "config": {
+          "allow_tableau_stack_splitting": false,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": 0,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "cbaacfb9ad3c63aeb707761d254f6bd989339d271cef1e7e7246f3b531418828"
+      }
+    }
+  },
+  "profiles": [
+    "draw1_limited",
+    "draw1_unlimited",
+    "draw3_limited",
+    "draw3_unlimited",
+    "vegas"
+  ],
+  "purpose": "Enlarged empirical evaluation of all five frozen headline players and all five frozen eight-feature scorecards; no training, curve fitting, or policy selection.",
+  "retention": "Per indexed deal: uint8 win, uint8 final foundation count, uint8 distinct observed identities, uint16 little-endian stock passes begun. Gzip mtime is zero.",
+  "schema_version": 1,
+  "seed_formula": "(base_seed + index * indexed_seed_multiplier) modulo 2^64; chunks use base_seed + start_index * multiplier, preserving one contiguous indexed stream.",
+  "streams": {
+    "primary": {
+      "deals": 2500000,
+      "seed": 2026112093
+    },
+    "replication": {
+      "deals": 500000,
+      "seed": 2026112094
+    }
+  },
+  "tiers": [
+    "headline",
+    "scorecard"
+  ],
+  "verified_nonoverlap_pairs": [
+    [
+      "primary",
+      "train"
+    ],
+    [
+      "primary",
+      "validation"
+    ],
+    [
+      "primary",
+      "test"
+    ],
+    [
+      "primary",
+      "earlier_progress_validation"
+    ],
+    [
+      "replication",
+      "train"
+    ],
+    [
+      "replication",
+      "validation"
+    ],
+    [
+      "replication",
+      "test"
+    ],
+    [
+      "replication",
+      "earlier_progress_validation"
+    ],
+    [
+      "replication",
+      "primary"
+    ]
+  ]
+}

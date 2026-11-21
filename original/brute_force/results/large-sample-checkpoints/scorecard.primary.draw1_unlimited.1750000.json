@@ -1,0 +1,68 @@
+{
+  "base_seed": 2026112093,
+  "binary_sha256": "d7065193ab51b826ab3d102fc07ab49bc1f7eb1e7a3e12d2879002d90ca96484",
+  "chunk_seed": 8860198370438612749,
+  "collected_at_utc": "2026-11-20T23:36:07.010460+00:00",
+  "complete": true,
+  "config": {
+    "allow_tableau_stack_splitting": true,
+    "draw_count": 1,
+    "k": 2,
+    "max_recycles": null,
+    "n": 13,
+    "t": 7
+  },
+  "elapsed_seconds": 32.5551,
+  "frozen_weights_sha256": "4cca0e8570bd4596387bed19e8e8008b9650a107fa1f0504e5f076c50339e229",
+  "max_steps": 1000,
+  "native_counters": {
+    "benchmark_cycles_bytes": 500000,
+    "benchmark_deals": 250000,
+    "benchmark_foundations_bytes": 250000,
+    "benchmark_observed_bytes": 250000,
+    "benchmark_outcomes_bytes": 250000,
+    "exact_fallbacks": 0,
+    "model_attempts": 250000,
+    "model_cutoffs": 0,
+    "model_foundation_cards": 7782240,
+    "model_foundation_cards_squared": 356171400,
+    "model_steps": 32150973,
+    "model_wins": 125170
+  },
+  "outcomes": {
+    "cycles": {
+      "bytes": 500000,
+      "file": "large-sample-outcomes/scorecard.primary.draw1_unlimited.1750000.cycles.u16le.gz",
+      "gzip_sha256": "cde186cff97f53a7f62fec88916043477e7f58a03a1d739b9c5ee509da405daf",
+      "sha256": "8728b34100be75cc859bdeb71d0dc4a8f60947266db7df0de854d2be29b6ff7c"
+    },
+    "foundations": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.primary.draw1_unlimited.1750000.foundations.u8.gz",
+      "gzip_sha256": "dd54ba70e2103846eb450cc08c392b4ab70be379807d03dfe7c67ddbc93465dc",
+      "sha256": "c1f00ec33b66d7fd6d426af3458d6447fa48228130b9d9ba2df7e38d76ca5be1"
+    },
+    "observed": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.primary.draw1_unlimited.1750000.observed.u8.gz",
+      "gzip_sha256": "30f7fefea19c71b2de3aba40786f4e3e6d92d1757670d798b84d50d870211b0f",
+      "sha256": "ca61de8ea942e785931552abfbe422053348970710087991b97559277d1c759a"
+    },
+    "wins": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.primary.draw1_unlimited.1750000.wins.u8.gz",
+      "gzip_sha256": "23d65fcff8337beab0ad75758ed75ddf0ec96488f2b12a0660b82d40a879055d",
+      "sha256": "471b410a833dc4e917117ad1b52065294664b58e2ab7cf00d2bdf3f500e5030c"
+    }
+  },
+  "policy": "simple_eight",
+  "protocol_sha256": "7e2b90a73204ab7d9b6d5c4c933fc4f3f0f0f8d332c19b53b13aa50e12fb8a64",
+  "sample_size": 250000,
+  "schema_version": 1,
+  "selected_policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+  "split": "primary",
+  "start_index": 1750000,
+  "threads": 8,
+  "tier": "scorecard",
+  "variant": "draw1_unlimited"
+}

@@ -1,0 +1,68 @@
+{
+  "base_seed": 2026112093,
+  "binary_sha256": "d7065193ab51b826ab3d102fc07ab49bc1f7eb1e7a3e12d2879002d90ca96484",
+  "chunk_seed": 2026112093,
+  "collected_at_utc": "2026-11-20T23:45:02.308313+00:00",
+  "complete": true,
+  "config": {
+    "allow_tableau_stack_splitting": false,
+    "draw_count": 1,
+    "k": 2,
+    "max_recycles": 0,
+    "n": 13,
+    "t": 7
+  },
+  "elapsed_seconds": 13.7211,
+  "frozen_weights_sha256": "cbaacfb9ad3c63aeb707761d254f6bd989339d271cef1e7e7246f3b531418828",
+  "max_steps": 1000,
+  "native_counters": {
+    "benchmark_cycles_bytes": 500000,
+    "benchmark_deals": 250000,
+    "benchmark_foundations_bytes": 250000,
+    "benchmark_observed_bytes": 250000,
+    "benchmark_outcomes_bytes": 250000,
+    "exact_fallbacks": 0,
+    "model_attempts": 250000,
+    "model_cutoffs": 0,
+    "model_foundation_cards": 2236363,
+    "model_foundation_cards_squared": 37419903,
+    "model_steps": 12955300,
+    "model_wins": 6311
+  },
+  "outcomes": {
+    "cycles": {
+      "bytes": 500000,
+      "file": "large-sample-outcomes/scorecard.primary.vegas.0000000.cycles.u16le.gz",
+      "gzip_sha256": "8081a6ccdfcd989be38765453e0e8e346888e6fcb0c5ce90a0f9be92ea00de7d",
+      "sha256": "5c769210a95ea6c260ba7f76827eae7d50a91d6c3f02828292232d210bff0a5a"
+    },
+    "foundations": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.primary.vegas.0000000.foundations.u8.gz",
+      "gzip_sha256": "baa52b770b6d48936bc67ce64ca6f84da6a445d4dbcca8671ff813816d64ebc8",
+      "sha256": "a86cd85163f3051982611155960cba8e3f3321625e65d42aff507f08247702cc"
+    },
+    "observed": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.primary.vegas.0000000.observed.u8.gz",
+      "gzip_sha256": "448d21a058edef4e09762603bbb4e5c328abdff3d2d301704f9b40bbe2f580b8",
+      "sha256": "7d75a23c3a4d644b843af4228a1d2bfc71dff978b32732a6c1200a6b1743bc61"
+    },
+    "wins": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.primary.vegas.0000000.wins.u8.gz",
+      "gzip_sha256": "2ce145ae85af571e43a06a305b4b9a39672e36e66905ed671e22ce652342480d",
+      "sha256": "532116475a865ad61d097571592ad89134661009670afa48546394c72fb9d03b"
+    }
+  },
+  "policy": "simple_eight",
+  "protocol_sha256": "7e2b90a73204ab7d9b6d5c4c933fc4f3f0f0f8d332c19b53b13aa50e12fb8a64",
+  "sample_size": 250000,
+  "schema_version": 1,
+  "selected_policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+  "split": "primary",
+  "start_index": 0,
+  "threads": 8,
+  "tier": "scorecard",
+  "variant": "vegas"
+}

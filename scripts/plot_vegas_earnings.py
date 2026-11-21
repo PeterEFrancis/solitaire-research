@@ -1,36 +1,102 @@
 #!/usr/bin/env python3
 """Plot the saved Vegas payout PMF; requires matplotlib (only for this figure).
 
-First run `cd original && python3 -m brute_force.vegas_earnings`.
-Then run this script from the repository root. No simulation or fitting occurs.
+Reads large-sample-study.json by default; archived vegas-earnings.json can be
+selected with --report. No simulation or fitting occurs.
 """
 
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
+
+from plot_progress import save_figure
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REPORT = ROOT / "original/brute_force/results/vegas-earnings.json"
+CURRENT_REPORT = DEFAULT_REPORT.with_name("large-sample-study.json")
 
 
 def dollars(value, decimals=0):
     return ("−" if value < 0 else "+" if value > 0 else "") + f"${abs(value):.{decimals}f}"
 
 
-def plot(report_path, output):
+def validated_report(report_path, split="primary"):
+    raw = report_path.read_bytes()
+    report = json.loads(raw)
+    if report["schema_version"] != 1:
+        raise ValueError("Expected schema 1 Vegas earnings")
+    if "primary" in report:
+        if split not in ("primary", "replication"):
+            raise ValueError("Choose a primary or replication sample")
+        variant = report[split]["variants"]["vegas"]
+        row = variant["earnings"]
+        if (variant["policy"] != "profit" or variant["sample_size"] != row["sample_size"]
+                or variant["wins"] != row["events"]["full_win"]["count"]):
+            raise ValueError("Vegas earnings do not match the selected player outcomes")
+        report = {"schema_version": 1, "source_split": split,
+                  "config": variant["config"], "policies": {"profit": row}}
+    config = report["config"]
+    if (config["draw_count"] != 1 or config["max_recycles"] != 0
+            or config["allow_tableau_stack_splitting"] is not False):
+        raise ValueError("Expected single-pass, draw-one, no-splitting Vegas rules")
+    row = report["policies"]["profit"]
+    sample, pmf = row["sample_size"], row["pmf"]
+    if type(sample) is not int or sample < 1 or len(pmf) != 53:
+        raise ValueError("Expected a positive sample and all 53 possible payouts")
+
+    def equal(actual, expected, label):
+        if not math.isfinite(actual) or not math.isclose(actual, expected, rel_tol=1e-12, abs_tol=1e-12):
+            raise ValueError("Incorrect Vegas statistic: " + label)
+
+    cumulative = 0
+    for cards, outcome in enumerate(pmf):
+        count = outcome["count"]
+        if (type(count) is not int or count < 0
+                or outcome["foundation_cards"] != cards or outcome["net_dollars"] != 5*cards-52):
+            raise ValueError("Invalid discrete Vegas payout")
+        cumulative += count
+        equal(outcome["probability"], count/sample, "payout probability")
+        equal(outcome["cumulative_probability"], cumulative/sample, "cumulative probability")
+    if cumulative != sample:
+        raise ValueError("Vegas payout counts do not add up to the sample size")
+    counts = [outcome["count"] for outcome in pmf]
+    mean = sum(outcome["count"]*outcome["net_dollars"] for outcome in pmf)/sample
+    equal(row["mean_net_dollars"], mean, "mean return")
+    cumulative = 0
+    for cards, count in enumerate(counts):
+        cumulative += count
+        if 2*cumulative >= sample:
+            equal(row["median_net_dollars"], 5*cards-52, "median return")
+            break
+    event_counts = {"profit": sum(counts[11:]), "loss": sum(counts[:11]),
+                    "full_win": counts[52], "full_loss": counts[0]}
+    z = 1.959963984540054
+    for event, count in event_counts.items():
+        record = row["events"][event]
+        if type(record["count"]) is not int or record["count"] != count:
+            raise ValueError("Incorrect Vegas event count: " + event)
+        probability = count/sample
+        equal(record["probability"], probability, event+" probability")
+        denominator = 1+z*z/sample
+        center = (probability+z*z/(2*sample))/denominator
+        half = z*math.sqrt(probability*(1-probability)/sample+z*z/(4*sample*sample))/denominator
+        equal(record["wilson_95_ci"][0], max(0, center-half), event+" lower interval")
+        equal(record["wilson_95_ci"][1], min(1, center+half), event+" upper interval")
+    return report, hashlib.sha256(raw).hexdigest()
+
+
+def plot(report_path, output, split="primary"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.ticker import PercentFormatter
 
-    raw = report_path.read_bytes()
-    report = json.loads(raw)
+    report, digest = validated_report(report_path, split)
     row = report["policies"]["profit"]
     pmf = row["pmf"]
-    assert len(pmf) == 53 and sum(p["count"] for p in pmf) == row["sample_size"]
-    assert all(p["net_dollars"] == 5 * p["foundation_cards"] - 52 for p in pmf)
     x = [p["net_dollars"] for p in pmf]
     y = [p["probability"] for p in pmf]
     paper, ink, muted, green, red = "#faf9f5", "#1f3028", "#637067", "#244f3e", "#a84d39"
@@ -78,19 +144,24 @@ def plot(report_path, output):
     fig.text(.08, .071, f"{row['sample_size']:,} held-out deals · draw one · one stock pass · whole-run tableau transfers only", fontsize=10, color=muted)
     fig.text(.08, .037, "Measured algorithm performance; hidden cards are available to this model. Human play was not tested.", fontsize=9, color=muted)
     output.parent.mkdir(parents=True, exist_ok=True)
-    description = "Full 53-outcome PMF for frozen Vegas profit policy. Source JSON SHA-256: " + hashlib.sha256(raw).hexdigest()
-    fig.savefig(output.with_suffix(".png"), dpi=190, metadata={"Description": description})
-    fig.savefig(output.with_suffix(".svg"), metadata={"Date": None, "Description": description})
-    plt.close(fig)
-    print(f"Wrote {output.with_suffix('.png')} and .svg")
+    sample = report.get("source_split", "original")
+    description = f"Full 53-outcome PMF for frozen Vegas profit policy; {sample} sample. Source JSON SHA-256: " + digest
+    save_figure(fig, output, description)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument("--report", type=Path, default=CURRENT_REPORT)
     parser.add_argument("--output", type=Path, default=DEFAULT_REPORT.with_suffix(""), help="Output stem (PNG and SVG)")
+    parser.add_argument("--split", choices=("primary", "replication"), default="primary",
+                        help="Sample to plot when using a large-sample-study report")
+    parser.add_argument("--check", action="store_true", help="Verify plotted statistics without plotting")
     args = parser.parse_args()
-    plot(args.report, args.output)
+    if args.check:
+        _, digest = validated_report(args.report, args.split)
+        print("Vegas payout probabilities and plotted statistics verified; source SHA-256:", digest)
+    else:
+        plot(args.report, args.output, args.split)
 
 
 if __name__ == "__main__":

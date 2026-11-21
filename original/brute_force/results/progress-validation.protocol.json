@@ -1,0 +1,90 @@
+{
+  "candidate_families": [
+    "ordinary_logistic",
+    "baseline_logistic",
+    "baseline_gompertz",
+    "baseline_reflected_gompertz",
+    "baseline_probit",
+    "baseline_beta_cdf",
+    "survival_beta",
+    "survival_weibull"
+  ],
+  "configs": {
+    "draw1_limited": {
+      "allow_tableau_stack_splitting": true,
+      "draw_count": 1,
+      "k": 2,
+      "max_recycles": 3,
+      "n": 13,
+      "t": 7
+    },
+    "draw1_unlimited": {
+      "allow_tableau_stack_splitting": true,
+      "draw_count": 1,
+      "k": 2,
+      "max_recycles": null,
+      "n": 13,
+      "t": 7
+    },
+    "draw3_limited": {
+      "allow_tableau_stack_splitting": true,
+      "draw_count": 3,
+      "k": 2,
+      "max_recycles": 3,
+      "n": 13,
+      "t": 7
+    },
+    "draw3_unlimited": {
+      "allow_tableau_stack_splitting": true,
+      "draw_count": 3,
+      "k": 2,
+      "max_recycles": null,
+      "n": 13,
+      "t": 7
+    },
+    "vegas": {
+      "allow_tableau_stack_splitting": false,
+      "draw_count": 1,
+      "k": 2,
+      "max_recycles": 0,
+      "n": 13,
+      "t": 7
+    }
+  },
+  "counting": "One byte per deal for win, terminal foundation count, and terminal distinct observed-card count. Counts are monotone, so terminal values are maxima.",
+  "created_at_utc": "2026-11-20T22:45:39.632001+00:00",
+  "curve_fit_restriction": "Candidate coefficients and any baseline win-rate parameter are frozen using original study data before inspecting fresh outcomes.",
+  "deal_generation": "Native benchmark shuffles: seed + index * 0x9e3779b97f4a7c15 modulo 2^64, index 0 through 49999; identical indexed deals across profiles.",
+  "execution": "One model-only attempt per deal; no exact fallback, restarts, or foundation returns.",
+  "max_steps": 1000,
+  "observation_definition": "Cumulative distinct identities actually exposed: initial face-up tableau, later tableau reveals, foundations, and each waste top. Draw-three packet interiors are not counted until exposed. Memory persists through recycling and burial; model peeking and deductions are excluded.",
+  "original_study": {
+    "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+    "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+    "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d"
+  },
+  "policies": {
+    "draw1_limited": "full",
+    "draw1_unlimited": "full",
+    "draw3_limited": "full",
+    "draw3_unlimited": "full",
+    "vegas": "profit"
+  },
+  "profiles": [
+    "draw1_limited",
+    "draw1_unlimited",
+    "draw3_limited",
+    "draw3_unlimited",
+    "vegas"
+  ],
+  "purpose": "Fresh-deal validation of curve fits trained on the original 250000-deal progress study. No playing-policy tuning and no curve refitting on validation.",
+  "sample_size_per_variant": 50000,
+  "schema_version": 1,
+  "sources": {
+    "builder_sha256": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc",
+    "native_source_sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+    "observed_source_sha256": "133613598ddad85a4a450e88aa6bfc7b780234ed4075ee67671964ec905731c3"
+  },
+  "test_seed": 2026112091,
+  "uncertainty": "Validation thresholds overlap within deals; threshold counts are not independent."
+}

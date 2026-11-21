@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED VARIANT STUDY -->
 
-How well can a simple computer scorecard play Klondike, and what can a person learn from it? This guide presents our **best selected single-attempt player for each rule set**, tested on **250,000 fresh deals per version**. The computer can inspect hidden cards. A separate eight-feature scorecard uses visible information and gives practical playing priorities. Neither optimal play nor human performance has been established.
+How well can a simple computer scorecard play Klondike, and what can a person learn from it? This guide presents our **best selected single-attempt player for each rule set**, tested on **2,500,000 fresh primary deals per version**. The computer can inspect hidden cards. A separate eight-feature scorecard uses visible information and gives practical playing priorities. Neither optimal play nor human performance has been established.
 
 Start with [how the player works](#how-the-player-works), inspect the [results](#what-the-independent-test-found), or look up a measurement in the [42-feature reference](#feature-catalog).
 
@@ -48,11 +48,13 @@ Older development versions, alternative policy families, and experiments that re
 
 The features were designed by us; the experiments searched for useful weights. The reported players were selected by directly evaluating changes to the greedy scorecard. The method is **coordinate search**: raise or lower a weight, replay the same training deals, and retain the better candidate. The variant study also tried small random changes to several weights at once. It did not use gradient descent to fit these final policies.
 
-For each variant, the current study used this sequence:
+For each variant, the original training and selection study used this sequence:
 
 1. **Train on 5,000 deals.** Compare starting policies, changes to individual weights, and 24 random mutation proposals per policy family. Each mutation proposes changes to three weights. Reusing the same deals makes candidate comparisons less noisy.
 2. **Select on 50,000 different deals.** Evaluate up to four leading candidates plus the family's starting policy. Select the individual players from these validation results.
 3. **Freeze the choices, then test on 250,000 new deals.** No test result chooses a weight or a feature subset. All the reported players face the same indexed test deals for a given variant.
+
+We then enlarged the evaluation of the same frozen players. The current tables use **2,500,000 new primary deals per variant**, with **500,000 additional deals per variant** as a separate replication. Both the headline player and the eight-feature scorecard use these same indexed deals. The primary and replication samples stay separate, and neither chooses weights or features. The original training, selection, and confirmation records remain available.
 
 Most selections prioritize complete wins, breaking ties by foundation cards and then fewer moves. The separate Vegas payout policy prioritizes foundation cards, because each earns $5. The search was limited to the candidates tried; it does not establish the best possible weights or best possible player. The [computation section](#search-confirmation-and-computation-limits) records the seeds, candidate counts, and stopping rules.
 
@@ -68,15 +70,17 @@ The eight terms reward foundation support, revealing cards, and productive trans
 
 Each row reports **one selected computer player, one attempt per deal**. “Best” means selected on validation deals among the candidates searched; it is not a claim of optimality. Each player can inspect the complete deal through its features. The first four players were selected for complete wins. Vegas uses the payout-focused player selected for foundation cards and earnings, so its full-win rate is a secondary result.
 
-**Complete wins** counts games with all 52 cards in the foundations, out of 250,000. **Win rate** is that count divided by the number of deals. **Nonzero weights** counts the features with a nonzero coefficient, out of 42 available. A coefficient can be nonzero even if its feature never applies under that rule.
+**Complete wins** counts games with all 52 cards in the foundations, out of 2,500,000. **Win rate** is that count divided by the number of deals. **Nonzero weights** counts the features with a nonzero coefficient, out of 42 available. A coefficient can be nonzero even if its feature never applies under that rule.
 
-| Variant | Selection objective | Complete wins | Win rate | 95% interval | Nonzero weights |
-|:--|:--|:--|:--|:--|:--|
-| Draw one / four passes | Complete wins | 135,908 | 54.3632% | 54.168 to 54.558% | 35 |
-| Draw one / unlimited | Complete wins | 140,003 | 56.0012% | 55.807 to 56.196% | 34 |
-| Draw three / four passes | Complete wins | 27,369 | 10.9476% | 10.826 to 11.071% | 23 |
-| Draw three / unlimited | Complete wins | 41,483 | 16.5932% | 16.448 to 16.740% | 36 |
-| Vegas / one pass | Earnings / foundation cards | 7,134 | 2.8536% | 2.789 to 2.920% | 35 |
+| Variant | Selection objective | Complete wins | Win rate | 95% interval | Nonzero weights | Separate check |
+|:--|:--|:--|:--|:--|:--|:--|
+| Draw one / four passes | Complete wins | 1,358,709 | 54.3484% | 54.287 to 54.410% | 35 | 54.2750% |
+| Draw one / unlimited | Complete wins | 1,399,153 | 55.9661% | 55.905 to 56.028% | 34 | 55.9196% |
+| Draw three / four passes | Complete wins | 273,401 | 10.9360% | 10.897 to 10.975% | 23 | 10.9324% |
+| Draw three / unlimited | Complete wins | 412,715 | 16.5086% | 16.463 to 16.555% | 36 | 16.5438% |
+| Vegas / one pass | Earnings / foundation cards | 70,775 | 2.8310% | 2.811 to 2.852% | 35 | 2.8682% |
+
+Counts and confidence intervals use the 2,500,000-deal primary sample. **Separate check** gives the win rate on 500,000 additional deals per variant, using the same frozen players; these samples are not pooled.
 
 The 95% Wilson intervals describe sampling uncertainty for each frozen player's win rate. They assume IID-uniform sampling as an interpretation of seeded shuffles, are marginal rather than simultaneous, and do not cover uncertainty about model design or implementation. A failed attempt does not prove that the deal is unsolvable.
 
@@ -134,15 +138,15 @@ Vegas has no recycle or partial-run transfer. Revealing and emptying are mutuall
 
 ### Measured performance of the playable scorecards
 
-These are **computer-executed scorecards** on the same 250,000 held-out deals per variant. Exact bookkeeping, cycle avoidance, and tie-breaking are part of the experiment. A person may use the priorities, but these percentages are not established human win rates. The Vegas scorecard was selected for wins; its earnings have not been separately optimized.
+These are **computer-executed scorecards** on the same 2,500,000 held-out deals per variant. Exact bookkeeping, cycle avoidance, and tie-breaking are part of the experiment. A person may use the priorities, but these percentages are not established human win rates. The Vegas scorecard was selected for wins; its earnings have not been separately optimized.
 
-| Variant | Eight-feature win rate | 95% interval |
-|:--|:--|:--|
-| Draw one / four passes | 49.1440% | 48.948 to 49.340% |
-| Draw one / unlimited | 50.2260% | 50.030 to 50.422% |
-| Draw three / four passes | 10.3824% | 10.263 to 10.503% |
-| Draw three / unlimited | 14.8720% | 14.733 to 15.012% |
-| Vegas / one pass | 2.5828% | 2.521 to 2.646% |
+| Variant | Eight-feature win rate | 95% interval | Separate check |
+|:--|:--|:--|:--|
+| Draw one / four passes | 49.0594% | 48.997 to 49.121% | 49.0416% |
+| Draw one / unlimited | 50.1600% | 50.098 to 50.222% | 50.1494% |
+| Draw three / four passes | 10.3787% | 10.341 to 10.417% | 10.3596% |
+| Draw three / unlimited | 14.8463% | 14.802 to 14.890% | 14.8120% |
+| Vegas / one pass | 2.5349% | 2.515 to 2.554% | 2.5730% |
 
 ## Turning the scores into play
 
@@ -171,7 +175,7 @@ A verified legal winning sequence certifies a win. A complete, correct search or
 
 ### What this means for our results
 
-Our selected unlimited players win about **56.00% in draw one** and **16.59% in draw three**. They can inspect hidden cards, so lack of hidden-card access does not explain their gap from the published thoughtful estimates. They follow one greedy trajectory, with cycle avoidance and a 1,000-move cap; the published solvers search for solutions. The no-return rows are the closer rule comparisons. We have not run those solvers on our test deals, and do not classify our failed attempts as impossible. The unlimited estimates do not describe our four-pass or Vegas games.
+Our selected unlimited players win about **55.97% in draw one** and **16.51% in draw three** on the enlarged primary sample. They can inspect hidden cards, so lack of hidden-card access does not explain their gap from the published thoughtful estimates. They follow one greedy trajectory, with cycle avoidance and a 1,000-move cap; the published solvers search for solutions. The no-return rows are the closer rule comparisons. We have not run those solvers on our test deals, and do not classify our failed attempts as impossible. The unlimited estimates do not describe our four-pass or Vegas games.
 
 **The optimal success rate with genuinely hidden information remains open.** A winning line may require an irreversible choice before the relevant card is observed. Thoughtful winnability gives an upper bound on what a player could achieve under matching rules; it does not supply an optimal observable strategy. [Blake and Gent, §10](https://arxiv.org/html/1906.12314v6#S10)
 
@@ -198,161 +202,203 @@ A four-pass result cannot establish that a player is worse than random by compar
 
 The advisor-inspired Vegas game uses draw one, one pass, and whole visible-run transfers. Pay **$52 for the deck and receive $5 per foundation card**: net earnings are **5 × foundation cards − 52**. Turning a card face up earns nothing. These are the rules of this experiment, not a claim about every casino.
 
-The main earnings policy is the **payout-focused policy**, selected before confirmation to maximize foundation cards, with 35 nonzero weights. On 250,000 fresh confirmation deals, its **mean net return was −$5.73 per deal; the median was −$17.00.** It made a profit on 25.7260% of deals and a loss on 74.2740%. It lost the entire $52 stake on 0.4700% and completed all 52 foundation cards on 2.8536%. This fixed policy can inspect the full deal; these are computer results, not measured human earnings.
+The main earnings policy is the **payout-focused policy**, selected before confirmation to maximize foundation cards, with 35 nonzero weights. On 2,500,000 fresh primary deals, its **mean net return was −$5.78 per deal; the median was −$17.00.** It made a profit on 25.6848% of deals and a loss on 74.3152%. It lost the entire $52 stake on 0.4572% and completed all 52 foundation cards on 2.8310%. This fixed policy can inspect the full deal; these are computer results, not measured human earnings.
 
 **Exactly breaking even is impossible:** ten foundation cards return $50, a $2 loss; eleven return $55, a $3 profit. Possible net returns run from −$52 to +$208 in $5 steps.
 
-The 5th, 25th, 50th, 75th, and 95th percentiles of individual net returns were −$42.00, −$27.00, −$17.00, +$3.00, +$53.00, respectively. The mean's 95% confidence interval is −$5.90 to −$5.56. This normal-approximation interval describes uncertainty in the **average**, not a range containing 95% of individual deal outcomes. The return distribution is uneven: frequent losses coexist with a smaller chance of much larger positive payouts.
+The 5th, 25th, 50th, 75th, and 95th percentiles of individual net returns were −$42.00, −$27.00, −$17.00, +$3.00, +$53.00, respectively. The mean's 95% confidence interval is −$5.83 to −$5.72. This normal-approximation interval describes uncertainty in the **average**, not a range containing 95% of individual deal outcomes. The return distribution is uneven: frequent losses coexist with a smaller chance of much larger positive payouts.
 
 ![Distribution of net earnings from the payout-focused Vegas policy: losses are common, with a smaller positive-return tail extending to a $208 net win.](brute_force/results/vegas-earnings.png)
 
-*Net earnings for the frozen payout-focused policy on 250,000 confirmation deals. The chart and table summarize the saved outcomes; no new deals or policy fitting were used.*
+*Net earnings for the frozen payout-focused policy on 2,500,000 primary deals. The chart and table summarize the recorded outcomes; the policy was unchanged.*
 
 | Foundation cards | Net earnings | Deals | Probability |
 |:--|:--|:--|:--|
-| 0 | −$52.00 | 1,175 | 0.4700% |
-| 1–5 | −$47.00 to −$27.00 | 81,094 | 32.4376% |
-| 6–10 | −$22.00 to −$2.00 | 103,416 | 41.3664% |
-| 11–15 | +$3.00 to +$23.00 | 39,377 | 15.7508% |
-| 16–25 | +$28.00 to +$73.00 | 16,086 | 6.4344% |
-| 26–51 | +$78.00 to +$203.00 | 1,718 | 0.6872% |
-| 52 | +$208.00 | 7,134 | 2.8536% |
+| 0 | −$52.00 | 11,431 | 0.4572% |
+| 1–5 | −$47.00 to −$27.00 | 809,015 | 32.3606% |
+| 6–10 | −$22.00 to −$2.00 | 1,037,433 | 41.4973% |
+| 11–15 | +$3.00 to +$23.00 | 393,742 | 15.7497% |
+| 16–25 | +$28.00 to +$73.00 | 161,122 | 6.4449% |
+| 26–51 | +$78.00 to +$203.00 | 16,482 | 0.6593% |
+| 52 | +$208.00 | 70,775 | 2.8310% |
 
 **These results do not isolate the value of splitting stacks.** The Vegas rules change both the stock-pass limit and permission to split face-up runs. Comparing Vegas with a four-pass game cannot tell us how much of the difference comes from splitting alone. That requires a matched one-pass comparison with splitting allowed and forbidden; this study has not performed it.
 
-The [complete 53-point earnings distributions](brute_force/results/vegas-earnings.json) contain every foundation count, net return, probability, quantile, and source hash. The payout-focused player is the `profit` record; other research records remain available in the data archive. The [earnings analyzer](brute_force/vegas_earnings.py) reconstructs them from the frozen confirmation outcomes. This is a new summary of existing test data; it changes no policy and makes no new selection. From the repository root, verify it with:
+On the separate 500,000-deal check, the same policy's mean net return was −$5.71, with a 95% interval of −$5.83 to −$5.59. These attempts are not pooled into the primary distribution.
+
+The [complete enlarged study](brute_force/results/large-sample-study.json) includes the 53-point earnings distribution, quantiles, event probabilities, and provenance for both samples. Its Vegas headline record uses the frozen `profit` policy. The [study analyzer](brute_force/large_sample_study.py) reconstructs these statistics from the retained outcomes, using the [payout analyzer](brute_force/vegas_earnings.py). The [original multi-policy payout study](brute_force/results/vegas-earnings.json) remains in the archive. Verify the current results with:
 
 ```bash
 cd original
-python3 -m brute_force.vegas_earnings --check
+python3 -m brute_force.large_sample_study --check
 ```
 
-To regenerate the chart with the [plotting script](../scripts/plot_vegas_earnings.py), run `python3 scripts/plot_vegas_earnings.py` from the repository root with the optional Matplotlib dependency installed.
+To regenerate the chart with the [plotting script](../scripts/plot_vegas_earnings.py), run `python3 scripts/plot_vegas_earnings.py --report original/brute_force/results/large-sample-study.json --split primary` from the repository root with the optional Matplotlib dependency installed.
 
-## Progress, winning chances, and logistic fits {#progress-and-winning}
+## Progress and winning chances {#progress-and-winning}
 
-This section covers **all five variants**, using the same selected single-attempt players as the main results: the win-focused player for draw one and draw three, and the payout-focused player for Vegas. Each uses 250,000 held-out deals. We replayed the frozen policies to record observations, requiring an exact match to every original win/loss and final foundation count, plus aggregate moves and cutoffs. No player was retuned.
+This section covers **all five variants**, using the same selected single-attempt players as the main results: the win-focused player for draw one and draw three, and the payout-focused player for Vegas. The primary statistics use **2,500,000 new held-out deals per variant**, with a separate 500,000-deal replication. The players and their move budgets were frozen before these runs. We recorded foundation counts, card observations, and stock cycles on the same attempts. No player was retuned.
 
 At a threshold x, each graph asks: **among attempts that reached at least x cards, what fraction eventually won?** Each deal counts once per threshold, regardless of how long it stayed there. These are fixed-policy continuation rates; they do not determine whether a different continuation could win.
 
-> **Conditional win rate = winning attempts reaching x ÷ all attempts reaching x.**
+> **Measured win rate = winning attempts reaching x ÷ all attempts reaching x.**
 
 The left graph counts foundation cards. The right counts **distinct cards actually observed**: the initial seven face-up tableau cards, later tableau reveals, and each exposed waste top. Previously seen cards remain counted through burial and recycling, and cards in foundations remain counted. In draw three, the other cards in a newly drawn packet are not counted until individually exposed. This assumes perfect memory and excludes deductions about unseen identities and the model's ability to peek. It measures what has been exposed during the attempt, even though the computer policy itself has access to hidden identities.
 
 All these games forbid foundation returns, so foundation counts never decrease. Cumulative observed counts never decrease either. The maximum reached can therefore be read from the final count. At 52 foundation cards the game is already won; observing all 52 cards is a different milestone.
 
-| Variant | Before play | Reached 20 foundations | Reached 30 foundations | Observed all 52 |
-|:--|:--|:--|:--|:--|
-| Draw one / four passes | 54.36% | 93.14% | 98.86% | 99.81% |
-| Draw one / unlimited | 56.00% | 93.95% | 98.97% | 100.00% |
-| Draw three / four passes | 10.95% | 76.40% | 94.42% | 96.55% |
-| Draw three / unlimited | 16.59% | 84.72% | 97.06% | 98.07% |
-| Vegas / one pass | 2.85% | 50.66% | 92.24% | 60.76% |
+### How many cards for a 50% win rate? {#progress-milestones}
 
-**These are conditional comparisons, not causal effects.** Every winner reaches every threshold, so the numerator stays fixed while the qualifying group shrinks. Both empirical curves must be nondecreasing by construction. The curves are not human win rates or optimal-play probabilities. Shading shows pointwise 95% Wilson intervals for the empirical proportions; overlapping thresholds do not provide independent observations or simultaneous bands.
+These are the **first whole-card thresholds** where the measured eventual win rate reaches or exceeds 50%. They are taken directly from the recorded attempts, without curve fitting or interpolation.
 
-### Reading the logistic fits {#progress-logistic-models}
+| Variant | Win rate before play | Foundation cards for ≥50% | Observed cards for ≥50% |
+|:--|:--|:--|:--|
+| Draw one / four passes | 54.35% | Already (0) | Already (7) |
+| Draw one / unlimited | 55.97% | Already (0) | Already (7) |
+| Draw three / four passes | 10.94% | 14 | 46 |
+| Draw three / unlimited | 16.51% | 12 | 44 |
+| Vegas / one pass | 2.83% | 20 | 52 |
 
-We fit two simple descriptive families separately to each curve, then display the one with smaller unweighted root-mean-square error (RMSE). Both estimate two coefficients, **b** and **m**:
+**Already** means that this player's win rate exceeds 50% from the initial deal, with zero foundation cards and seven observed cards. It does not mean that every starting position is more likely than not to win. The tables below also give the 75%, 90%, 95%, and 99% milestones. Because cards come in whole numbers, the measured rate can jump past the target; we report the actual rate alongside the count. **Not reached** means that even the last measured threshold did not attain the target.
 
-> **p(x) ≈ c + (1 − c) / (1 + exp[−b(x − m)]).**
-
-For an **ordinary logistic**, c=0. For a **baseline-adjusted logistic**, c is fixed at that player's overall win rate. It is a lower asymptote, not a constraint that the fitted curve exactly match the first empirical point.
-
-**m** is the card count halfway between the curve's asymptotes: its fitted probability is (1+c)/2. It means a 50% chance only when c=0. **b** controls steepness. In the ordinary model, each additional card multiplies the conditional odds by exp(b), and the odds double over ln(2)/b cards. With a nonzero floor, that interpretation applies to the rescaled probability q=(p−c)/(1−c), not to the actual win odds.
-
-The tables give the fitted probability at m in parentheses. Any midpoint outside the measured card-count range is an extrapolation, not a milestone reached during play.
-
-We fit foundation thresholds 0–51, excluding 52 because it is already a win, and observed thresholds 7–52. RMSE and maximum errors below are in **percentage points**. The fits and family choice describe these same data; they have not been independently validated. We do not report coefficient p-values or standard errors that would incorrectly treat the thresholds as independent trials. The exact empirical probabilities remain the primary results.
+**These are conditional comparisons, not causal effects.** Every winner reaches every card-count threshold, so the numerator stays fixed while the qualifying group shrinks. Both card-count graphs must be nondecreasing by construction. These statistics are not human win rates, optimal-play probabilities, or guarantees for individual positions. The plotted points are empirical rates; connecting lines only join adjacent measured points. Shading shows pointwise 95% Wilson intervals. Overlapping thresholds are not independent, and these bands are not confidence intervals for the milestone's location.
 
 ### Draw one / four passes {#progress-draw1-limited}
 
-![Draw one / four passes: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/draw1_limited-progress-logistic.png)
+![Draw one / four passes: measured eventual win rates against foundation cards and distinct observed cards, with pointwise intervals.](brute_force/results/draw1_limited-progress.png)
 
-| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
-|:--|:--|:--|:--|:--|:--|:--|
-| Foundation cards | Baseline-adjusted | 54.3632% | 0.26636 | 12.53 (77.2%) | 1.075 | 2.427 |
-| Observed cards | Baseline-adjusted | 54.3632% | 0.38367 | 44.67 (77.2%) | 1.041 | 3.474 |
+| Target win rate | Foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | Already (0) | 54.35% | Already (7) | 54.35% |
+| 75% | 12 | 77.05% | 45 | 76.89% |
+| 90% | 18 | 90.48% | 49 | 94.29% |
+| 95% | 22 | 95.08% | 50 | 98.21% |
+| 99% | 31 | 99.11% | 51 | 99.33% |
 
-Of **136,160 attempts** that observed all 52 cards, **135,908 eventually won (99.81%)**. [Empirical curves without fits](brute_force/results/draw1_limited-progress.png) · [Download fitted-curve SVG](brute_force/results/draw1_limited-progress-logistic.svg).
+Of **1,361,269 attempts** that observed all 52 cards, **1,358,709 eventually won (99.81%)**. [Download graph SVG](brute_force/results/draw1_limited-progress.svg).
 
 ### Draw one / unlimited {#progress-draw1-unlimited}
 
-![Draw one / unlimited: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/draw1_unlimited-progress-logistic.png)
+![Draw one / unlimited: measured eventual win rates against foundation cards and distinct observed cards, with pointwise intervals.](brute_force/results/draw1_unlimited-progress.png)
 
-| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
-|:--|:--|:--|:--|:--|:--|:--|
-| Foundation cards | Baseline-adjusted | 56.0012% | 0.26489 | 11.92 (78.0%) | 1.083 | 2.567 |
-| Observed cards | Baseline-adjusted | 56.0012% | 0.37002 | 44.05 (78.0%) | 1.038 | 3.625 |
+| Target win rate | Foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | Already (0) | 55.97% | Already (7) | 55.97% |
+| 75% | 11 | 76.99% | 44 | 76.37% |
+| 90% | 17 | 90.21% | 48 | 91.66% |
+| 95% | 22 | 95.58% | 49 | 95.94% |
+| 99% | 31 | 99.20% | 50 | 99.19% |
 
-Of **140,003 attempts** that observed all 52 cards, **140,003 eventually won (100.00%)**. [Empirical curves without fits](brute_force/results/draw1_unlimited-progress.png) · [Download fitted-curve SVG](brute_force/results/draw1_unlimited-progress-logistic.svg).
+Of **1,399,153 attempts** that observed all 52 cards, **1,399,153 eventually won (100.00%)**. [Download graph SVG](brute_force/results/draw1_unlimited-progress.svg).
 
 ### Draw three / four passes {#progress-draw3-limited}
 
-![Draw three / four passes: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/draw3_limited-progress-logistic.png)
+![Draw three / four passes: measured eventual win rates against foundation cards and distinct observed cards, with pointwise intervals.](brute_force/results/draw3_limited-progress.png)
 
-| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
-|:--|:--|:--|:--|:--|:--|:--|
-| Foundation cards | Ordinary | 0.0000% | 0.17968 | 13.60 (50.0%) | 0.713 | 2.951 |
-| Observed cards | Baseline-adjusted | 10.9476% | 0.28504 | 46.08 (55.5%) | 2.717 | 10.442 |
+| Target win rate | Foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | 14 | 52.38% | 46 | 50.39% |
+| 75% | 20 | 76.52% | 50 | 81.38% |
+| 90% | 27 | 91.30% | 52 | 96.46% |
+| 95% | 31 | 95.23% | 52 | 96.46% |
+| 99% | 39 | 99.01% | Not reached | — |
 
-Of **28,348 attempts** that observed all 52 cards, **27,369 eventually won (96.55%)**. **The observed-card logistic underestimates the final point by 10.44 percentage points**; it misses part of the sharp final increase. Use the empirical rate for this milestone. [Empirical curves without fits](brute_force/results/draw3_limited-progress.png) · [Download fitted-curve SVG](brute_force/results/draw3_limited-progress-logistic.svg).
+Of **283,421 attempts** that observed all 52 cards, **273,401 eventually won (96.46%)**. [Download graph SVG](brute_force/results/draw3_limited-progress.svg).
 
 ### Draw three / unlimited {#progress-draw3-unlimited}
 
-![Draw three / unlimited: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/draw3_unlimited-progress-logistic.png)
+![Draw three / unlimited: measured eventual win rates against foundation cards and distinct observed cards, with pointwise intervals.](brute_force/results/draw3_unlimited-progress.png)
 
-| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
-|:--|:--|:--|:--|:--|:--|:--|
-| Foundation cards | Ordinary | 0.0000% | 0.18294 | 10.83 (50.0%) | 0.943 | 4.477 |
-| Observed cards | Baseline-adjusted | 16.5932% | 0.26380 | 44.69 (58.3%) | 2.597 | 8.662 |
+| Target win rate | Foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | 12 | 54.77% | 44 | 50.55% |
+| 75% | 17 | 76.02% | 49 | 81.70% |
+| 90% | 23 | 90.46% | 51 | 93.61% |
+| 95% | 28 | 95.69% | 52 | 98.17% |
+| 99% | 35 | 99.11% | Not reached | — |
 
-Of **42,300 attempts** that observed all 52 cards, **41,483 eventually won (98.07%)**. **The observed-card logistic underestimates the final point by 8.66 percentage points**; it misses part of the sharp final increase. Use the empirical rate for this milestone. [Empirical curves without fits](brute_force/results/draw3_unlimited-progress.png) · [Download fitted-curve SVG](brute_force/results/draw3_unlimited-progress-logistic.svg).
+Of **420,407 attempts** that observed all 52 cards, **412,715 eventually won (98.17%)**. [Download graph SVG](brute_force/results/draw3_unlimited-progress.svg).
 
 ### Vegas / one pass {#progress-vegas}
 
-![Vegas / one pass: eventual win probability against foundation cards and observed cards, with fitted logistic curves.](brute_force/results/vegas-progress-logistic.png)
+![Vegas / one pass: measured eventual win rates against foundation cards and distinct observed cards, with pointwise intervals.](brute_force/results/vegas-progress.png)
 
-| Curve | Displayed model | Floor c | Slope b | Midpoint m (win chance) | RMSE (pp) | Max error (pp) |
-|:--|:--|:--|:--|:--|:--|:--|
-| Foundation cards | Ordinary | 0.0000% | 0.23487 | 19.86 (50.0%) | 0.635 | 1.920 |
-| Observed cards | Baseline-adjusted | 2.8536% | 0.45045 | 51.52 (51.4%) | 1.121 | 4.045 |
+| Target win rate | Foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | 20 | 50.07% | 52 | 60.99% |
+| 75% | 25 | 76.68% | Not reached | — |
+| 90% | 29 | 90.19% | Not reached | — |
+| 95% | 32 | 95.47% | Not reached | — |
+| 99% | 37 | 99.19% | Not reached | — |
 
-Of **11,742 attempts** that observed all 52 cards, **7,134 eventually won (60.76%)**. [Empirical curves without fits](brute_force/results/vegas-progress.png) · [Download fitted-curve SVG](brute_force/results/vegas-progress-logistic.svg).
+Of **116,053 attempts** that observed all 52 cards, **70,775 eventually won (60.99%)**. [Download graph SVG](brute_force/results/vegas-progress.svg).
 
-### Why the Vegas foundation curve looks logistic {#why-logistic}
+### Stock cycles in the unlimited games {#stock-cycles}
 
-The ordinary fit is **p(k) ≈ 1 / (1 + exp[−0.23487(k − 19.86)])**. A memorable approximation is **p(k) ≈ 1 / (1 + 2^((20 − k)/3))**: about 50% at 20 foundation cards, with conditional odds doubling roughly every three additional cards. Its coefficients summarize this policy's attempts; they are not universal constants of Klondike.
+For draw one and draw three with unlimited recycles, these graphs show the **eventual win rate among attempts that reached at least a given stock cycle**. Cycle 1 is the initial pass through the stock; each actual recycle starts the next cycle. Thus cycle 3 means the initial pass plus two recycles. We count **passes begun**, not completed passes.
 
-There is a direct mathematical interpretation. Let W be the number of wins and L(k) the number of losing attempts that reached at least k foundations. Then **p(k)=W/(W+L(k))**, so **p(k)/(1−p(k))=W/L(k)**. If the remaining group of losing attempts shrinks approximately exponentially with k, the odds grow approximately exponentially and p(k) looks logistic. This is an empirical explanation in terms of the distribution of failed attempts, not a proof that one extra foundation card causes a fixed benefit.
+![Unlimited draw-one and draw-three: measured eventual win rates by stock cycles reached, with confidence intervals and the number of qualifying attempts.](brute_force/results/unlimited-cycle-progress.png)
 
-For this fit, RMSE is 0.635 percentage points and maximum error is 1.920 points. The main discrepancy is near the start; a logistic also approaches 100% asymptotically, while reaching 52 foundations is an exact win. In Vegas, observing all cards can leave one-pass waste access blocked, so the observed-card curve need not approach 100% over the physically possible range. Do not extrapolate either fit beyond its card-count domain.
+The upper panels show measured win rates with pointwise 95% Wilson intervals. The lower panels show how many attempts reached each cycle, on a logarithmic count axis; late-cycle percentages can represent small samples. Tall error bars at the far right show uncertainty from those tiny groups. The graphs include the full observed range and use no curve fits.
+
+| Cycle reached | Draw one: attempts | Draw one: win rate | Draw three: attempts | Draw three: win rate |
+|:--|:--|:--|:--|:--|
+| 1 | 2,500,000 | 55.97% | 2,500,000 | 16.51% |
+| 2 | 2,494,255 | 55.87% | 2,454,242 | 16.72% |
+| 3 | 2,242,407 | 51.50% | 2,177,297 | 17.04% |
+| 4 | 1,838,620 | 42.62% | 1,788,256 | 15.18% |
+| 5 | 1,583,771 | 36.33% | 1,371,867 | 11.93% |
+| 10 | 805,555 | 17.39% | 237,900 | 1.12% |
+| 20 | 163,206 | 4.52% | 4,179 | 0.00% |
+| 84 | 1 | 0.00% | 0 | — |
+
+At cycle k, the numerator is **eventual winners that reached cycle k**, and the denominator is **all attempts that reached cycle k**. Both earlier wins and earlier losses leave the later-cycle groups. Unlike the foundation and observed-card graphs, these percentages can rise or fall. They do not measure the benefit of granting one more recycle, or the fraction of wins completed by a given cycle.
+
+We used the same 2,500,000 new held-out deals for each frozen unlimited player. Instrumentation recorded actual selected recycle moves separately from the engine's normalized unlimited-recycle state. The counters do not affect move scores or decisions; replay tests checked that instrumentation preserved play. The 1,000-move budget and the player's repeated-position stopping rule still apply.
+
+[Complete cycle statistics](brute_force/results/large-sample-study.json) · [Run protocol](brute_force/results/large-sample.protocol.json) · [Download graph SVG](brute_force/results/unlimited-cycle-progress.svg). From `original/`, verify with `python3 -m brute_force.large_sample_study --check`; from the repository root, regenerate the figure with `python3 scripts/plot_cycles.py --report original/brute_force/results/large-sample-study.json` (Matplotlib).
+
+### How stable are these milestones? {#progress-milestone-check}
+
+We also ran the same frozen players on **500,000 separate fresh deals per variant**, using the same indexed deals across variants and the same 1,000-move limit. These were model-only attempts, with no exact-search fallback. These additional attempts provide a separate check; they are not pooled into the primary tables.
+
+The 50% milestone agrees in **9 of 10 comparisons**. Across all five targets and both card counts, **47 of 50 entries agree**, including targets not reached in either sample. The changed milestones are listed below. The largest change is 1 card.
+
+| Variant | Progress measure | Target | Primary 2,500,000 deals | Separate 500,000 deals |
+|:--|:--|:--|:--|:--|
+| Draw three / four passes | Foundation cards | 90% | 27 | 26 |
+| Draw three / unlimited | Foundation cards | 50% | 12 | 11 |
+| Draw three / unlimited | Foundation cards | 95% | 28 | 27 |
+
+Treat a milestone as an estimated crossing, not a sharp boundary. For example, Draw three / unlimited has a measured 49.9545% win rate at 11 foundation cards in the primary sample and 50.0027% in the separate sample. Their first 50% crossings are 12 and 11 cards, respectively. A small sampling change can move the first whole-card threshold.
 
 ### Data and reproduction
 
-The [complete progress data](brute_force/results/progress-study.json) includes every threshold's denominator, win count, probability, and interval. The [fit records](brute_force/results/progress-logistic.json) retain both descriptive families and their errors. [Replay provenance](brute_force/results/progress-study.collection.json) binds observations to the frozen study and an isolated recording build; the original engine source is preserved.
+The [enlarged study data](brute_force/results/large-sample-study.json) includes every threshold's denominator, win count, probability, and interval. The [milestone records](brute_force/results/large-sample-milestones.json) retain each crossing and the immediately preceding threshold, with the corresponding rates and sample counts. A crossing is checked using integer counts before rounding percentages. The [enlarged-run protocol](brute_force/results/large-sample.protocol.json) fixes the samples, seeds, policies, and move budget. Per-batch outcomes and hashes allow every statistic to be reconstructed. Primary and replication samples are separate; neither was used to select weights. The original engine source is preserved.
 
-From `original/`, verify with `python3 -m brute_force.progress_study --check`. From the repository root, verify fit arithmetic with `python3 scripts/fit_progress.py --check`. Generate empirical figures with `python3 scripts/plot_progress.py` (Matplotlib), or refit and render fitted figures with `python3 scripts/fit_progress.py` (SciPy and Matplotlib).
+From `original/`, verify with `python3 -m brute_force.large_sample_study --check` and `python3 -m brute_force.large_sample_milestones --check`. From the repository root, regenerate empirical figures with `python3 scripts/plot_progress.py --report original/brute_force/results/large-sample-study.json` (Matplotlib).
 
 ## Training, confirmation, and computation limits {#search-confirmation-and-computation-limits}
 
 Training used 5,000 common deals (seed 2026092601), rule-sensitive starting points, a coordinate sweep, and 24 sparse mutation proposals per family. The training record contains 231–340 distinct candidate evaluations per variant across its families. Up to 4 leading candidates plus the family's starting policy were evaluated on 50,000 different deals (seed 2026092602). Validation selected the single policies. Complete wins were primary, except for the Vegas foundation objective.
 
-All selections were frozen before the 250,000-deal confirmation (seed 2026092699). Every frozen policy was reported. The test selected no weights. The front page presents the selected single-attempt players and playable scorecards; the complete research records retain the other evaluations. This search was not exhaustive. Unlimited-pass models fixed consumed-pass-pressure coefficients to zero.
+All selections were frozen before the original 250,000-deal confirmation (seed 2026092699). Every frozen policy was reported. The test selected no weights. The front page presents the selected single-attempt players and playable scorecards; the complete research records retain the other evaluations. This search was not exhaustive. Unlimited-pass models fixed consumed-pass-pressure coefficients to zero.
+
+The current results evaluate both reported players for every variant on 2,500,000 new primary deals and 500,000 separate replication deals, with unchanged weights and the same move limit. The [enlarged-study protocol](brute_force/results/large-sample.protocol.json) records the new seeds, indexed chunk ranges, source hashes, and frozen policies. The original training and test samples are excluded.
 
 ### Runs stopped by the move limit
 
-**No tested run was stopped by the 1,000-move limit.** The table counts runs that reached this limit without winning. A zero means no run was cut short by the move budget; it is not a win count, loss count, or count of unsolvable deals. A run can also stop when no eligible continuation remains after move pruning and repeated-position avoidance. That is a failure of this policy's trajectory, not a proof that the deal cannot be won. Increasing the move limit alone cannot extend a trajectory that has already stopped this way.
+**No primary-sample run was stopped by the 1,000-move limit.** The table counts runs that reached this limit without winning. A zero means no run was cut short by the move budget; it is not a win count, loss count, or count of unsolvable deals. A run can also stop when no eligible continuation remains after move pruning and repeated-position avoidance. That is a failure of this policy's trajectory, not a proof that the deal cannot be won. Increasing the move limit alone cannot extend a trajectory that has already stopped this way.
 
-This table follows the selected single-attempt players in the main results, including the payout-focused Vegas player.
+The table follows the headline players, including the payout-focused Vegas player. The separate eight-feature column reports the scorecards on the same primary deals.
 
-| Variant | Attempts stopped by the move limit | Test deals |
-|:--|:--|:--|
-| Draw one / four passes | 0 | 250,000 |
-| Draw one / unlimited | 0 | 250,000 |
-| Draw three / four passes | 0 | 250,000 |
-| Draw three / unlimited | 0 | 250,000 |
-| Vegas / one pass | 0 | 250,000 |
+| Variant | Headline attempts stopped | Eight-feature attempts stopped | Primary deals |
+|:--|:--|:--|:--|
+| Draw one / four passes | 0 | 0 | 2,500,000 |
+| Draw one / unlimited | 0 | 0 | 2,500,000 |
+| Draw three / four passes | 0 | 0 | 2,500,000 |
+| Draw three / unlimited | 0 | 0 | 2,500,000 |
+| Vegas / one pass | 0 | 0 | 2,500,000 |
 
 ## All 42 features explained {#feature-catalog}
 
@@ -640,7 +686,9 @@ These three features apply when playing the current waste top to either the tabl
 
 ## Evidence and reproduction
 
-The [frozen protocol](brute_force/results/variant-study.protocol.json), [training and validation record](brute_force/results/variant-study.training.json), [confirmation results](brute_force/results/variant-study.confirmation.json), and [selected weights](brute_force/results/variant-study.selected-policies.json) record the rules, seeds, and outcomes. Indexed outcomes, source hashes, and executable hashes document provenance. Different C++ standard-library shuffles can produce different deals; exact replay requires matching the build.
+The [current enlarged results](brute_force/results/large-sample-study.json) and [enlarged-study protocol](brute_force/results/large-sample.protocol.json) document both current samples, including all ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` to reconstruct and verify the statistics from retained outcomes.
+
+The original [frozen protocol](brute_force/results/variant-study.protocol.json), [training and validation record](brute_force/results/variant-study.training.json), [confirmation results](brute_force/results/variant-study.confirmation.json), and [selected weights](brute_force/results/variant-study.selected-policies.json) record the rules, seeds, and outcomes. Indexed outcomes, source hashes, and executable hashes document provenance. Different C++ standard-library shuffles can produce different deals; exact replay requires matching the build.
 
 Build the native player from the repository root, then run a selected policy in Python:
 

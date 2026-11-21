@@ -1,0 +1,1550 @@
+{
+  "collection_file": "cycle-study.collection.json",
+  "collection_sha256": "22b3ab064d142fb3e59bb5314b3474bd241eb2c09164774bf29cb8d50adbfe04",
+  "counting": "Each attempt contributes once to each pass it begins. Both the denominator and winning numerator are restricted to attempts reaching that pass. A win in an earlier pass is absent from later-pass numerators; the curve need not be increasing.",
+  "cycle_definition": "Stock passes begun: every deal starts in pass 1; each actual chosen recycle begins the next pass. A pass need not be completed. Counts are separate from the normalized unlimited-rule recycle field and never affect policy decisions.",
+  "estimand": "P(eventual win under this frozen policy | attempt begins at least stock pass k)",
+  "interpretation": "Descriptive selection among this player's attempts, not the effect of choosing another recycle or a guarantee for a particular board.",
+  "schema_version": 1,
+  "uncertainty": "Pointwise 95% Wilson intervals for fixed-policy conditional rates. Successive thresholds reuse overlapping attempts; far-tail samples can be small.",
+  "variants": {
+    "draw1_unlimited": {
+      "config": {
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "histogram": [
+        {
+          "cycles": 1,
+          "deals": 593,
+          "wins": 572
+        },
+        {
+          "cycles": 2,
+          "deals": 25232,
+          "wins": 23912
+        },
+        {
+          "cycles": 3,
+          "deals": 40519,
+          "wins": 37173
+        },
+        {
+          "cycles": 4,
+          "deals": 25430,
+          "wins": 20824
+        },
+        {
+          "cycles": 5,
+          "deals": 19478,
+          "wins": 13899
+        },
+        {
+          "cycles": 6,
+          "deals": 17193,
+          "wins": 10661
+        },
+        {
+          "cycles": 7,
+          "deals": 15258,
+          "wins": 8133
+        },
+        {
+          "cycles": 8,
+          "deals": 13802,
+          "wins": 6287
+        },
+        {
+          "cycles": 9,
+          "deals": 12029,
+          "wins": 4625
+        },
+        {
+          "cycles": 10,
+          "deals": 10906,
+          "wins": 3506
+        },
+        {
+          "cycles": 11,
+          "deals": 9628,
+          "wins": 2552
+        },
+        {
+          "cycles": 12,
+          "deals": 8696,
+          "wins": 1984
+        },
+        {
+          "cycles": 13,
+          "deals": 7585,
+          "wins": 1502
+        },
+        {
+          "cycles": 14,
+          "deals": 6372,
+          "wins": 1044
+        },
+        {
+          "cycles": 15,
+          "deals": 5620,
+          "wins": 905
+        },
+        {
+          "cycles": 16,
+          "deals": 4587,
+          "wins": 593
+        },
+        {
+          "cycles": 17,
+          "deals": 4078,
+          "wins": 473
+        },
+        {
+          "cycles": 18,
+          "deals": 3491,
+          "wins": 365
+        },
+        {
+          "cycles": 19,
+          "deals": 3115,
+          "wins": 280
+        },
+        {
+          "cycles": 20,
+          "deals": 2717,
+          "wins": 187
+        },
+        {
+          "cycles": 21,
+          "deals": 2245,
+          "wins": 147
+        },
+        {
+          "cycles": 22,
+          "deals": 1826,
+          "wins": 122
+        },
+        {
+          "cycles": 23,
+          "deals": 1526,
+          "wins": 86
+        },
+        {
+          "cycles": 24,
+          "deals": 1178,
+          "wins": 56
+        },
+        {
+          "cycles": 25,
+          "deals": 970,
+          "wins": 45
+        },
+        {
+          "cycles": 26,
+          "deals": 806,
+          "wins": 18
+        },
+        {
+          "cycles": 27,
+          "deals": 669,
+          "wins": 16
+        },
+        {
+          "cycles": 28,
+          "deals": 575,
+          "wins": 8
+        },
+        {
+          "cycles": 29,
+          "deals": 538,
+          "wins": 8
+        },
+        {
+          "cycles": 30,
+          "deals": 496,
+          "wins": 8
+        },
+        {
+          "cycles": 31,
+          "deals": 447,
+          "wins": 4
+        },
+        {
+          "cycles": 32,
+          "deals": 450,
+          "wins": 2
+        },
+        {
+          "cycles": 33,
+          "deals": 382,
+          "wins": 2
+        },
+        {
+          "cycles": 34,
+          "deals": 343,
+          "wins": 1
+        },
+        {
+          "cycles": 35,
+          "deals": 257,
+          "wins": 1
+        },
+        {
+          "cycles": 36,
+          "deals": 223,
+          "wins": 1
+        },
+        {
+          "cycles": 37,
+          "deals": 172,
+          "wins": 1
+        },
+        {
+          "cycles": 38,
+          "deals": 120,
+          "wins": 0
+        },
+        {
+          "cycles": 39,
+          "deals": 100,
+          "wins": 0
+        },
+        {
+          "cycles": 40,
+          "deals": 62,
+          "wins": 0
+        },
+        {
+          "cycles": 41,
+          "deals": 70,
+          "wins": 0
+        },
+        {
+          "cycles": 42,
+          "deals": 41,
+          "wins": 0
+        },
+        {
+          "cycles": 43,
+          "deals": 34,
+          "wins": 0
+        },
+        {
+          "cycles": 44,
+          "deals": 29,
+          "wins": 0
+        },
+        {
+          "cycles": 45,
+          "deals": 23,
+          "wins": 0
+        },
+        {
+          "cycles": 46,
+          "deals": 13,
+          "wins": 0
+        },
+        {
+          "cycles": 47,
+          "deals": 12,
+          "wins": 0
+        },
+        {
+          "cycles": 48,
+          "deals": 16,
+          "wins": 0
+        },
+        {
+          "cycles": 49,
+          "deals": 9,
+          "wins": 0
+        },
+        {
+          "cycles": 50,
+          "deals": 5,
+          "wins": 0
+        },
+        {
+          "cycles": 51,
+          "deals": 7,
+          "wins": 0
+        },
+        {
+          "cycles": 52,
+          "deals": 5,
+          "wins": 0
+        },
+        {
+          "cycles": 53,
+          "deals": 4,
+          "wins": 0
+        },
+        {
+          "cycles": 54,
+          "deals": 2,
+          "wins": 0
+        },
+        {
+          "cycles": 55,
+          "deals": 2,
+          "wins": 0
+        },
+        {
+          "cycles": 56,
+          "deals": 3,
+          "wins": 0
+        },
+        {
+          "cycles": 57,
+          "deals": 1,
+          "wins": 0
+        },
+        {
+          "cycles": 58,
+          "deals": 5,
+          "wins": 0
+        },
+        {
+          "cycles": 59,
+          "deals": 0,
+          "wins": 0
+        },
+        {
+          "cycles": 60,
+          "deals": 2,
+          "wins": 0
+        },
+        {
+          "cycles": 61,
+          "deals": 2,
+          "wins": 0
+        },
+        {
+          "cycles": 62,
+          "deals": 0,
+          "wins": 0
+        },
+        {
+          "cycles": 63,
+          "deals": 0,
+          "wins": 0
+        },
+        {
+          "cycles": 64,
+          "deals": 0,
+          "wins": 0
+        },
+        {
+          "cycles": 65,
+          "deals": 0,
+          "wins": 0
+        },
+        {
+          "cycles": 66,
+          "deals": 0,
+          "wins": 0
+        },
+        {
+          "cycles": 67,
+          "deals": 0,
+          "wins": 0
+        },
+        {
+          "cycles": 68,
+          "deals": 1,
+          "wins": 0
+        }
+      ],
+      "label": "Draw one / unlimited",
+      "max_cycles": 68,
+      "max_steps": 1000,
+      "policy": "full",
+      "rows": [
+        {
+          "deals_reaching": 250000,
+          "threshold": 1,
+          "wilson_95_ci": [
+            0.5580652972242518,
+            0.5619568585350724
+          ],
+          "win_probability": 0.560012,
+          "wins": 140003
+        },
+        {
+          "deals_reaching": 249407,
+          "threshold": 2,
+          "wilson_95_ci": [
+            0.5571006121400042,
+            0.5609977023827957
+          ],
+          "win_probability": 0.5590500667583508,
+          "wins": 139431
+        },
+        {
+          "deals_reaching": 224175,
+          "threshold": 3,
+          "wilson_95_ci": [
+            0.5132381817072538,
+            0.5173757689909464
+          ],
+          "win_probability": 0.515307237649158,
+          "wins": 115519
+        },
+        {
+          "deals_reaching": 183656,
+          "threshold": 4,
+          "wilson_95_ci": [
+            0.4243306232829016,
+            0.42885448356558864
+          ],
+          "win_probability": 0.42659101799015553,
+          "wins": 78346
+        },
+        {
+          "deals_reaching": 158226,
+          "threshold": 5,
+          "wilson_95_ci": [
+            0.36117649823010334,
+            0.3659166998551763
+          ],
+          "win_probability": 0.3635432861855826,
+          "wins": 57522
+        },
+        {
+          "deals_reaching": 138748,
+          "threshold": 6,
+          "wilson_95_ci": [
+            0.31196675708909904,
+            0.3168525835516163
+          ],
+          "win_probability": 0.3144045319572174,
+          "wins": 43623
+        },
+        {
+          "deals_reaching": 121555,
+          "threshold": 7,
+          "wilson_95_ci": [
+            0.26867752261638983,
+            0.27367579917924795
+          ],
+          "win_probability": 0.27116942947636874,
+          "wins": 32962
+        },
+        {
+          "deals_reaching": 106297,
+          "threshold": 8,
+          "wilson_95_ci": [
+            0.23104748921159754,
+            0.23613452719848818
+          ],
+          "win_probability": 0.23358138047169721,
+          "wins": 24829
+        },
+        {
+          "deals_reaching": 92495,
+          "threshold": 9,
+          "wilson_95_ci": [
+            0.19789731052113593,
+            0.20305734873620981
+          ],
+          "win_probability": 0.20046488999405374,
+          "wins": 18542
+        },
+        {
+          "deals_reaching": 80466,
+          "threshold": 10,
+          "wilson_95_ci": [
+            0.1703574626531688,
+            0.17558383602661437
+          ],
+          "win_probability": 0.17295503690999925,
+          "wins": 13917
+        },
+        {
+          "deals_reaching": 69560,
+          "threshold": 11,
+          "wilson_95_ci": [
+            0.1470375832425078,
+            0.1523398091223007
+          ],
+          "win_probability": 0.1496693502012651,
+          "wins": 10411
+        },
+        {
+          "deals_reaching": 59932,
+          "threshold": 12,
+          "wilson_95_ci": [
+            0.12845317300242803,
+            0.1338580096915279
+          ],
+          "win_probability": 0.13113194954281518,
+          "wins": 7859
+        },
+        {
+          "deals_reaching": 51236,
+          "threshold": 13,
+          "wilson_95_ci": [
+            0.11193544495794572,
+            0.11745327140384793
+          ],
+          "win_probability": 0.11466546959169334,
+          "wins": 5875
+        },
+        {
+          "deals_reaching": 43651,
+          "threshold": 14,
+          "wilson_95_ci": [
+            0.09739949336553035,
+            0.1030328336439345
+          ],
+          "win_probability": 0.10018098096263545,
+          "wins": 4373
+        },
+        {
+          "deals_reaching": 37279,
+          "threshold": 15,
+          "wilson_95_ci": [
+            0.08644689606757955,
+            0.0922369487831079
+          ],
+          "win_probability": 0.08929960567611792,
+          "wins": 3329
+        },
+        {
+          "deals_reaching": 31659,
+          "threshold": 16,
+          "wilson_95_ci": [
+            0.07368799996247095,
+            0.07954655623270775
+          ],
+          "win_probability": 0.07656590542973563,
+          "wins": 2424
+        },
+        {
+          "deals_reaching": 27072,
+          "threshold": 17,
+          "wilson_95_ci": [
+            0.06470404771552588,
+            0.07068755089447581
+          ],
+          "win_probability": 0.06763445626477542,
+          "wins": 1831
+        },
+        {
+          "deals_reaching": 22994,
+          "threshold": 18,
+          "wilson_95_ci": [
+            0.05608495674812037,
+            0.06218011885433423
+          ],
+          "win_probability": 0.05905888492650257,
+          "wins": 1358
+        },
+        {
+          "deals_reaching": 19503,
+          "threshold": 19,
+          "wilson_95_ci": [
+            0.04791758558149666,
+            0.05408977747731971
+          ],
+          "win_probability": 0.050915243808644824,
+          "wins": 993
+        },
+        {
+          "deals_reaching": 16388,
+          "threshold": 20,
+          "wilson_95_ci": [
+            0.04048970167439841,
+            0.04673914704358836
+          ],
+          "win_probability": 0.04350744447156456,
+          "wins": 713
+        },
+        {
+          "deals_reaching": 13671,
+          "threshold": 21,
+          "wilson_95_ci": [
+            0.03537890948231255,
+            0.04183159873455923
+          ],
+          "win_probability": 0.038475605295881794,
+          "wins": 526
+        },
+        {
+          "deals_reaching": 11426,
+          "threshold": 22,
+          "wilson_95_ci": [
+            0.030040078069793287,
+            0.03661364250589869
+          ],
+          "win_probability": 0.03316996324172939,
+          "wins": 379
+        },
+        {
+          "deals_reaching": 9600,
+          "threshold": 23,
+          "wilson_95_ci": [
+            0.02372634918355838,
+            0.03019389315291628
+          ],
+          "win_probability": 0.026770833333333334,
+          "wins": 257
+        },
+        {
+          "deals_reaching": 8074,
+          "threshold": 24,
+          "wilson_95_ci": [
+            0.018258726066183263,
+            0.024554872168410513
+          ],
+          "win_probability": 0.021179093386177853,
+          "wins": 171
+        },
+        {
+          "deals_reaching": 6896,
+          "threshold": 25,
+          "wilson_95_ci": [
+            0.013911933018535837,
+            0.019978912186574393
+          ],
+          "win_probability": 0.016676334106728537,
+          "wins": 115
+        },
+        {
+          "deals_reaching": 5926,
+          "threshold": 26,
+          "wilson_95_ci": [
+            0.009360598450681747,
+            0.01489661986107069
+          ],
+          "win_probability": 0.01181235234559568,
+          "wins": 70
+        },
+        {
+          "deals_reaching": 5120,
+          "threshold": 27,
+          "wilson_95_ci": [
+            0.007753676423981741,
+            0.013293317259838245
+          ],
+          "win_probability": 0.01015625,
+          "wins": 52
+        },
+        {
+          "deals_reaching": 4451,
+          "threshold": 28,
+          "wilson_95_ci": [
+            0.005848053023849942,
+            0.011176449311811453
+          ],
+          "win_probability": 0.008088070096607504,
+          "wins": 36
+        },
+        {
+          "deals_reaching": 3876,
+          "threshold": 29,
+          "wilson_95_ci": [
+            0.005002811136246979,
+            0.010420875490083203
+          ],
+          "win_probability": 0.007223942208462332,
+          "wins": 28
+        },
+        {
+          "deals_reaching": 3338,
+          "threshold": 30,
+          "wilson_95_ci": [
+            0.0038820552401077632,
+            0.009236897098273179
+          ],
+          "win_probability": 0.005991611743559017,
+          "wins": 20
+        },
+        {
+          "deals_reaching": 2842,
+          "threshold": 31,
+          "wilson_95_ci": [
+            0.0024170587329433225,
+            0.00736614922981913
+          ],
+          "win_probability": 0.00422237860661506,
+          "wins": 12
+        },
+        {
+          "deals_reaching": 2395,
+          "threshold": 32,
+          "wilson_95_ci": [
+            0.0016935483475572916,
+            0.006577718912617743
+          ],
+          "win_probability": 0.003340292275574113,
+          "wins": 8
+        },
+        {
+          "deals_reaching": 1945,
+          "threshold": 33,
+          "wilson_95_ci": [
+            0.0014145499505637568,
+            0.006714104511806053
+          ],
+          "win_probability": 0.003084832904884319,
+          "wins": 6
+        },
+        {
+          "deals_reaching": 1563,
+          "threshold": 34,
+          "wilson_95_ci": [
+            0.0009956517611959892,
+            0.006561883019385301
+          ],
+          "win_probability": 0.0025591810620601407,
+          "wins": 4
+        },
+        {
+          "deals_reaching": 1220,
+          "threshold": 35,
+          "wilson_95_ci": [
+            0.000836632183669223,
+            0.007204816935220289
+          ],
+          "win_probability": 0.002459016393442623,
+          "wins": 3
+        },
+        {
+          "deals_reaching": 963,
+          "threshold": 36,
+          "wilson_95_ci": [
+            0.0005697301972490587,
+            0.007540657239237945
+          ],
+          "win_probability": 0.0020768431983385254,
+          "wins": 2
+        },
+        {
+          "deals_reaching": 740,
+          "threshold": 37,
+          "wilson_95_ci": [
+            0.00023858653810886025,
+            0.007614510047762176
+          ],
+          "win_probability": 0.0013513513513513514,
+          "wins": 1
+        },
+        {
+          "deals_reaching": 568,
+          "threshold": 38,
+          "wilson_95_ci": [
+            4.336808689942018e-19,
+            0.0067176990430465565
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 448,
+          "threshold": 39,
+          "wilson_95_ci": [
+            0.0,
+            0.008501784742640323
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 348,
+          "threshold": 40,
+          "wilson_95_ci": [
+            0.0,
+            0.010918152833864334
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 286,
+          "threshold": 41,
+          "wilson_95_ci": [
+            8.673617379884035e-19,
+            0.013253655416737953
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 216,
+          "threshold": 42,
+          "wilson_95_ci": [
+            0.0,
+            0.017473768784564303
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 175,
+          "threshold": 43,
+          "wilson_95_ci": [
+            0.0,
+            0.021479688468352062
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 141,
+          "threshold": 44,
+          "wilson_95_ci": [
+            0.0,
+            0.026521818075925633
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 112,
+          "threshold": 45,
+          "wilson_95_ci": [
+            0.0,
+            0.03316134706694386
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 89,
+          "threshold": 46,
+          "wilson_95_ci": [
+            0.0,
+            0.0413765452362525
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 76,
+          "threshold": 47,
+          "wilson_95_ci": [
+            0.0,
+            0.048113585065137306
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 64,
+          "threshold": 48,
+          "wilson_95_ci": [
+            0.0,
+            0.05662405979280531
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 48,
+          "threshold": 49,
+          "wilson_95_ci": [
+            0.0,
+            0.07410012966611745
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 39,
+          "threshold": 50,
+          "wilson_95_ci": [
+            0.0,
+            0.08966685370757138
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 34,
+          "threshold": 51,
+          "wilson_95_ci": [
+            6.938893903907228e-18,
+            0.10151455415332375
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 27,
+          "threshold": 52,
+          "wilson_95_ci": [
+            0.0,
+            0.12455502974186704
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 22,
+          "threshold": 53,
+          "wilson_95_ci": [
+            0.0,
+            0.14865487460862087
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 18,
+          "threshold": 54,
+          "wilson_95_ci": [
+            0.0,
+            0.17587922364665756
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 16,
+          "threshold": 55,
+          "wilson_95_ci": [
+            0.0,
+            0.19360768053443644
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 14,
+          "threshold": 56,
+          "wilson_95_ci": [
+            0.0,
+            0.21531080273763575
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 11,
+          "threshold": 57,
+          "wilson_95_ci": [
+            0.0,
+            0.25883296696803165
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 10,
+          "threshold": 58,
+          "wilson_95_ci": [
+            2.7755575615628914e-17,
+            0.27753279986288915
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 5,
+          "threshold": 59,
+          "wilson_95_ci": [
+            2.7755575615628914e-17,
+            0.43448246478317465
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 5,
+          "threshold": 60,
+          "wilson_95_ci": [
+            2.7755575615628914e-17,
+            0.43448246478317465
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 3,
+          "threshold": 61,
+          "wilson_95_ci": [
+            0.0,
+            0.5614970317550454
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1,
+          "threshold": 62,
+          "wilson_95_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1,
+          "threshold": 63,
+          "wilson_95_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1,
+          "threshold": 64,
+          "wilson_95_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1,
+          "threshold": 65,
+          "wilson_95_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1,
+          "threshold": 66,
+          "wilson_95_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1,
+          "threshold": 67,
+          "wilson_95_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1,
+          "threshold": 68,
+          "wilson_95_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        }
+      ],
+      "sample_size": 250000,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "cycles_file": "cycle-study-outcomes/draw1_unlimited.full.cycles.u16le.gz",
+        "cycles_gzip_sha256": "9133a00bfeefbecfc3ab4d59c0e605495cead3f1a5e557fef53a16bc92d01d8c",
+        "cycles_sha256": "cac7bdc02f6244578165710962b6113f226057e07cd822d703cb07e51b3e0ff0",
+        "foundations_file": "variant-study-outcomes/draw1_unlimited.full.foundations.u8.gz",
+        "foundations_sha256": "ab853234bd6755f603efab89d1be566126aa4059f82d8d534fbf851615dfc135",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/draw1_unlimited.full.wins.u8.gz",
+        "wins_sha256": "87ed93151b2bdfe06331ec57eb286e199b508feab8d2b5aba46f64f93553ca8d"
+      },
+      "test_seed": 2026092699,
+      "variant": "draw1_unlimited",
+      "wins": 140003
+    },
+    "draw3_unlimited": {
+      "config": {
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 3,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "histogram": [
+        {
+          "cycles": 1,
+          "deals": 4458,
+          "wins": 210
+        },
+        {
+          "cycles": 2,
+          "deals": 27516,
+          "wins": 3957
+        },
+        {
+          "cycles": 3,
+          "deals": 39015,
+          "wins": 9964
+        },
+        {
+          "cycles": 4,
+          "deals": 41646,
+          "wins": 10883
+        },
+        {
+          "cycles": 5,
+          "deals": 36271,
+          "wins": 7995
+        },
+        {
+          "cycles": 6,
+          "deals": 28964,
+          "wins": 4638
+        },
+        {
+          "cycles": 7,
+          "deals": 21557,
+          "wins": 2201
+        },
+        {
+          "cycles": 8,
+          "deals": 15607,
+          "wins": 972
+        },
+        {
+          "cycles": 9,
+          "deals": 11090,
+          "wins": 420
+        },
+        {
+          "cycles": 10,
+          "deals": 7616,
+          "wins": 143
+        },
+        {
+          "cycles": 11,
+          "deals": 5379,
+          "wins": 57
+        },
+        {
+          "cycles": 12,
+          "deals": 3618,
+          "wins": 26
+        },
+        {
+          "cycles": 13,
+          "deals": 2305,
+          "wins": 13
+        },
+        {
+          "cycles": 14,
+          "deals": 1600,
+          "wins": 2
+        },
+        {
+          "cycles": 15,
+          "deals": 1108,
+          "wins": 1
+        },
+        {
+          "cycles": 16,
+          "deals": 766,
+          "wins": 1
+        },
+        {
+          "cycles": 17,
+          "deals": 459,
+          "wins": 0
+        },
+        {
+          "cycles": 18,
+          "deals": 325,
+          "wins": 0
+        },
+        {
+          "cycles": 19,
+          "deals": 243,
+          "wins": 0
+        },
+        {
+          "cycles": 20,
+          "deals": 154,
+          "wins": 0
+        },
+        {
+          "cycles": 21,
+          "deals": 102,
+          "wins": 0
+        },
+        {
+          "cycles": 22,
+          "deals": 72,
+          "wins": 0
+        },
+        {
+          "cycles": 23,
+          "deals": 45,
+          "wins": 0
+        },
+        {
+          "cycles": 24,
+          "deals": 37,
+          "wins": 0
+        },
+        {
+          "cycles": 25,
+          "deals": 20,
+          "wins": 0
+        },
+        {
+          "cycles": 26,
+          "deals": 12,
+          "wins": 0
+        },
+        {
+          "cycles": 27,
+          "deals": 6,
+          "wins": 0
+        },
+        {
+          "cycles": 28,
+          "deals": 2,
+          "wins": 0
+        },
+        {
+          "cycles": 29,
+          "deals": 6,
+          "wins": 0
+        },
+        {
+          "cycles": 30,
+          "deals": 1,
+          "wins": 0
+        }
+      ],
+      "label": "Draw three / unlimited",
+      "max_cycles": 30,
+      "max_steps": 1000,
+      "policy": "full",
+      "rows": [
+        {
+          "deals_reaching": 250000,
+          "threshold": 1,
+          "wilson_95_ci": [
+            0.16447884534944698,
+            0.16739542096052504
+          ],
+          "win_probability": 0.165932,
+          "wins": 41483
+        },
+        {
+          "deals_reaching": 245542,
+          "threshold": 2,
+          "wilson_95_ci": [
+            0.16661547790518866,
+            0.1695736465710438
+          ],
+          "win_probability": 0.16808936963940996,
+          "wins": 41273
+        },
+        {
+          "deals_reaching": 218026,
+          "threshold": 3,
+          "wilson_95_ci": [
+            0.16957872388657103,
+            0.1727406621178314
+          ],
+          "win_probability": 0.17115389907625697,
+          "wins": 37316
+        },
+        {
+          "deals_reaching": 179011,
+          "threshold": 4,
+          "wilson_95_ci": [
+            0.15113583258346552,
+            0.15446922794111284
+          ],
+          "win_probability": 0.15279507963197791,
+          "wins": 27352
+        },
+        {
+          "deals_reaching": 137365,
+          "threshold": 5,
+          "wilson_95_ci": [
+            0.11818507482095959,
+            0.12162069997474421
+          ],
+          "win_probability": 0.11989225785316493,
+          "wins": 16469
+        },
+        {
+          "deals_reaching": 101094,
+          "threshold": 6,
+          "wilson_95_ci": [
+            0.08213047906836643,
+            0.08554710152296141
+          ],
+          "win_probability": 0.08382297663560646,
+          "wins": 8474
+        },
+        {
+          "deals_reaching": 72130,
+          "threshold": 7,
+          "wilson_95_ci": [
+            0.05156783256990059,
+            0.05484326801182329
+          ],
+          "win_probability": 0.053181755164286706,
+          "wins": 3836
+        },
+        {
+          "deals_reaching": 50573,
+          "threshold": 8,
+          "wilson_95_ci": [
+            0.030823144082421802,
+            0.03390690556858758
+          ],
+          "win_probability": 0.03232950388547248,
+          "wins": 1635
+        },
+        {
+          "deals_reaching": 34966,
+          "threshold": 9,
+          "wilson_95_ci": [
+            0.017583662587708982,
+            0.020444575555339812
+          ],
+          "win_probability": 0.018961276668763943,
+          "wins": 663
+        },
+        {
+          "deals_reaching": 23876,
+          "threshold": 10,
+          "wilson_95_ci": [
+            0.008980929215681489,
+            0.011531830873844035
+          ],
+          "win_probability": 0.010177584184955605,
+          "wins": 243
+        },
+        {
+          "deals_reaching": 16260,
+          "threshold": 11,
+          "wilson_95_ci": [
+            0.005059522648919596,
+            0.0074738913871684595
+          ],
+          "win_probability": 0.006150061500615006,
+          "wins": 100
+        },
+        {
+          "deals_reaching": 10881,
+          "threshold": 12,
+          "wilson_95_ci": [
+            0.002935347916402901,
+            0.005318466267348002
+          ],
+          "win_probability": 0.003951842661520081,
+          "wins": 43
+        },
+        {
+          "deals_reaching": 7263,
+          "threshold": 13,
+          "wilson_95_ci": [
+            0.0014619381672036713,
+            0.0037454767784961705
+          ],
+          "win_probability": 0.0023406305934186977,
+          "wins": 17
+        },
+        {
+          "deals_reaching": 4958,
+          "threshold": 14,
+          "wilson_95_ci": [
+            0.0003137831152440568,
+            0.0020727217577892194
+          ],
+          "win_probability": 0.0008067769261799112,
+          "wins": 4
+        },
+        {
+          "deals_reaching": 3358,
+          "threshold": 15,
+          "wilson_95_ci": [
+            0.00016334817512596842,
+            0.002169141002827367
+          ],
+          "win_probability": 0.0005955926146515784,
+          "wins": 2
+        },
+        {
+          "deals_reaching": 2250,
+          "threshold": 16,
+          "wilson_95_ci": [
+            7.845966642001782e-05,
+            0.002513319270750933
+          ],
+          "win_probability": 0.00044444444444444447,
+          "wins": 1
+        },
+        {
+          "deals_reaching": 1484,
+          "threshold": 17,
+          "wilson_95_ci": [
+            2.168404344971009e-19,
+            0.002581900643996689
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1025,
+          "threshold": 18,
+          "wilson_95_ci": [
+            0.0,
+            0.0037337714064296966
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 700,
+          "threshold": 19,
+          "wilson_95_ci": [
+            0.0,
+            0.005457846753060831
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 457,
+          "threshold": 20,
+          "wilson_95_ci": [
+            0.0,
+            0.008335749197835893
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 303,
+          "threshold": 21,
+          "wilson_95_ci": [
+            0.0,
+            0.012519360439290958
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 201,
+          "threshold": 22,
+          "wilson_95_ci": [
+            0.0,
+            0.018753326806057877
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 129,
+          "threshold": 23,
+          "wilson_95_ci": [
+            0.0,
+            0.028917619956878242
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 84,
+          "threshold": 24,
+          "wilson_95_ci": [
+            0.0,
+            0.04373172841465986
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 47,
+          "threshold": 25,
+          "wilson_95_ci": [
+            6.938893903907228e-18,
+            0.07555760416399626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 27,
+          "threshold": 26,
+          "wilson_95_ci": [
+            0.0,
+            0.12455502974186704
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 15,
+          "threshold": 27,
+          "wilson_95_ci": [
+            0.0,
+            0.20388330103584854
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 9,
+          "threshold": 28,
+          "wilson_95_ci": [
+            0.0,
+            0.299145048419544
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 7,
+          "threshold": 29,
+          "wilson_95_ci": [
+            0.0,
+            0.3543304350666873
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        },
+        {
+          "deals_reaching": 1,
+          "threshold": 30,
+          "wilson_95_ci": [
+            0.0,
+            0.7934506856227626
+          ],
+          "win_probability": 0.0,
+          "wins": 0
+        }
+      ],
+      "sample_size": 250000,
+      "source": {
+        "confirmation_sha256": "6b0530a328b06cabee8f54e4c46c23b9a3687f3052ca2b8750655d02c59af3a5",
+        "cycles_file": "cycle-study-outcomes/draw3_unlimited.full.cycles.u16le.gz",
+        "cycles_gzip_sha256": "da4840d6b16ef8d18d90d5568deab6447f127a204ebe5bcb6f284bb440fb9762",
+        "cycles_sha256": "80c79866688c5b9489d81fc03f6bfc9a313c888c7d3ffa660786ee4c2f4d46b6",
+        "foundations_file": "variant-study-outcomes/draw3_unlimited.full.foundations.u8.gz",
+        "foundations_sha256": "6b85bd97e70ff81cbf767c6b979d6acba77bfa9e190ae4bc821124cf37b87435",
+        "protocol_sha256": "09c08bef5e48782c824abcf601e1d2805b59a769f25018e45fbf69db78a38101",
+        "selected-policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+        "wins_file": "variant-study-outcomes/draw3_unlimited.full.wins.u8.gz",
+        "wins_sha256": "0bcba5330c5c61ea20b5f1e46407518adc9acc05d992f4692e077120896516c5"
+      },
+      "test_seed": 2026092699,
+      "variant": "draw3_unlimited",
+      "wins": 41483
+    }
+  }
+}

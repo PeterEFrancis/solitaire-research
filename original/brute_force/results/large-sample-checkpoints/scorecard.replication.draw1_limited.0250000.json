@@ -1,0 +1,68 @@
+{
+  "base_seed": 2026112094,
+  "binary_sha256": "d7065193ab51b826ab3d102fc07ab49bc1f7eb1e7a3e12d2879002d90ca96484",
+  "chunk_seed": 9171490086246277166,
+  "collected_at_utc": "2026-11-20T23:49:11.745124+00:00",
+  "complete": true,
+  "config": {
+    "allow_tableau_stack_splitting": true,
+    "draw_count": 1,
+    "k": 2,
+    "max_recycles": 3,
+    "n": 13,
+    "t": 7
+  },
+  "elapsed_seconds": 53.3492,
+  "frozen_weights_sha256": "e154315d912720b6a5f3528ca61314429c2fedb8295466439df1866d11c0c237",
+  "max_steps": 1000,
+  "native_counters": {
+    "benchmark_cycles_bytes": 500000,
+    "benchmark_deals": 250000,
+    "benchmark_foundations_bytes": 250000,
+    "benchmark_observed_bytes": 250000,
+    "benchmark_outcomes_bytes": 250000,
+    "exact_fallbacks": 0,
+    "model_attempts": 250000,
+    "model_cutoffs": 0,
+    "model_foundation_cards": 7704113,
+    "model_foundation_cards_squared": 350629263,
+    "model_steps": 29600489,
+    "model_wins": 122820
+  },
+  "outcomes": {
+    "cycles": {
+      "bytes": 500000,
+      "file": "large-sample-outcomes/scorecard.replication.draw1_limited.0250000.cycles.u16le.gz",
+      "gzip_sha256": "c3a593a9ebd6c43c2fc69b95ebbfda946f1a580935d925f0af9c87cc94359f22",
+      "sha256": "a44675199c8f46be1d541270b4b162856b90e72278637953d9a7e372c6f8664a"
+    },
+    "foundations": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.replication.draw1_limited.0250000.foundations.u8.gz",
+      "gzip_sha256": "5f4eb7daae8bb45f73b4cf89f1e7d5daeec127a9049e473f67db57bc78f83bb8",
+      "sha256": "f398dabf97dcb00417b37004594a396d8e6c89c09e7ea53679ddaf50efe68718"
+    },
+    "observed": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.replication.draw1_limited.0250000.observed.u8.gz",
+      "gzip_sha256": "11cc59a22d69e2294f2371bac1ede5c8214b915edefa84e6becfae2679df6085",
+      "sha256": "e6799aa0057e0591eeeb3f258020bac1415f464f957877c35cde234f7ead44f7"
+    },
+    "wins": {
+      "bytes": 250000,
+      "file": "large-sample-outcomes/scorecard.replication.draw1_limited.0250000.wins.u8.gz",
+      "gzip_sha256": "4679166074ffde7cb2f4bca64548bfa47e59d338d8f6bff8b1746197e22afac3",
+      "sha256": "32169cded46aa8080a487328ec617a3fb58666189cdb3e5c8b0f12af003344c0"
+    }
+  },
+  "policy": "simple_eight",
+  "protocol_sha256": "7e2b90a73204ab7d9b6d5c4c933fc4f3f0f0f8d332c19b53b13aa50e12fb8a64",
+  "sample_size": 250000,
+  "schema_version": 1,
+  "selected_policies_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+  "split": "replication",
+  "start_index": 250000,
+  "threads": 8,
+  "tier": "scorecard",
+  "variant": "draw1_limited"
+}

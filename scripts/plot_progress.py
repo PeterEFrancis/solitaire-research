@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Plot observed progress and eventual wins for all five frozen policies.
 
-Reads progress-study.json, performs no simulation or fitting, and writes one
-two-panel PNG/SVG per variant. Matplotlib is required only for plotting.
+Reads large-sample-study.json by default; archived progress reports can be
+selected with --report. Writes one two-panel PNG/SVG per variant without
+simulation or fitting. Matplotlib is required only for plotting.
 """
 
 import argparse
@@ -14,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REPORT = ROOT / "original/brute_force/results/progress-study.json"
+CURRENT_REPORT = DEFAULT_REPORT.with_name("large-sample-study.json")
 PROFILES = ("draw1_limited", "draw1_unlimited", "draw3_limited", "draw3_unlimited", "vegas")
 DEFAULT_LABELS = {
     "draw1_limited": "Draw one / four passes", "draw1_unlimited": "Draw one / unlimited",
@@ -45,10 +47,15 @@ def validate_variant(report):
                 raise ValueError(f"Invalid {kind} threshold counts")
             probability = row["win_probability"]
             low, high = row["wilson_95_ci"]
+            z = 1.959963984540054
+            expected_p = wins / reaching
+            denominator = 1 + z*z / reaching
+            center = (expected_p + z*z/(2*reaching)) / denominator
+            half = z * math.sqrt(expected_p*(1-expected_p)/reaching + z*z/(4*reaching*reaching)) / denominator
             if (not all(math.isfinite(value) for value in (probability, low, high))
-                    or not math.isclose(probability, wins / reaching, abs_tol=1e-12)
-                    or not 0 <= low <= probability + 1e-12
-                    or not probability - 1e-12 <= high <= 1):
+                    or not math.isclose(probability, expected_p, abs_tol=1e-12)
+                    or not math.isclose(low, max(0, center-half), abs_tol=1e-12)
+                    or not math.isclose(high, min(1, center+half), abs_tol=1e-12)):
                 raise ValueError(f"Invalid {kind} probability or interval")
             previous = reaching
         if rows[0]["deals_reaching"] != sample_size:
@@ -57,9 +64,13 @@ def validate_variant(report):
         raise ValueError("52 foundation cards must correspond to exactly the wins")
 
 
-def validated_report(path):
+def validated_report(path, split="primary"):
     raw = path.read_bytes()
     report = json.loads(raw)
+    if "primary" in report:
+        if report["schema_version"] != 1 or split not in ("primary", "replication"):
+            raise ValueError("Expected schema 1 and a primary or replication sample")
+        report = {"schema_version": 1, **report[split], "source_split": split}
     if report["schema_version"] != 1 or set(report["variants"]) != set(PROFILES):
         raise ValueError("Expected all five progress-study variants")
     for variant in report["variants"].values():
@@ -138,12 +149,12 @@ def save_figure(fig, stem, description):
     print(f"Wrote {stem.with_suffix('.png')} and .svg")
 
 
-def plot(report_path, output_directory):
+def plot(report_path, output_directory, split="primary"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    study, digest = validated_report(report_path)
+    study, digest = validated_report(report_path, split)
     output_directory.mkdir(parents=True, exist_ok=True)
     plot_style()
     for profile in PROFILES:
@@ -165,16 +176,24 @@ def plot(report_path, output_directory):
         fig.text(.075, .105, "Each attempt counts once per threshold. Shading: pointwise 95% Wilson intervals. Model peeking is excluded from the count.", color=MUTED, fontsize=9.5)
         fig.text(.075, .070, "All wins cross every threshold, so rising curves alone do not show a causal effect. All policies have full information.", color=MUTED, fontsize=9.5)
         fig.text(.075, .035, rules_label(report) + " · 1,000-move budget · one attempt per deal", color=MUTED, fontsize=9.5)
-        description = f"Progress-conditioned eventual wins for {profile}. Source JSON SHA-256: {digest}"
+        sample = study.get("source_split", "original")
+        description = f"Progress-conditioned eventual wins for {profile}; {sample} sample. Source JSON SHA-256: {digest}"
         save_figure(fig, output_directory / f"{profile}-progress", description)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument("--report", type=Path, default=CURRENT_REPORT)
     parser.add_argument("--output-directory", type=Path, default=DEFAULT_REPORT.parent)
+    parser.add_argument("--split", choices=("primary", "replication"), default="primary",
+                        help="Sample to plot when using a large-sample-study report")
+    parser.add_argument("--check", action="store_true", help="Validate source counts without plotting")
     args = parser.parse_args()
-    plot(args.report, args.output_directory)
+    if args.check:
+        _, digest = validated_report(args.report, args.split)
+        print("Progress counts and probabilities verified; source SHA-256:", digest)
+    else:
+        plot(args.report, args.output_directory, args.split)
 
 
 if __name__ == "__main__":
