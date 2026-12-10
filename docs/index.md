@@ -2,7 +2,7 @@
 layout: default
 title: "Solitaire Research: how rules change strategy"
 source_path: "original/strategy-guide.md"
-source_sha256: b7b038be40dd32edd61716aafa6dc060d3a76c2cbeb266c9e993f1eeac532de5
+source_sha256: 0f1746de8fe9446fa79f4bc1b3623663ce54b5a3366e20556fae0c5da8dcf7b1
 toc:
   - title: "The five games"
     id: "the-five-games"
@@ -24,7 +24,7 @@ toc:
     id: "vegas-earnings"
   - title: "Progress and winning chances"
     id: "progress-and-winning"
-  - title: "Training, confirmation, and computation limits"
+  - title: "Training, evaluation, and computation limits"
     id: "search-confirmation-and-computation-limits"
   - title: "All 42 features explained"
     id: "feature-catalog"
@@ -76,21 +76,17 @@ A **policy** is one fixed set of weights, together with the move-selection and b
 
 For the four draw-one/draw-three variants, selection prioritized complete wins. For Vegas, selection prioritized foundation cards and therefore earnings. In the saved parameter files these policies are named `full` and `profit`, respectively. Both may use all 42 features, including hidden-card information; some coefficients are zero. Full information does not imply exhaustive search or optimal decisions.
 
-The separate **eight-feature scorecards** are compact, observable strategies for readers who want playing priorities. Their weights were retuned for each variant, in multiples of one half, and their computer-executed results are shown with the scorecards. Those rates should not be confused with the headline full-information results or with measured human performance.
-
-Older development versions, alternative policy families, and experiments that retry a deal remain in the research archive. They are not part of the headline single-attempt results.
+The separate **eight-feature scorecards** are compact, observable strategies for readers who want playing priorities. Each variant has its own weights, in multiples of one half, and its computer-executed results are shown with the scorecard. Those rates should not be confused with the headline full-information results or with measured human performance.
 
 ### How the weights were chosen {#how-the-weights-were-chosen}
 
 The features were designed by us; the experiments searched for useful weights. The reported players were selected by directly evaluating changes to the greedy scorecard. The method is **coordinate search**: raise or lower a weight, replay the same training deals, and retain the better candidate. The variant study also tried small random changes to several weights at once. It did not use gradient descent to fit these final policies.
 
-For each variant, the original training and selection study used this sequence:
+For each variant, training, selection, and evaluation use separate deals:
 
 1. **Train on 5,000 deals.** Compare starting policies, changes to individual weights, and 24 random mutation proposals per policy family. Each mutation proposes changes to three weights. Reusing the same deals makes candidate comparisons less noisy.
 2. **Select on 50,000 different deals.** Evaluate up to four leading candidates plus the family's starting policy. Select the individual players from these validation results.
-3. **Freeze the choices, then test on 250,000 new deals.** No test result chooses a weight or a feature subset. All the reported players face the same indexed test deals for a given variant.
-
-We then enlarged the evaluation of the same frozen players. The current tables use **2,500,000 new primary deals per variant**, with **500,000 additional deals per variant** as a separate replication. Both the headline player and the eight-feature scorecard use these same indexed deals. The primary and replication samples stay separate, and neither chooses weights or features. The original training, selection, and confirmation records remain available.
+3. **Evaluate the fixed players on 2,500,000 primary deals and 500,000 separate replication deals.** The headline player and eight-feature scorecard face the same indexed deals for each variant. The two samples are reported separately, and neither is used to choose weights or features.
 
 Most selections prioritize complete wins, breaking ties by foundation cards and then fewer moves. The separate Vegas payout policy prioritizes foundation cards, because each earns $5. The search was limited to the candidates tried; it does not establish the best possible weights or best possible player. The [computation section](#search-confirmation-and-computation-limits) records the seeds, candidate counts, and stopping rules.
 
@@ -98,7 +94,7 @@ Most selections prioritize complete wins, breaking ties by foundation cards and 
 
 ### Why these eight features? {#why-these-eight-features}
 
-We chose compact, observable candidates informed by the fitted model and feature-removal experiments, then evaluated them on separate training, validation, and confirmation deals. The variant study kept the eight feature identities fixed and retuned their weights. We did not exhaustively search every eight-feature subset or select the eight largest coefficients. Feature scales differ, and their effects interact, so a large weight alone is not a measure of importance.
+The eight features are observable measurements chosen using the fitted model and feature-removal experiments. All five scorecards use these same eight features, with weights optimized separately for each variant. They are not the result of an exhaustive subset search or simply the eight largest coefficients. Feature scales differ, and their effects interact, so a large weight alone is not a measure of importance.
 
 The eight terms reward foundation support, revealing cards, and productive transfers; they also distinguish waste play, drawing, and recycling. Their precise meanings and weights are in the [scorecards](#a-scorecard-for-each-rule). The [complete feature reference](#feature-catalog) explains all 42 measurements, including the features that require hidden information.
 
@@ -211,7 +207,7 @@ A verified legal winning sequence certifies a win. A complete, correct search or
 
 ### What this means for our results {#what-this-means-for-our-results}
 
-Our selected unlimited players win about **55.97% in draw one** and **16.51% in draw three** on the enlarged primary sample. They can inspect hidden cards, so lack of hidden-card access does not explain their gap from the published thoughtful estimates. They follow one greedy trajectory, with cycle avoidance and a 1,000-move cap; the published solvers search for solutions. The no-return rows are the closer rule comparisons. We have not run those solvers on our test deals, and do not classify our failed attempts as impossible. The unlimited estimates do not describe our four-pass or Vegas games.
+Our selected unlimited players win about **55.97% in draw one** and **16.51% in draw three** on the primary sample. They can inspect hidden cards, so lack of hidden-card access does not explain their gap from the published thoughtful estimates. They follow one greedy trajectory, with cycle avoidance and a 1,000-move cap; the published solvers search for solutions. The no-return rows are the closer rule comparisons. We have not run those solvers on our test deals, and do not classify our failed attempts as impossible. The unlimited estimates do not describe our four-pass or Vegas games.
 
 **The optimal success rate with genuinely hidden information remains open.** A winning line may require an irreversible choice before the relevant card is observed. Thoughtful winnability gives an upper bound on what a player could achieve under matching rules; it does not supply an optimal observable strategy. [Blake and Gent, §10](https://arxiv.org/html/1906.12314v6#S10)
 
@@ -238,7 +234,7 @@ A four-pass result cannot establish that a player is worse than random by compar
 
 The advisor-inspired Vegas game uses draw one, one pass, and whole visible-run transfers. Pay **$52 for the deck and receive $5 per foundation card**: net earnings are **5 × foundation cards − 52**. Turning a card face up earns nothing. These are the rules of this experiment, not a claim about every casino.
 
-The main earnings policy is the **payout-focused policy**, selected before confirmation to maximize foundation cards, with 35 nonzero weights. On 2,500,000 fresh primary deals, its **mean net return was −$5.78 per deal; the median was −$17.00.** It made a profit on 25.6848% of deals and a loss on 74.3152%. It lost the entire $52 stake on 0.4572% and completed all 52 foundation cards on 2.8310%. This fixed policy can inspect the full deal; these are computer results, not measured human earnings.
+The main earnings policy is the **payout-focused policy**, selected to maximize foundation cards, with 35 nonzero weights. On 2,500,000 fresh primary deals, its **mean net return was −$5.78 per deal; the median was −$17.00.** It made a profit on 25.6848% of deals and a loss on 74.3152%. It lost the entire $52 stake on 0.4572% and completed all 52 foundation cards on 2.8310%. This fixed policy can inspect the full deal; these are computer results, not measured human earnings.
 
 **Exactly breaking even is impossible:** ten foundation cards return $50, a $2 loss; eleven return $55, a $3 profit. Possible net returns run from −$52 to +$208 in $5 steps.
 
@@ -246,7 +242,7 @@ The 5th, 25th, 50th, 75th, and 95th percentiles of individual net returns were �
 
 ![Distribution of net earnings from the payout-focused Vegas policy: losses are common, with a smaller positive-return tail extending to a $208 net win.](https://raw.githubusercontent.com/PeterEFrancis/solitaire-research/main/original/brute_force/results/vegas-earnings.png)
 
-*Net earnings for the frozen payout-focused policy on 2,500,000 primary deals. The chart and table summarize the recorded outcomes; the policy was unchanged.*
+*Net earnings for the payout-focused policy on 2,500,000 primary deals.*
 
 | Foundation cards | Net earnings | Deals | Probability |
 |:--|:--|:--|:--|
@@ -262,7 +258,7 @@ The 5th, 25th, 50th, 75th, and 95th percentiles of individual net returns were �
 
 On the separate 500,000-deal check, the same policy's mean net return was −$5.71, with a 95% interval of −$5.83 to −$5.59. These attempts are not pooled into the primary distribution.
 
-The [complete enlarged study](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) includes the 53-point earnings distribution, quantiles, event probabilities, and provenance for both samples. Its Vegas headline record uses the frozen `profit` policy. The [study analyzer](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/large_sample_study.py) reconstructs these statistics from the retained outcomes, using the [payout analyzer](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/vegas_earnings.py). The [original multi-policy payout study](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/vegas-earnings.json) remains in the archive. Verify the current results with:
+The [complete study results](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) include the 53-point earnings distribution, quantiles, event probabilities, and provenance for both samples. Its Vegas headline record uses the frozen `profit` policy. The [study analyzer](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/large_sample_study.py) reconstructs these statistics from the retained outcomes, using the [payout analyzer](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/vegas_earnings.py). Verify the results with:
 
 ```bash
 cd original
@@ -273,7 +269,7 @@ To regenerate the chart with the [plotting script](https://github.com/PeterEFran
 
 ## Progress and winning chances {#progress-and-winning}
 
-This section covers **all five variants**, using the same selected single-attempt players as the main results: the win-focused player for draw one and draw three, and the payout-focused player for Vegas. The primary statistics use **2,500,000 new held-out deals per variant**, with a separate 500,000-deal replication. The players and their move budgets were frozen before these runs. We recorded foundation counts, card observations, and stock cycles on the same attempts. No player was retuned.
+This section covers **all five variants**, using the same selected single-attempt players as the main results: the win-focused player for draw one and draw three, and the payout-focused player for Vegas. The primary statistics use **2,500,000 held-out deals per variant**, with a separate 500,000-deal replication. Foundation counts, card observations, and stock cycles are recorded on the same attempts.
 
 At a threshold x, each graph asks: **among attempts that reached at least x cards, what fraction eventually won?** Each deal counts once per threshold, regardless of how long it stayed there. These are fixed-policy continuation rates; they do not determine whether a different continuation could win.
 
@@ -390,13 +386,13 @@ The upper panels show measured win rates with pointwise 95% Wilson intervals. Th
 
 At cycle k, the numerator is **eventual winners that reached cycle k**, and the denominator is **all attempts that reached cycle k**. Both earlier wins and earlier losses leave the later-cycle groups. Unlike the foundation and observed-card graphs, these percentages can rise or fall. They do not measure the benefit of granting one more recycle, or the fraction of wins completed by a given cycle.
 
-We used the same 2,500,000 new held-out deals for each frozen unlimited player. Instrumentation recorded actual selected recycle moves separately from the engine's normalized unlimited-recycle state. The counters do not affect move scores or decisions; replay tests checked that instrumentation preserved play. The 1,000-move budget and the player's repeated-position stopping rule still apply.
+Each unlimited player is evaluated on the same 2,500,000 held-out deals. Cycle counts record actual recycle moves. Each attempt has a 1,000-move budget and uses repeated-position avoidance.
 
 [Complete cycle statistics](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) · [Run protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) · [Download graph SVG](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/unlimited-cycle-progress.svg). From `original/`, verify with `python3 -m brute_force.large_sample_study --check`; from the repository root, regenerate the figure with `python3 scripts/plot_cycles.py --report original/brute_force/results/large-sample-study.json` (Matplotlib).
 
 ### How stable are these milestones? {#progress-milestone-check}
 
-We also ran the same frozen players on **500,000 separate fresh deals per variant**, using the same indexed deals across variants and the same 1,000-move limit. These were model-only attempts, with no exact-search fallback. These additional attempts provide a separate check; they are not pooled into the primary tables.
+The replication evaluates the same players on **500,000 separate held-out deals per variant**, using the same indexed deals across variants and a 1,000-move limit. These are model-only attempts, with no exact-search fallback. Replication results are reported separately from the primary tables.
 
 The 50% milestone agrees in **9 of 10 comparisons**. Across all five targets and both card counts, **47 of 50 entries agree**, including targets not reached in either sample. The changed milestones are listed below. The largest change is 1 card.
 
@@ -410,17 +406,17 @@ Treat a milestone as an estimated crossing, not a sharp boundary. For example, D
 
 ### Data and reproduction {#data-and-reproduction}
 
-The [enlarged study data](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) includes every threshold's denominator, win count, probability, and interval. The [milestone records](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-milestones.json) retain each crossing and the immediately preceding threshold, with the corresponding rates and sample counts. A crossing is checked using integer counts before rounding percentages. The [enlarged-run protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) fixes the samples, seeds, policies, and move budget. Per-batch outcomes and hashes allow every statistic to be reconstructed. Primary and replication samples are separate; neither was used to select weights. The original engine source is preserved.
+The [study data](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) includes every threshold's denominator, win count, probability, and interval. The [milestone records](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-milestones.json) retain each crossing and the immediately preceding threshold, with the corresponding rates and sample counts. A crossing is checked using integer counts before rounding percentages. The [evaluation protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) fixes the samples, seeds, policies, and move budget. Per-batch outcomes and hashes allow every statistic to be reconstructed. Primary and replication samples are separate; neither is used to select weights.
 
 From `original/`, verify with `python3 -m brute_force.large_sample_study --check` and `python3 -m brute_force.large_sample_milestones --check`. From the repository root, regenerate empirical figures with `python3 scripts/plot_progress.py --report original/brute_force/results/large-sample-study.json` (Matplotlib).
 
-## Training, confirmation, and computation limits {#search-confirmation-and-computation-limits}
+## Training, evaluation, and computation limits {#search-confirmation-and-computation-limits}
 
 Training used 5,000 common deals (seed 2026092601), rule-sensitive starting points, a coordinate sweep, and 24 sparse mutation proposals per family. The training record contains 231–340 distinct candidate evaluations per variant across its families. Up to 4 leading candidates plus the family's starting policy were evaluated on 50,000 different deals (seed 2026092602). Validation selected the single policies. Complete wins were primary, except for the Vegas foundation objective.
 
-All selections were frozen before the original 250,000-deal confirmation (seed 2026092699). Every frozen policy was reported. The test selected no weights. The front page presents the selected single-attempt players and playable scorecards; the complete research records retain the other evaluations. This search was not exhaustive. Unlimited-pass models fixed consumed-pass-pressure coefficients to zero.
+This search was not exhaustive. Unlimited-pass models have consumed-pass-pressure coefficients fixed to zero.
 
-The current results evaluate both reported players for every variant on 2,500,000 new primary deals and 500,000 separate replication deals, with unchanged weights and the same move limit. The [enlarged-study protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) records the new seeds, indexed chunk ranges, source hashes, and frozen policies. The original training and test samples are excluded.
+Evaluation uses 2,500,000 primary deals and 500,000 separate replication deals per variant. Both the headline player and eight-feature scorecard use the same indexed deals within each sample. Weights and features are fixed before evaluation; neither sample is used for selection, and both are separate from training and validation. The [evaluation protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) records the seeds, indexed deal ranges, source hashes, policies, and move limit.
 
 ### Runs stopped by the move limit {#runs-stopped-by-the-move-limit}
 
@@ -722,9 +718,9 @@ These three features apply when playing the current waste top to either the tabl
 
 ## Evidence and reproduction {#evidence-and-reproduction}
 
-The [current enlarged results](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) and [enlarged-study protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) document both current samples, including all ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` to reconstruct and verify the statistics from retained outcomes.
+The [study results](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) and [evaluation protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) document both samples, including all ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` to reconstruct and verify the statistics from retained outcomes.
 
-The original [frozen protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.protocol.json), [training and validation record](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.training.json), [confirmation results](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.confirmation.json), and [selected weights](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.selected-policies.json) record the rules, seeds, and outcomes. Indexed outcomes, source hashes, and executable hashes document provenance. Different C++ standard-library shuffles can produce different deals; exact replay requires matching the build.
+The [training protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.protocol.json), [training and validation record](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.training.json), and [selected weights](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.selected-policies.json) document how the players are chosen. Indexed outcomes, source hashes, and executable hashes document provenance. Different C++ standard-library shuffles can produce different deals; exact replay requires matching the build.
 
 Build the native player from the repository root, then run a selected policy in Python:
 
@@ -734,6 +730,6 @@ cd original
 python3 -m solitaire.play_variant draw3_unlimited --policy full --seed 7
 ```
 
-Python's seeded deal is not an indexed native replay. Use `--policy simple_eight` for the playable scorecard, or `vegas --policy profit` for the selected Vegas earnings player. Other variants are `draw1_limited`, `draw1_unlimited`, and `draw3_limited`. The [study runner](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/variant_study.py) supplies the experimental protocol; [this report generator](https://github.com/PeterEFrancis/solitaire-research/blob/main/scripts/update_strategy_guide.py) derives tables from completed records and assembles the [explanatory sections](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/guide-sections/players-and-training.md). Older policies and experiments remain in the repository's research records.
+Python's seeded deal is not an indexed native replay. Use `--policy simple_eight` for the playable scorecard, or `vegas --policy profit` for the selected Vegas earnings player. Other variants are `draw1_limited`, `draw1_unlimited`, and `draw3_limited`. The [study runner](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/variant_study.py) supplies the experimental protocol; [this report generator](https://github.com/PeterEFrancis/solitaire-research/blob/main/scripts/update_strategy_guide.py) derives tables from completed records and assembles the [explanatory sections](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/guide-sections/players-and-training.md).
 
 <!-- END GENERATED VARIANT STUDY -->

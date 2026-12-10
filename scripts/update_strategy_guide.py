@@ -261,7 +261,7 @@ def vegas_earnings_section(earnings, frozen, large=None):
         "The advisor-inspired Vegas game uses draw one, one pass, and whole visible-run transfers. Pay **$52 for the deck and receive "
         "$5 per foundation card**: net earnings are **5 × foundation cards − 52**. Turning a card face up earns nothing. These are the "
         "rules of this experiment, not a claim about every casino.\n\n"
-        f"The main earnings policy is the **payout-focused policy**, selected before confirmation to maximize foundation cards, with "
+        f"The main earnings policy is the **payout-focused policy**, selected to maximize foundation cards, with "
         f"{active(frozen['vegas']['policies']['profit'])} nonzero weights. On {main['sample_size']:,} fresh primary deals, its "
         f"**mean net return was {money(main['mean_net_dollars'])} per deal; the median was {money(main['median_net_dollars'])}.** "
         f"It made a profit on {pct(events['profit']['probability'])} of deals and a loss on {pct(events['loss']['probability'])}. "
@@ -279,8 +279,7 @@ def vegas_earnings_section(earnings, frozen, large=None):
     ) + "\n\n" + (
         "![Distribution of net earnings from the payout-focused Vegas policy: losses are common, with a smaller positive-return tail "
         "extending to a $208 net win.](brute_force/results/vegas-earnings.png)\n\n"
-        f"*Net earnings for the frozen payout-focused policy on {main['sample_size']:,} primary deals. The chart and table summarize "
-        "the recorded outcomes; the policy was unchanged.*"
+        f"*Net earnings for the payout-focused policy on {main['sample_size']:,} primary deals.*"
     ) + "\n\n" + table(("Foundation cards", "Net earnings", "Deals", "Probability"), groups) + "\n\n" + (
         "**These results do not isolate the value of splitting stacks.** The Vegas rules change both the stock-pass limit and permission "
         "to split face-up runs. Comparing Vegas with a four-pass game cannot tell us how much of the difference comes from splitting alone. "
@@ -289,11 +288,10 @@ def vegas_earnings_section(earnings, frozen, large=None):
            f"{money(large['replication']['variants']['vegas']['earnings']['mean_net_dollars'])}, with a 95% interval of "
            + " to ".join(money(value) for value in large['replication']['variants']['vegas']['earnings']['mean_net_dollars_95_ci'])
            + ". These attempts are not pooled into the primary distribution.\n\n" if large is not None else "")
-        + "The [complete enlarged study](brute_force/results/large-sample-study.json) includes the 53-point earnings distribution, "
+        + "The [complete study results](brute_force/results/large-sample-study.json) include the 53-point earnings distribution, "
         "quantiles, event probabilities, and provenance for both samples. Its Vegas headline record uses the frozen `profit` policy. "
         "The [study analyzer](brute_force/large_sample_study.py) reconstructs these statistics from the retained outcomes, using the "
-        "[payout analyzer](brute_force/vegas_earnings.py). The [original multi-policy payout study](brute_force/results/vegas-earnings.json) "
-        "remains in the archive. Verify the current results with:\n\n"
+        "[payout analyzer](brute_force/vegas_earnings.py). Verify the results with:\n\n"
         "```bash\ncd original\npython3 -m brute_force.large_sample_study --check\n```\n\n"
         "To regenerate the chart with the [plotting script](../scripts/plot_vegas_earnings.py), "
         "run `python3 scripts/plot_vegas_earnings.py --report original/brute_force/results/large-sample-study.json --split primary` "
@@ -525,21 +523,21 @@ def expanded_report(records, prefix, earnings=None, large=None):
         ),
         progress_section(RESULTS, PROFILES, table, large=large) if prefix == "variant-study" else
         "## Progress and winning {#progress-and-winning}\n\nProgress curves use the frozen full confirmation sample.",
-        "## Training, confirmation, and computation limits {#search-confirmation-and-computation-limits}\n\n" + (
+        "## Training, evaluation, and computation limits {#search-confirmation-and-computation-limits}\n\n" + (
             f"Training used {options['train_deals']:,} common deals (seed {seeds['train']}), rule-sensitive starting points, a coordinate sweep, "
             f"and {options['mutations']} sparse mutation proposals per family. The training record contains {min(training_counts):,}–{max(training_counts):,} "
             f"distinct candidate evaluations per variant across its families. Up to {options['finalists']} leading candidates plus the family's "
             f"starting policy were evaluated on {options['validation_deals']:,} different deals (seed {seeds['validation']}). Validation selected "
             "the single policies. Complete wins were primary, except for the Vegas foundation objective.\n\n"
-            f"All selections were frozen before the original {original_deals:,}-deal confirmation (seed {seeds['test']}). Every frozen policy was reported. "
-            "The test selected no weights. The front page presents the selected single-attempt players and playable scorecards; the "
-            "complete research records retain the other evaluations. This search was not exhaustive. Unlimited-pass models fixed consumed-pass-pressure "
-            "coefficients to zero.\n\n"
-            + (f"The current results evaluate both reported players for every variant on {deals:,} new primary deals and "
-               f"{replication_deals:,} separate replication deals, with unchanged weights and the same move limit. "
-               "The [enlarged-study protocol](brute_force/results/large-sample.protocol.json) records the new seeds, "
-               "indexed chunk ranges, source hashes, and frozen policies. The original training and test samples are excluded.\n\n"
-               if large is not None else "") +
+            "This search was not exhaustive. Unlimited-pass models have consumed-pass-pressure coefficients fixed to zero.\n\n"
+            + (f"Evaluation uses {deals:,} primary deals and {replication_deals:,} separate replication deals per variant. "
+               "Both the headline player and eight-feature scorecard use the same indexed deals within each sample. "
+               "Weights and features are fixed before evaluation; neither sample is used for selection, and both are separate "
+               "from training and validation. The [evaluation protocol](brute_force/results/large-sample.protocol.json) records "
+               "the seeds, indexed deal ranges, source hashes, policies, and move limit.\n\n"
+               if large is not None else
+               f"Evaluation uses {deals:,} held-out deals (seed {seeds['test']}) with fixed policies. "
+               "These deals are not used to choose weights or features.\n\n") +
             "### Runs stopped by the move limit\n\n"
         ) + cutoff_summary + " " + (
             "The table counts runs that reached this limit without winning. A zero means no run was cut short by the move budget; "
@@ -553,14 +551,13 @@ def expanded_report(records, prefix, earnings=None, large=None):
                             + ("Primary deals",), cutoff_rows),
         explanation("features.md"),
         "## Evidence and reproduction\n\n" + (
-            ("The [current enlarged results](brute_force/results/large-sample-study.json) and "
-             "[enlarged-study protocol](brute_force/results/large-sample.protocol.json) document both current samples, "
+            ("The [study results](brute_force/results/large-sample-study.json) and "
+             "[evaluation protocol](brute_force/results/large-sample.protocol.json) document both samples, "
              "including all ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` "
              "to reconstruct and verify the statistics from retained outcomes.\n\n" if large is not None else "") +
-            f"The original [frozen protocol](brute_force/results/{prefix}.protocol.json), "
-            f"[training and validation record](brute_force/results/{prefix}.training.json), "
-            f"[confirmation results](brute_force/results/{prefix}.confirmation.json), and "
-            f"[selected weights](brute_force/results/{prefix}.selected-policies.json) record the rules, seeds, and outcomes. "
+            f"The [training protocol](brute_force/results/{prefix}.protocol.json), "
+            f"[training and validation record](brute_force/results/{prefix}.training.json), and "
+            f"[selected weights](brute_force/results/{prefix}.selected-policies.json) document how the players are chosen. "
             "Indexed outcomes, source hashes, and executable hashes document provenance. Different C++ standard-library shuffles can produce "
             "different deals; exact replay requires matching the build.\n\n"
             "Build the native player from the repository root, then run a selected policy in Python:\n\n"
@@ -571,7 +568,7 @@ def expanded_report(records, prefix, earnings=None, large=None):
             "`draw1_limited`, `draw1_unlimited`, and `draw3_limited`. "
             "The [study runner](brute_force/variant_study.py) supplies the experimental protocol; "
             "[this report generator](../scripts/update_strategy_guide.py) derives tables from completed records and assembles the "
-            "[explanatory sections](guide-sections/players-and-training.md). Older policies and experiments remain in the repository's research records."
+            "[explanatory sections](guide-sections/players-and-training.md)."
         ),
     ]
     return "\n\n".join(sections)
