@@ -1,0 +1,1608 @@
+{
+  "by_shuffle_count": {
+    "1": 2,
+    "10": 20,
+    "2": 18,
+    "3": 16,
+    "4": 11,
+    "5": 14,
+    "6": 16,
+    "7": 7,
+    "8": 12,
+    "9": 6
+  },
+  "certificates": [
+    {
+      "certificate": {
+        "departed_mask": 3094575454878715,
+        "exposed_mask": 3376050435784699,
+        "foundation_mask": 549689221123,
+        "space_possible": true,
+        "tableau_mask": 3375981716306939
+      },
+      "id": [
+        1,
+        7069
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1273234416858635,
+        "exposed_mask": 1862572657737483,
+        "foundation_mask": 2198956269571,
+        "space_possible": true,
+        "tableau_mask": 1862411596461579
+      },
+      "id": [
+        1,
+        8268
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4222055924889663,
+        "exposed_mask": 4222055929084223,
+        "foundation_mask": 280993875353663,
+        "space_possible": true,
+        "tableau_mask": 4222038745020735
+      },
+      "id": [
+        2,
+        389
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4076807650803035,
+        "exposed_mask": 4076816242834907,
+        "foundation_mask": 3849297846275,
+        "space_possible": true,
+        "tableau_mask": 4076816240737755
+      },
+      "id": [
+        2,
+        598
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4028340013334135,
+        "exposed_mask": 4063541565816823,
+        "foundation_mask": 17046658113543,
+        "space_possible": true,
+        "tableau_mask": 4063541565816439
+      },
+      "id": [
+        2,
+        986
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3350959232995317,
+        "exposed_mask": 4476859156647933,
+        "foundation_mask": 8254860034049,
+        "space_possible": true,
+        "tableau_mask": 3350958712934389
+      },
+      "id": [
+        2,
+        1434
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3377551006367563,
+        "exposed_mask": 3377553154375531,
+        "foundation_mask": 1125350620913667,
+        "space_possible": true,
+        "tableau_mask": 3342368781762411
+      },
+      "id": [
+        2,
+        2820
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1213727685996555,
+        "exposed_mask": 1389666733125899,
+        "foundation_mask": 17046658342915,
+        "space_possible": true,
+        "tableau_mask": 1385267606057227
+      },
+      "id": [
+        2,
+        4351
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2955089916263134,
+        "exposed_mask": 2955107100458974,
+        "foundation_mask": 140189812973568,
+        "space_possible": true,
+        "tableau_mask": 2946311003241438
+      },
+      "id": [
+        2,
+        4403
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1160985492692631,
+        "exposed_mask": 1231354238181047,
+        "foundation_mask": 34638844133383,
+        "space_possible": true,
+        "tableau_mask": 1213759903604407
+      },
+      "id": [
+        2,
+        4965
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2533137342789567,
+        "exposed_mask": 3096087304599487,
+        "foundation_mask": 281062592995391,
+        "space_possible": true,
+        "tableau_mask": 3096087296210879
+      },
+      "id": [
+        2,
+        5246
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4329832764309348,
+        "exposed_mask": 4334239400755190,
+        "foundation_mask": 1650274099200,
+        "space_possible": true,
+        "tableau_mask": 4334239266537318
+      },
+      "id": [
+        2,
+        5952
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4083552893795971,
+        "exposed_mask": 4087957382758339,
+        "foundation_mask": 1650274590723,
+        "space_possible": true,
+        "tableau_mask": 4087957382692547
+      },
+      "id": [
+        2,
+        6956
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3377586925172797,
+        "exposed_mask": 3377664236682429,
+        "foundation_mask": 1125351157686273,
+        "space_possible": true,
+        "tableau_mask": 3236926746228925
+      },
+      "id": [
+        2,
+        7140
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4142940480470773,
+        "exposed_mask": 4213326405566461,
+        "foundation_mask": 8248417705985,
+        "space_possible": true,
+        "tableau_mask": 4213309225697021
+      },
+      "id": [
+        2,
+        7134
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2849746230247171,
+        "exposed_mask": 2849752672698339,
+        "foundation_mask": 34635622965251,
+        "space_possible": true,
+        "tableau_mask": 2844254778998627
+      },
+      "id": [
+        2,
+        7693
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3764616132033755,
+        "exposed_mask": 3905353622486779,
+        "foundation_mask": 34643139354627,
+        "space_possible": true,
+        "tableau_mask": 3905351475002619
+      },
+      "id": [
+        2,
+        7701
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4467788189269831,
+        "exposed_mask": 4502972561882983,
+        "foundation_mask": 8523079687,
+        "space_possible": true,
+        "tableau_mask": 4467786041786215
+      },
+      "id": [
+        2,
+        8606
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2256131284729640,
+        "exposed_mask": 2256144169631740,
+        "foundation_mask": 3850371129344,
+        "space_possible": true,
+        "tableau_mask": 2256142827454332
+      },
+      "id": [
+        2,
+        8621
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 702347361644628,
+        "exposed_mask": 1124697265667284,
+        "foundation_mask": 584065212416,
+        "space_possible": true,
+        "tableau_mask": 983951181082836
+      },
+      "id": [
+        2,
+        9254
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1662424394333684,
+        "exposed_mask": 1662459290943484,
+        "foundation_mask": 8246404341760,
+        "space_possible": true,
+        "tableau_mask": 1662459290934772
+      },
+      "id": [
+        3,
+        1512
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3516117645466808,
+        "exposed_mask": 3516169185091002,
+        "foundation_mask": 1649468768256,
+        "space_possible": true,
+        "tableau_mask": 3516151871004090
+      },
+      "id": [
+        3,
+        1631
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3623732076607551,
+        "exposed_mask": 3905258592926527,
+        "foundation_mask": 34635087077439,
+        "space_possible": true,
+        "tableau_mask": 3623766436346175
+      },
+      "id": [
+        3,
+        2890
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4503375210085117,
+        "exposed_mask": 4503392394148861,
+        "foundation_mask": 4503050879229953,
+        "space_possible": true,
+        "tableau_mask": 4221917413243901
+      },
+      "id": [
+        3,
+        3306
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2321790036208122,
+        "exposed_mask": 2462596262914554,
+        "foundation_mask": 69819458248704,
+        "space_possible": true,
+        "tableau_mask": 2462596246137338
+      },
+      "id": [
+        3,
+        3323
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1705346787962940,
+        "exposed_mask": 1828629532899516,
+        "foundation_mask": 4228112384,
+        "space_possible": true,
+        "tableau_mask": 1828629529753660
+      },
+      "id": [
+        3,
+        3506
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3058987353504319,
+        "exposed_mask": 3375732602175295,
+        "foundation_mask": 8523079743,
+        "space_possible": true,
+        "tableau_mask": 3094188905986879
+      },
+      "id": [
+        3,
+        4194
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3799774733531135,
+        "exposed_mask": 4362724695341055,
+        "foundation_mask": 140325104904191,
+        "space_possible": true,
+        "tableau_mask": 4362724686952447
+      },
+      "id": [
+        3,
+        5217
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 553980979557883,
+        "exposed_mask": 554015347685371,
+        "foundation_mask": 8247343849475,
+        "space_possible": true,
+        "tableau_mask": 554015339296763
+      },
+      "id": [
+        3,
+        5433
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4213242087865079,
+        "exposed_mask": 4494734244445175,
+        "foundation_mask": 8246840516615,
+        "space_possible": true,
+        "tableau_mask": 4211060240284407
+      },
+      "id": [
+        3,
+        5852
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2757059740936164,
+        "exposed_mask": 4445909626365940,
+        "foundation_mask": 3882583334912,
+        "space_possible": true,
+        "tableau_mask": 3882958582425588
+      },
+      "id": [
+        3,
+        6311
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1544640920516087,
+        "exposed_mask": 2248362724130807,
+        "foundation_mask": 550762471431,
+        "space_possible": true,
+        "tableau_mask": 1685378276750839
+      },
+      "id": [
+        3,
+        6411
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3377617960401791,
+        "exposed_mask": 3377617965121407,
+        "foundation_mask": 1125350218162303,
+        "space_possible": true,
+        "tableau_mask": 3096142988409727
+      },
+      "id": [
+        3,
+        6578
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3412781005764781,
+        "exposed_mask": 3694255989029053,
+        "foundation_mask": 34668908929025,
+        "space_possible": true,
+        "tableau_mask": 3676658429819069
+      },
+      "id": [
+        3,
+        7381
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2335278923742015,
+        "exposed_mask": 2669530459373375,
+        "foundation_mask": 3850371096639,
+        "space_possible": true,
+        "tableau_mask": 2669530458585919
+      },
+      "id": [
+        3,
+        8378
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2814474870321151,
+        "exposed_mask": 3940374793940991,
+        "foundation_mask": 562675010498559,
+        "space_possible": true,
+        "tableau_mask": 3940374777163775
+      },
+      "id": [
+        3,
+        9980
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2251662072739837,
+        "exposed_mask": 2251799511695357,
+        "foundation_mask": 2251250292744193,
+        "space_possible": true,
+        "tableau_mask": 2251799511693309
+      },
+      "id": [
+        4,
+        530
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3093673533236221,
+        "exposed_mask": 3375217229424637,
+        "foundation_mask": 1657857368065,
+        "space_possible": true,
+        "tableau_mask": 3375148488975357
+      },
+      "id": [
+        4,
+        601
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2665112541968486,
+        "exposed_mask": 2805953111637102,
+        "foundation_mask": 8246806978560,
+        "space_possible": true,
+        "tableau_mask": 2805918751898734
+      },
+      "id": [
+        4,
+        1047
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1105828433850303,
+        "exposed_mask": 2249320543776703,
+        "foundation_mask": 1650274099263,
+        "space_possible": true,
+        "tableau_mask": 2231728206737343
+      },
+      "id": [
+        4,
+        1923
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 776140295601119,
+        "exposed_mask": 1066480089137119,
+        "foundation_mask": 1650274099231,
+        "space_possible": true,
+        "tableau_mask": 784936392817631
+      },
+      "id": [
+        4,
+        3537
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1987747335628631,
+        "exposed_mask": 2023077736607735,
+        "foundation_mask": 17044511121415,
+        "space_possible": true,
+        "tableau_mask": 1987884774584183
+      },
+      "id": [
+        4,
+        4908
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3509503664321791,
+        "exposed_mask": 4213191114487551,
+        "foundation_mask": 8383713239295,
+        "space_possible": true,
+        "tableau_mask": 3650206792938751
+      },
+      "id": [
+        4,
+        5728
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3093127514549239,
+        "exposed_mask": 3376870233993207,
+        "foundation_mask": 473948167,
+        "space_possible": true,
+        "tableau_mask": 3376801514515447
+      },
+      "id": [
+        4,
+        6335
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4213310568210164,
+        "exposed_mask": 4213327748112374,
+        "foundation_mask": 8246538534912,
+        "space_possible": true,
+        "tableau_mask": 4211111544954870
+      },
+      "id": [
+        4,
+        6408
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4362784827506525,
+        "exposed_mask": 4362784827506685,
+        "foundation_mask": 140196257456129,
+        "space_possible": true,
+        "tableau_mask": 4327600454893437
+      },
+      "id": [
+        4,
+        6836
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1866766160597663,
+        "exposed_mask": 1963523185285855,
+        "foundation_mask": 1649737203743,
+        "space_possible": true,
+        "tableau_mask": 1893154439797407
+      },
+      "id": [
+        4,
+        7592
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 11869816283743,
+        "exposed_mask": 926663771615071,
+        "foundation_mask": 549755871263,
+        "space_possible": true,
+        "tableau_mask": 645188790706783
+      },
+      "id": [
+        5,
+        420
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2528782199550703,
+        "exposed_mask": 2810325899933679,
+        "foundation_mask": 3856814039055,
+        "space_possible": true,
+        "tableau_mask": 2528782199550959
+      },
+      "id": [
+        5,
+        1640
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4083426192281223,
+        "exposed_mask": 4158214459215751,
+        "foundation_mask": 1650274074631,
+        "space_possible": true,
+        "tableau_mask": 4087823702281863
+      },
+      "id": [
+        5,
+        2288
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3690871543559482,
+        "exposed_mask": 4429743360047098,
+        "foundation_mask": 566868828160,
+        "space_possible": true,
+        "tableau_mask": 3726047326238074
+      },
+      "id": [
+        5,
+        3290
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3377613497956991,
+        "exposed_mask": 3377699401498495,
+        "foundation_mask": 1125350352609407,
+        "space_possible": true,
+        "tableau_mask": 3096155701115775
+      },
+      "id": [
+        5,
+        3632
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3938257377162750,
+        "exposed_mask": 4501241690322942,
+        "foundation_mask": 1653562400768,
+        "space_possible": true,
+        "tableau_mask": 3938291728513022
+      },
+      "id": [
+        5,
+        5272
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4362851164075869,
+        "exposed_mask": 4362853312083965,
+        "foundation_mask": 140187732549633,
+        "space_possible": true,
+        "tableau_mask": 4327119183648637
+      },
+      "id": [
+        5,
+        6295
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3179411530717983,
+        "exposed_mask": 3232258956615455,
+        "foundation_mask": 3848492023839,
+        "space_possible": true,
+        "tableau_mask": 3197005864509211
+      },
+      "id": [
+        5,
+        6821
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3340735000050517,
+        "exposed_mask": 3375990239100789,
+        "foundation_mask": 24577,
+        "space_possible": true,
+        "tableau_mask": 3340803719528309
+      },
+      "id": [
+        5,
+        7566
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3090795838040959,
+        "exposed_mask": 4498239441071999,
+        "foundation_mask": 67100799,
+        "space_possible": true,
+        "tableau_mask": 3372270793780095
+      },
+      "id": [
+        5,
+        7797
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3914121799858166,
+        "exposed_mask": 4477071761668094,
+        "foundation_mask": 8248417640448,
+        "space_possible": true,
+        "tableau_mask": 4477071216408574
+      },
+      "id": [
+        5,
+        8467
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 193002882409423,
+        "exposed_mask": 2163465187697615,
+        "foundation_mask": 17046658097167,
+        "space_possible": true,
+        "tableau_mask": 1318902818612175
+      },
+      "id": [
+        5,
+        8600
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3852683239284671,
+        "exposed_mask": 3852688608321471,
+        "foundation_mask": 17042497339455,
+        "space_possible": true,
+        "tableau_mask": 3848285192839087
+      },
+      "id": [
+        5,
+        9092
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3674297273547839,
+        "exposed_mask": 3903004285467839,
+        "foundation_mask": 1653495423039,
+        "space_possible": true,
+        "tableau_mask": 3691898050575423
+      },
+      "id": [
+        5,
+        9960
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3234728846949727,
+        "exposed_mask": 3375466337402335,
+        "foundation_mask": 1683560194079,
+        "space_possible": true,
+        "tableau_mask": 3234720257015263
+      },
+      "id": [
+        6,
+        17
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4004892983098175,
+        "exposed_mask": 4286376553937855,
+        "foundation_mask": 201383999,
+        "space_possible": true,
+        "tableau_mask": 4004901577227071
+      },
+      "id": [
+        6,
+        1109
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4466207639453467,
+        "exposed_mask": 4501392012066619,
+        "foundation_mask": 1657790275587,
+        "space_possible": true,
+        "tableau_mask": 4466205491969851
+      },
+      "id": [
+        6,
+        1742
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1310392863810175,
+        "exposed_mask": 1943729824459647,
+        "foundation_mask": 8246807093375,
+        "space_possible": true,
+        "tableau_mask": 1378563532612215
+      },
+      "id": [
+        6,
+        1961
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4479267529965476,
+        "exposed_mask": 4501257762848678,
+        "foundation_mask": 1650274082816,
+        "space_possible": true,
+        "tableau_mask": 4496309826043812
+      },
+      "id": [
+        6,
+        1983
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 578220147986943,
+        "exposed_mask": 789414430496255,
+        "foundation_mask": 1649737204223,
+        "space_possible": true,
+        "tableau_mask": 648591041746175
+      },
+      "id": [
+        6,
+        3655
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3012298914196059,
+        "exposed_mask": 4147012093931355,
+        "foundation_mask": 3850371129347,
+        "space_possible": true,
+        "tableau_mask": 3021112187088731
+      },
+      "id": [
+        6,
+        5583
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4159969489712854,
+        "exposed_mask": 4159971637196798,
+        "foundation_mask": 469884928,
+        "space_possible": true,
+        "tableau_mask": 4159971637196766
+      },
+      "id": [
+        6,
+        6664
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2968275221154523,
+        "exposed_mask": 3038732034199547,
+        "foundation_mask": 3848492023811,
+        "space_possible": true,
+        "tableau_mask": 3037546602253051
+      },
+      "id": [
+        6,
+        7347
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3339970395236863,
+        "exposed_mask": 4465941185818111,
+        "foundation_mask": 1649335067135,
+        "space_possible": true,
+        "tableau_mask": 3339972542721535
+      },
+      "id": [
+        6,
+        8428
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4485937379409639,
+        "exposed_mask": 4485938453151479,
+        "foundation_mask": 17042631811079,
+        "space_possible": true,
+        "tableau_mask": 4485938453151463
+      },
+      "id": [
+        6,
+        8917
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3531372228145375,
+        "exposed_mask": 3812882906837983,
+        "foundation_mask": 3848290721823,
+        "space_possible": true,
+        "tableau_mask": 3531372496581579
+      },
+      "id": [
+        6,
+        9336
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3096224722580191,
+        "exposed_mask": 3096224726775775,
+        "foundation_mask": 281474909855775,
+        "space_possible": true,
+        "tableau_mask": 3096156003103711
+      },
+      "id": [
+        6,
+        9416
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4151686108998623,
+        "exposed_mask": 4433161089903583,
+        "foundation_mask": 69819995054111,
+        "space_possible": true,
+        "tableau_mask": 4433161085709279
+      },
+      "id": [
+        6,
+        9723
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3085959079131839,
+        "exposed_mask": 3367519959383999,
+        "foundation_mask": 549823176767,
+        "space_possible": true,
+        "tableau_mask": 3085976259001279
+      },
+      "id": [
+        6,
+        9792
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4413435378597535,
+        "exposed_mask": 4431027564904095,
+        "foundation_mask": 1653495357471,
+        "space_possible": true,
+        "tableau_mask": 4413435378859679
+      },
+      "id": [
+        6,
+        9831
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 562683619176700,
+        "exposed_mask": 562872610321404,
+        "foundation_mask": 562408720556032,
+        "space_possible": true,
+        "tableau_mask": 281260182074108
+      },
+      "id": [
+        7,
+        205
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4503505066769407,
+        "exposed_mask": 4503522250832895,
+        "foundation_mask": 4503049871565823,
+        "space_possible": true,
+        "tableau_mask": 4222047269927679
+      },
+      "id": [
+        7,
+        3730
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3331219562751455,
+        "exposed_mask": 4465915579524575,
+        "foundation_mask": 1657790324767,
+        "space_possible": true,
+        "tableau_mask": 4465913431909855
+      },
+      "id": [
+        7,
+        4269
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2510757857573373,
+        "exposed_mask": 2792335917694973,
+        "foundation_mask": 3848760467457,
+        "space_possible": true,
+        "tableau_mask": 2510792221506557
+      },
+      "id": [
+        7,
+        5531
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3905465301172111,
+        "exposed_mask": 3905465301303215,
+        "foundation_mask": 35184305004559,
+        "space_possible": true,
+        "tableau_mask": 3905463153819535
+      },
+      "id": [
+        7,
+        5587
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 694641108902255,
+        "exposed_mask": 1117068326530415,
+        "foundation_mask": 8247343898639,
+        "space_possible": true,
+        "tableau_mask": 694649703033199
+      },
+      "id": [
+        7,
+        7667
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4415617891565285,
+        "exposed_mask": 4485987710533365,
+        "foundation_mask": 17042497593345,
+        "space_possible": true,
+        "tableau_mask": 4485436879920885
+      },
+      "id": [
+        7,
+        9613
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4361160926689787,
+        "exposed_mask": 4502997928770043,
+        "foundation_mask": 67624963,
+        "space_possible": true,
+        "tableau_mask": 4362260440398331
+      },
+      "id": [
+        8,
+        1254
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3445851186773759,
+        "exposed_mask": 3516219931999999,
+        "foundation_mask": 1650274083071,
+        "space_possible": true,
+        "tableau_mask": 3516219930951423
+      },
+      "id": [
+        8,
+        1464
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4163760293640383,
+        "exposed_mask": 4181369664010687,
+        "foundation_mask": 553983696959,
+        "space_possible": true,
+        "tableau_mask": 4181352479685055
+      },
+      "id": [
+        8,
+        1667
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 344755888124858,
+        "exposed_mask": 907912008368062,
+        "foundation_mask": 1650274131968,
+        "space_possible": true,
+        "tableau_mask": 907774569411518
+      },
+      "id": [
+        8,
+        2159
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4492589275906015,
+        "exposed_mask": 4501385503277023,
+        "foundation_mask": 1649267466271,
+        "space_possible": true,
+        "tableau_mask": 4500835613237213
+      },
+      "id": [
+        8,
+        2349
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2251558714343423,
+        "exposed_mask": 2251730523521023,
+        "foundation_mask": 2251250527895551,
+        "space_possible": true,
+        "tableau_mask": 1547871274661375
+      },
+      "id": [
+        8,
+        4199
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1011508949900175,
+        "exposed_mask": 1011513781771247,
+        "foundation_mask": 8246404317199,
+        "space_possible": true,
+        "tableau_mask": 1009314221644775
+      },
+      "id": [
+        8,
+        4219
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3588737228733439,
+        "exposed_mask": 3870212209638399,
+        "foundation_mask": 69887640855551,
+        "space_possible": true,
+        "tableau_mask": 3870212205444095
+      },
+      "id": [
+        8,
+        5474
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4350758096797551,
+        "exposed_mask": 4352966246858735,
+        "foundation_mask": 549957197839,
+        "space_possible": true,
+        "tableau_mask": 4352965709987815
+      },
+      "id": [
+        8,
+        6609
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1664484468848559,
+        "exposed_mask": 2249424654827439,
+        "foundation_mask": 1653503680527,
+        "space_possible": true,
+        "tableau_mask": 2231831394777007
+      },
+      "id": [
+        8,
+        8022
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3747088372333942,
+        "exposed_mask": 3747131322007542,
+        "foundation_mask": 17046660177920,
+        "space_possible": true,
+        "tableau_mask": 3747096962269174
+      },
+      "id": [
+        8,
+        8320
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4456724354301055,
+        "exposed_mask": 4500704819412095,
+        "foundation_mask": 8589926527,
+        "space_possible": true,
+        "tableau_mask": 4465518299184223
+      },
+      "id": [
+        8,
+        9954
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 555870723138285,
+        "exposed_mask": 1686237396037357,
+        "foundation_mask": 1650274099201,
+        "space_possible": true,
+        "tableau_mask": 560337354967789
+      },
+      "id": [
+        9,
+        2450
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4503571709394703,
+        "exposed_mask": 4503571710050095,
+        "foundation_mask": 4503051951955983,
+        "space_possible": true,
+        "tableau_mask": 4459591244414735
+      },
+      "id": [
+        9,
+        2552
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4186850079013855,
+        "exposed_mask": 4468325059918815,
+        "foundation_mask": 34638845173791,
+        "space_possible": true,
+        "tableau_mask": 4186850083208159
+      },
+      "id": [
+        9,
+        3891
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3709586864271991,
+        "exposed_mask": 4342914161242743,
+        "foundation_mask": 1651347873799,
+        "space_possible": true,
+        "tableau_mask": 4272545417065079
+      },
+      "id": [
+        9,
+        5438
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3093353000188665,
+        "exposed_mask": 3374913880440825,
+        "foundation_mask": 469770241,
+        "space_possible": true,
+        "tableau_mask": 3093370180058105
+      },
+      "id": [
+        9,
+        6968
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4371314615812031,
+        "exposed_mask": 4388906802249663,
+        "foundation_mask": 8314989600831,
+        "space_possible": true,
+        "tableau_mask": 4371308173754271
+      },
+      "id": [
+        9,
+        7589
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 686017335000063,
+        "exposed_mask": 967500905839615,
+        "foundation_mask": 17042431271935,
+        "space_possible": true,
+        "tableau_mask": 967492315905023
+      },
+      "id": [
+        10,
+        652
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 2321772787525785,
+        "exposed_mask": 3447792953454489,
+        "foundation_mask": 69818992549889,
+        "space_possible": true,
+        "tableau_mask": 2321893046610841
+      },
+      "id": [
+        10,
+        1080
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3500465153800703,
+        "exposed_mask": 3922713058703871,
+        "foundation_mask": 17042631582207,
+        "space_possible": true,
+        "tableau_mask": 3918279576615407
+      },
+      "id": [
+        10,
+        1417
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 984740775584607,
+        "exposed_mask": 2110786728094559,
+        "foundation_mask": 140187801739295,
+        "space_possible": true,
+        "tableau_mask": 984886821249887
+      },
+      "id": [
+        10,
+        2685
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1668847878510523,
+        "exposed_mask": 1686577503788987,
+        "foundation_mask": 1649468768259,
+        "space_possible": true,
+        "tableau_mask": 1685477991899067
+      },
+      "id": [
+        10,
+        3444
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4354018799237498,
+        "exposed_mask": 4494764879624698,
+        "foundation_mask": 8250565074944,
+        "space_possible": true,
+        "tableau_mask": 4354027389172218
+      },
+      "id": [
+        10,
+        4085
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3305956301582332,
+        "exposed_mask": 4431856225202172,
+        "foundation_mask": 549957148672,
+        "space_possible": true,
+        "tableau_mask": 3305956251250684
+      },
+      "id": [
+        10,
+        4379
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1618342559086461,
+        "exposed_mask": 2181429959851901,
+        "foundation_mask": 69819995250689,
+        "space_possible": true,
+        "tableau_mask": 1618342567475069
+      },
+      "id": [
+        10,
+        4450
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4006499022795003,
+        "exposed_mask": 4499097419247867,
+        "foundation_mask": 3849297584131,
+        "space_possible": true,
+        "tableau_mask": 4076867769069819
+      },
+      "id": [
+        10,
+        5581
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3057406261522031,
+        "exposed_mask": 4218507737624431,
+        "foundation_mask": 550225633295,
+        "space_possible": true,
+        "tableau_mask": 4218507737624175
+      },
+      "id": [
+        10,
+        5955
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4151687164459647,
+        "exposed_mask": 4433162146413439,
+        "foundation_mask": 69887641247871,
+        "space_possible": true,
+        "tableau_mask": 4151669985639039
+      },
+      "id": [
+        10,
+        6041
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3990688157071551,
+        "exposed_mask": 4500861559962047,
+        "foundation_mask": 1651347873855,
+        "space_possible": true,
+        "tableau_mask": 4149017832782015
+      },
+      "id": [
+        10,
+        6239
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1016146018302807,
+        "exposed_mask": 1051399110393687,
+        "foundation_mask": 201449479,
+        "space_possible": true,
+        "tableau_mask": 1016214738304855
+      },
+      "id": [
+        10,
+        6959
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 843932557747028,
+        "exposed_mask": 844415775653756,
+        "foundation_mask": 280925690667008,
+        "space_possible": false,
+        "tableau_mask": 800433128980316
+      },
+      "id": [
+        10,
+        7110
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3791055684107583,
+        "exposed_mask": 3931836122136511,
+        "foundation_mask": 8246540623935,
+        "space_possible": true,
+        "tableau_mask": 3791055684107711
+      },
+      "id": [
+        10,
+        7798
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 1713433945567995,
+        "exposed_mask": 1785056821246971,
+        "foundation_mask": 201580547,
+        "space_possible": true,
+        "tableau_mask": 1784902201375483
+      },
+      "id": [
+        10,
+        7886
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3860914141707999,
+        "exposed_mask": 3940078980087519,
+        "foundation_mask": 469770271,
+        "space_possible": true,
+        "tableau_mask": 3869710235778783
+      },
+      "id": [
+        10,
+        7962
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4037354614250549,
+        "exposed_mask": 4178109284604989,
+        "foundation_mask": 8246806970369,
+        "space_possible": true,
+        "tableau_mask": 4035172772994101
+      },
+      "id": [
+        10,
+        7964
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 3870155157990567,
+        "exposed_mask": 3870190592782071,
+        "foundation_mask": 69819055529991,
+        "space_possible": true,
+        "tableau_mask": 3852564045688503
+      },
+      "id": [
+        10,
+        8102
+      ]
+    },
+    {
+      "certificate": {
+        "departed_mask": 4468374184132311,
+        "exposed_mask": 4468376331615991,
+        "foundation_mask": 34634818117639,
+        "space_possible": true,
+        "tableau_mask": 4468376331615959
+      },
+      "id": [
+        10,
+        8271
+      ]
+    }
+  ],
+  "deals": 5671,
+  "elapsed_seconds": 5.669175572693348,
+  "input": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/riffle-study/candidate-05b995a4-0123-10000000-2000.input.jsonl",
+  "input_sha256": "82acc0d790f9de679bcf7dc8c6944161a548a8631685593bdafb55425e60a49d",
+  "source_sha256": "a01f41c461710d2c36f78a547351a585089ca3eafdb495564a79cecbdfe6f97f",
+  "verified_loss_certificates": 122
+}

@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-12-10T18:23:21.895161+00:00",
+  "current_source_sha256": {
+    "original/brute_force/riffle_candidate.py": "620109bf8341d812e255708693bea49ee94cfde237b4e457fea322104da68c0c",
+    "original/brute_force/riffle_refine.py": "e485fa157403459dd7b4c9ee45f0a1f5b148fe5f136990ff4f59a32a53a1bad7",
+    "original/brute_force/riffle_study.py": "5c29f40850142809f55ffc5d2e3f3b2ed9095bb98a9b28758e32981e12974b3f",
+    "original/brute_force/test_riffle_study.py": "435525e0861987b950126099c0f1b51b77c1e9dc1c453018e220e2ce1bce76a5",
+    "scripts/plot_riffle_study.py": "0872196f0c6ee6c1fe4ac5eb1111e6777a8768451b55a72d4744db5e12d4d1ef"
+  },
+  "files": {
+    "LONELYBOT-LICENSE": {
+      "bytes": 1055,
+      "sha256": "f9d1c10096ab2c1032fdfe82e9f1e3e33dd23f928ea93df227762ca70d6509c0"
+    },
+    "README.md": {
+      "bytes": 9263,
+      "sha256": "a472d0cfb6c003ace29759afe427dd35aef539becdfc0a60f1f494f26de511d0"
+    },
+    "SOLVITAIRE-LICENSE": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "data.csv": {
+      "bytes": 1176,
+      "sha256": "a0230214df1aae8e77522f61c057f20e3bd0e825c2b418759599cfe14d6f8541"
+    },
+    "outcomes.jsonl.gz": {
+      "bytes": 65732423,
+      "sha256": "a67b5a57b83a029f00030b47fadd518b6f33f75af403cfcd87188b31a0f5c3db"
+    },
+    "phase-inputs.tar.gz": {
+      "bytes": 8602898,
+      "sha256": "bd2e2219485ee8271dd82628253ab4298ad885bcd37e6367eeb6280fd20a999b"
+    },
+    "phases.jsonl": {
+      "bytes": 30316,
+      "sha256": "722627bc1787623fc566804df050764abe2d58e677165147ca4c85e8098748f3"
+    },
+    "protocol.json": {
+      "bytes": 1905,
+      "sha256": "73634828a5d40d6a154978f5b2f4060cce4397a041a9490803b9c4eb1421ea15"
+    },
+    "solvability-vs-riffles.png": {
+      "bytes": 185407,
+      "sha256": "1dbc4273df9818295ebaf6c325049214ba28356ed9653afdddfb48ef35c510e9"
+    },
+    "solvability-vs-riffles.svg": {
+      "bytes": 108019,
+      "sha256": "1d5affb68e32cda3f6a08a42d209d9de9e813b95290765e726f485e3334e295e"
+    },
+    "summary.json": {
+      "bytes": 6440,
+      "sha256": "36efb23244ef868cc321c705706ba2642369d85567cff1666e233b88309206be"
+    },
+    "verification.json": {
+      "bytes": 3434,
+      "sha256": "4e46e48b70b7dd129779cf2454dc7a0705fa3e9b36c3e2ba6fde34f384eee386"
+    },
+    "verify_independent.py": {
+      "bytes": 17013,
+      "sha256": "7c372fab16ad7a2a15b8a56cd310580d03061407edb07af66d091364c1436210"
+    }
+  },
+  "outcome_counts": {
+    "loss": 17157,
+    "win": 82844
+  },
+  "uncompressed_history_bytes": 448744063,
+  "uncompressed_history_sha256": "3657e60e29043a6e4515c2c4b3281f825c8fd2339f3d4f3d33b10c7aa9cb7cd6",
+  "unique_sample_identities": 100001
+}

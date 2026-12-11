@@ -1,0 +1,100 @@
+"""Fast constructive screen of frozen riffle samples, with physical replay.
+
+Candidate loss predictions and solutions containing rollback remain unknown.
+This phase never relies on the candidate's completeness or loss reductions.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import subprocess
+
+from .matched_klondike import verify_win
+from .riffle_study import HERE, digest, load_records, plot, save_summary
+
+
+def run(args):
+    output = args.output.resolve()
+    protocol = json.loads((output / "protocol.json").read_text())
+    records = load_records(output / "outcomes.jsonl")
+    jobs = {key: row for key,row in records.items() if row["verdict"] == "unknown"}
+    phase_name = f"candidate-{args.max_visits}-{args.time_limit_ms}"
+    phase = {"started_utc": datetime.now(timezone.utc).isoformat(), "kind": "constructive-candidate-only",
+             "binary": str(args.binary.resolve()), "binary_sha256": digest(args.binary),
+             "source_sha256": digest(Path(__file__)), "checker_sha256": digest(HERE / "matched_klondike.py"),
+             "max_visits": args.max_visits, "time_limit_ms": args.time_limit_ms, "selected_jobs": len(jobs),
+             "loss_predictions_accepted": False, "solutions_with_any_rollback_accepted": False}
+    with (output / "phases.jsonl").open("a") as stream:
+        stream.write(json.dumps(phase) + "\n")
+    input_path = output / (phase_name + ".input.jsonl")
+    with input_path.open("w") as stream:
+        for (n,index), row in jobs.items():
+            stream.write(json.dumps({"id": [n,index], "deal": row["deal"]}, separators=(",", ":")) + "\n")
+    counts = {"attempted": 0, "verified_wins": 0, "rollback_rejections": 0, "remaining_unknown": 0}
+
+    def report():
+        save_summary(output, protocol, records)
+        print(json.dumps(counts), flush=True)
+        if args.plot:
+            plot(output)
+
+    command = [str(args.binary.resolve()), "--input", str(input_path), "--workers", str(args.workers),
+               "--max-visits", str(args.max_visits), "--time-limit-ms", str(args.time_limit_ms)]
+    with (output / (phase_name + ".stderr.log")).open("w") as errors, \
+         (output / (phase_name + ".raw.jsonl")).open("w", buffering=1) as raw_stream, \
+         (output / "outcomes.jsonl").open("a", buffering=1) as stream:
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=errors, text=True, bufsize=1)
+        try:
+            for line in process.stdout:
+                raw = json.loads(line)
+                raw_stream.write(line)
+                key = tuple(raw["id"])
+                if key not in jobs:
+                    raise RuntimeError("unexpected candidate identity")
+                previous = jobs[key]
+                row = {"shuffles": key[0], "index": key[1], "deck": previous["deck"], "deal": previous["deal"],
+                       "verdict": "unknown", "method": "constructive-candidate-search", "raw": raw,
+                       "phase_binary_sha256": phase["binary_sha256"]}
+                if raw["verdict"] == "win":
+                    if any(1 <= move[0] <= 4 for move in raw["primitive_moves"]):
+                        counts["rollback_rejections"] += 1
+                        row["reason"] = "candidate-solution-uses-foundation-rollback"
+                    else:
+                        row["certificate"] = verify_win(row["deal"], raw["primitive_moves"])
+                        row.update(verdict="win", method="independently-replayed-candidate-witness")
+                        counts["verified_wins"] += 1
+                else:
+                    row["reason"] = "candidate-nonwin-not-a-loss-certificate"
+                counts["attempted"] += 1
+                counts["remaining_unknown"] += row["verdict"] == "unknown"
+                stream.write(json.dumps(row, separators=(",", ":")) + "\n")
+                records[key] = row
+                if counts["attempted"] % args.batch_size == 0:
+                    report()
+            code = process.wait()
+            if code or counts["attempted"] != len(jobs):
+                raise RuntimeError(f"incomplete candidate run: code={code}, counts={counts}")
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                process.wait()
+            report()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--binary", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=HERE / "results/riffle-study")
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--max-visits", type=int, default=100_000)
+    parser.add_argument("--time-limit-ms", type=int, default=100)
+    parser.add_argument("--batch-size", type=int, default=5000)
+    parser.add_argument("--plot", action="store_true")
+    args = parser.parse_args()
+    run(args)
+
+
+if __name__ == "__main__":
+    main()

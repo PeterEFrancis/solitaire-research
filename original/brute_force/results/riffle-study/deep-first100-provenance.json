@@ -1,0 +1,20 @@
+{
+  "completed_utc": "2026-12-10T16:49:50.487777+00:00",
+  "sample_definition": "n0 index0; eachn1..10 indices0..99 of frozen main protocol",
+  "base_protocol_sha256": "73634828a5d40d6a154978f5b2f4060cce4397a041a9490803b9c4eb1421ea15",
+  "definitive_records": 944,
+  "unknown_records": 57,
+  "scripts": {
+    "deep_first100.py": "de2e1168cb9ec903f5977b7fc8cbfd044721e3cbcf0fbc359ccc730139970109",
+    "deep_first100_kplus.py": "f2e1bc6c3278d0df6f0f63d3225c93b56341cf8945366bce935242ebd0298319",
+    "screen_first100.py": "0404291e60eb2128660f1383c9d4bbf776c0675a30db87f573218734f50fa013",
+    "report_first100.py": "6db807812d58f48fdda83bd98310bd037f95464ad355e797168f22625f573913"
+  },
+  "binary_sha256": {
+    "/tmp/solitaire-riffle/build/native_trace": "4b82782a292346b6f66f29e4b3e0e55e4d9d5655a07a967dbeac220502d3d58d",
+    "/tmp/solitaire-riffle/build/solvitaire_bridge_all_groups": "dab40e887cff4e4e5a346ca0c36ff99c25d47859a0eaad118a01f0701887daea",
+    "/tmp/solitaire-riffle/build/native_stock_macro_trace": "1d2364e4972c31a33fe0d453c9b50b73c0403961e7caaa9cc5005bd6e4ed1a4a",
+    "/tmp/solitaire-riffle/lonelybot-no-rollback-target/release/lonelybot_norollback_screen": "71d87987edf2086d30cb20564103463c78f55359eb6cf0c4501b708862904653"
+  },
+  "method": "Independent winning-witness replay; completed exact losses only; all budgets retainedunknown; no foundation rollback."
+}

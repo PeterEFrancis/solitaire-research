@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-12-10T17:33:03.977838+00:00",
+  "binary": "/tmp/solitaire-riffle/build/lonelybot_raw_2level_safe_tableau",
+  "binary_sha256": "1e8b0c297bc82bd93186ab9610dc06d9eb307c9176c4873b6869455e097e2809",
+  "max_visits": 1000000000,
+  "time_limit_ms": 180000,
+  "workers": 1,
+  "suit_permutation": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "input_path": "/tmp/solitaire-riffle/n1-hardcase-0123-1000000000-180000.input.jsonl",
+  "input_sha256": "13995a6ad10fe336798be0c27b66f43de24baadab0e142112ddd1fd621e829cd",
+  "raw_path": "/tmp/solitaire-riffle/n1-hardcase-0123-1000000000-180000.raw.jsonl",
+  "source_sha256": "42931ac21af382659edf68be3925e36e5369db887dd5da1aa314c7f2ea70663d",
+  "completed_raw_losses_accepted": true,
+  "raw_sha256": "341d58322354850bfe466281c4951434a57b7c900ba92db5e0d29c17ae5a74fa"
+}

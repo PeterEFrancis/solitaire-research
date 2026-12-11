@@ -2,7 +2,7 @@
 layout: default
 title: "Solitaire Research: how rules change strategy"
 source_path: "original/strategy-guide.md"
-source_sha256: 0f1746de8fe9446fa79f4bc1b3623663ce54b5a3366e20556fae0c5da8dcf7b1
+source_sha256: 4b4fb481b3e0052c0c4ba0869e764377afde5ad944ac2467e10ea3e35c65660f
 toc:
   - title: "The five games"
     id: "the-five-games"
@@ -18,6 +18,8 @@ toc:
     id: "turning-the-scores-into-play"
   - title: "Published winnability results"
     id: "published-results"
+  - title: "Solvability after shuffling a new deck"
+    id: "riffle-solvability"
   - title: "How these results compare with earlier research"
     id: "earlier-research"
   - title: "Vegas: what do you earn per $52 deal?"
@@ -38,7 +40,7 @@ toc:
 
 <!-- BEGIN GENERATED VARIANT STUDY -->
 
-How well can a simple computer scorecard play Klondike, and what can a person learn from it? This guide presents our **best selected single-attempt player for each rule set**, tested on **2,500,000 fresh primary deals per version**. The computer can inspect hidden cards. A separate eight-feature scorecard uses visible information and gives practical playing priorities. Neither optimal play nor human performance has been established.
+How well can a simple computer scorecard play Klondike, and what can a person learn from it? This guide presents our **best selected single-attempt player for each rule set**, tested on **2,500,000 fresh primary deals per version**. The computer can inspect hidden cards. A separate eight-feature scorecard uses visible information and gives practical playing priorities. These policy tests establish neither optimal play nor human performance.
 
 Start with [how the player works](#how-the-player-works), inspect the [results](#what-the-independent-test-found), or look up a measurement in the [42-feature reference](#feature-catalog).
 
@@ -56,7 +58,7 @@ All versions use 52 cards, seven tableau columns, alternating descending buildin
 
 The **tableau** is the seven working columns. The **stock** is the reserve you draw from; drawn cards accumulate in the **waste**, whose top card can be played. The four **foundations** build upward by suit from ace to king. **Splitting a stack** means moving only the end of a face-up run, leaving some face-up cards in its source.
 
-**Unlimited is a rule, not an unlimited computation.** Every trajectory in this study has a 1,000-move cap and repeated-position avoidance. A cutoff is a policy failure within that budget, not a proof that the deal is unsolvable.
+**Unlimited is a rule, not an unlimited computation.** Each greedy policy trajectory has a 1,000-move cap and repeated-position avoidance. A cutoff is a policy failure within that budget, not a proof that the deal is unsolvable.
 
 ## How the computer chooses a move {#how-the-player-works}
 
@@ -207,7 +209,7 @@ A verified legal winning sequence certifies a win. A complete, correct search or
 
 ### What this means for our results {#what-this-means-for-our-results}
 
-Our selected unlimited players win about **55.97% in draw one** and **16.51% in draw three** on the primary sample. They can inspect hidden cards, so lack of hidden-card access does not explain their gap from the published thoughtful estimates. They follow one greedy trajectory, with cycle avoidance and a 1,000-move cap; the published solvers search for solutions. The no-return rows are the closer rule comparisons. We have not run those solvers on our test deals, and do not classify our failed attempts as impossible. The unlimited estimates do not describe our four-pass or Vegas games.
+Our selected unlimited players win about **55.97% in draw one** and **16.51% in draw three** on the primary sample. They can inspect hidden cards, so lack of hidden-card access does not explain their gap from the published thoughtful estimates. They follow one greedy trajectory, with cycle avoidance and a 1,000-move cap; the published solvers search for solutions. The no-return rows are the closer rule comparisons. Those published solvers have not classified our greedy-policy test deals, and failed policy attempts remain unclassified. The separate [fresh-deck experiment](#riffle-solvability) classifies its own sampled cohort with audited solvers. The unlimited estimates do not describe our four-pass or Vegas games.
 
 **The optimal success rate with genuinely hidden information remains open.** A winning line may require an irreversible choice before the relevant card is observed. Thoughtful winnability gives an upper bound on what a player could achieve under matching rules; it does not supply an optimal observable strategy. [Blake and Gent, §10](https://arxiv.org/html/1906.12314v6#S10)
 
@@ -215,6 +217,52 @@ Our selected unlimited players win about **55.97% in draw one** and **16.51% in 
 
 - Charlie Blake and Ian Gent, [*The Winnability of Klondike Solitaire and Many Other Patience Games*](https://doi.org/10.1613/jair.1.17167), *Journal of Artificial Intelligence Research*, 85, Article 21 (2026). [Open full text](https://arxiv.org/html/1906.12314v6). Earlier preprints circulated before the journal publication.
 - Nguyen Dang, Ian P. Gent, Peter Nightingale, Felix Ulrich-Oltean and Jack Waller, [*Constraint Models for Klondike*](https://doi.org/10.4230/LIPIcs.CP.2025.9), *CP 2025*, LIPIcs 340, Article 9 (2025). [Open full text](https://drops.dagstuhl.de/storage/00lipics/lipics-vol340-cp2025/html/LIPIcs.CP.2025.9/LIPIcs.CP.2025.9.html). This paper refines results available in the earlier Solvitaire preprint.
+
+## Solvability after shuffling a new deck {#riffle-solvability}
+
+How does shuffling an ordered deck change its winnability? We measured **thoughtful draw-three Klondike with unlimited complete-stock redeals and no foundation returns**, allowing partial packed tableau transfers. Every card identity is known to the solver, and a deal counts as winnable when a legal sequence puts all 52 cards onto the foundations.
+
+Every trial starts from the same new-deck order, **top to bottom: A♣–K♣, A♦–K♦, K♥–A♥, K♠–A♠**. After shuffling, cards are dealt in the usual shrinking rows, left to right: seven cards, then six, down to one. The remaining cards become the stock in draw order. These results apply to this starting order and dealing convention.
+
+We used **forward Gilbert–Shannon–Reeds riffles**: a binomial cut followed by an order-preserving interleaving, with each next card drawn from a packet in proportion to its remaining size. Each positive shuffle count has **10,000 independent trials**, with a fresh ordered deck for every trial. Zero shuffles has one deterministic deal. Each point therefore samples its own GSR shuffle distribution. [Bayer and Diaconis, *Trailing the Dovetail Shuffle to its Lair*](https://www.stat.berkeley.edu/~aldous/157/Papers/bayer_diaconis.pdf)
+
+All **100,001 deals were classified**, with no unresolved cases. Winning sequences were independently replayed without foundation returns; loss labels use completed audited searches or verified deadlock certificates. The [study protocol, solver evidence, and verification record](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/riffle-study/README.md) describe the checks.
+
+![Solvability versus the number of riffle shuffles, with one-standard-deviation sampling error bars](https://raw.githubusercontent.com/PeterEFrancis/solitaire-research/main/original/brute_force/results/riffle-study/solvability-vs-riffles.png)
+
+**Error bars show ±1 sampling standard deviation of the estimated proportion**, computed as `sqrt(p_hat × (1 − p_hat) / N)`. They describe sampling uncertainty under the seeded Monte Carlo model. The unshuffled deck is solvable and has zero sampling uncertainty. These one-standard-deviation bars use a different convention from the 95% confidence intervals elsewhere in this guide. Straight segments connect the measured points as a visual guide.
+
+| Riffles | Deals | Winnable deals | Solvability | ±1 SD (percentage points) |
+|:--|:--|:--|:--|:--|
+| 0 | 1 | 1 | 100.00% | 0 (exact) |
+| 1 | 10,000 | 9,244 | 92.44% | 0.264 |
+| 2 | 10,000 | 8,231 | 82.31% | 0.382 |
+| 3 | 10,000 | 8,257 | 82.57% | 0.379 |
+| 4 | 10,000 | 8,181 | 81.81% | 0.386 |
+| 5 | 10,000 | 8,263 | 82.63% | 0.379 |
+| 6 | 10,000 | 8,152 | 81.52% | 0.388 |
+| 7 | 10,000 | 8,080 | 80.80% | 0.394 |
+| 8 | 10,000 | 8,113 | 81.13% | 0.391 |
+| 9 | 10,000 | 8,183 | 81.83% | 0.386 |
+| 10 | 10,000 | 8,139 | 81.39% | 0.389 |
+
+Most of the observed decline occurs in the first two riffles. Later measurements fluctuate around 81–83%; the graph displays those measured values without fitting a curve. [Full shuffle-count data](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/riffle-study/data.csv) · [Vector graph](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/riffle-study/solvability-vs-riffles.svg)
+
+### Cyclic cuts without shuffling {#cyclic-new-deck-cuts}
+
+Even a cut can change solvability. A cyclic rotation by **k** moves the original top **k** cards to the bottom, preserves their order, and then deals normally, with no riffle shuffles. We checked **all 52 rotations**, including the uncut deck, under the same rules.
+
+Exactly **5 rotations are unsolvable**:
+
+| Top cards moved to the bottom | New top card |
+|:--|:--|
+| 27 | Q♥ |
+| 32 | 7♥ |
+| 39 | K♠ |
+| 41 | J♠ |
+| 44 | 8♠ |
+
+The other **47 rotations are winnable**. Every winning sequence was independently replayed, every loss exhausted the audited search graph, and no rotation remains unresolved. This is a complete enumeration of the 52 cut positions, so there is no sampling error for the count. [All 52 rotation results](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/riffle-study/cyclic-rotations/data.csv) · [Rotation evidence](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/riffle-study/cyclic-rotations/summary.json)
 
 ## How these results compare with earlier research {#earlier-research}
 
@@ -226,7 +274,7 @@ Published win rates provide useful context for this player. A fair comparison al
 
 **The remembered “about 8%” has an older source too.** Aldous and Diaconis report that Amy Rabb's computer won about 8% under draw-three rules with unlimited cycles and only the top card exposed. That account does not establish that the program chose uniformly among legal moves. We therefore do not label this figure a verified random-play baseline. See [their 1999 paper, §6.1, printed p429](https://www.stat.berkeley.edu/~aldous/Papers/me86.pdf).
 
-**We have not performed a matched replication of these historical benchmarks.** Both historical algorithm studies allowed returning foundation cards to the tableau; our rules forbid it. Stock information, tableau-transfer rules, action representation, tie-breaking, completion search and stopping conditions also differ. Our attempts use repeated-position avoidance and a 1,000-move cap. Listing these differences does not establish which ones caused a performance gap.
+**We have not performed a matched replication of these historical benchmarks.** Both historical algorithm studies allowed returning foundation cards to the tableau; our rules forbid it. Stock information, tableau-transfer rules, action representation, tie-breaking, completion search and stopping conditions also differ. Our greedy-policy attempts use repeated-position avoidance and a 1,000-move cap. Listing these differences does not establish which ones caused a performance gap.
 
 A four-pass result cannot establish that a player is worse than random by comparison with an unlimited-redeal benchmark. Conversely, a larger percentage does not by itself establish superiority over earlier work. A matched comparison would run the published strategies and this player on common deals with explicitly aligned rules, information and computational limits.
 

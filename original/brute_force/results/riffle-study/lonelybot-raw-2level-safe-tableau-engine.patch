@@ -1,0 +1,83 @@
+diff --git a/src/solver.rs b/src/solver.rs
+index 29df200..251e8a3 100644
+--- a/src/solver.rs
++++ b/src/solver.rs
+@@ -1,6 +1,6 @@
+ use crate::{
+     moves::Move,
+-    pruning::FullPruner,
++    pruning::NoPruner,
+     state::{Encode, Solitaire},
+     tracking::{DefaultTerminateSignal, EmptySearchStats, SearchStatistics, TerminateSignal},
+     traverse::{traverse, Callback, Control, TpTable},
+@@ -29,7 +29,7 @@ struct SolverCallback<'a, S: SearchStatistics, T: TerminateSignal> {
+ }
+ 
+ impl<S: SearchStatistics, T: TerminateSignal> Callback for SolverCallback<'_, S, T> {
+-    type Pruner = FullPruner;
++    type Pruner = NoPruner;
+     fn on_win(&mut self, _: &Solitaire) -> Control {
+         self.result = SearchResult::Solved;
+         Control::Halt
+@@ -50,7 +50,7 @@ impl<S: SearchStatistics, T: TerminateSignal> Callback for SolverCallback<'_, S,
+         Control::Ok
+     }
+ 
+-    fn on_do_move(&mut self, _: &Solitaire, m: Move, _: Encode, _: &FullPruner) -> Control {
++    fn on_do_move(&mut self, _: &Solitaire, m: Move, _: Encode, _: &NoPruner) -> Control {
+         self.history.push(m);
+         Control::Ok
+     }
+@@ -77,7 +77,7 @@ pub fn solve_with_tracking<S: SearchStatistics, T: TerminateSignal>(
+         result: SearchResult::Unsolvable,
+     };
+ 
+-    traverse(game, &FullPruner::default(), &mut tp, &mut callback);
++    traverse(game, &NoPruner::default(), &mut tp, &mut callback);
+ 
+     let result = callback.result;
+ 
+diff --git a/src/state.rs b/src/state.rs
+index 446b79e..b0da45c 100644
+--- a/src/state.rs
++++ b/src/state.rs
+@@ -184,6 +184,17 @@ impl Solitaire {
+ 
+         // moving pile to stack can result in revealing the hidden card
+         let pile_stack = bm & vis & sm; // remove mask
++        // Two-level tableau-only safety: for a 1-based rank R, both
++        // opposite foundations >= R-2 and the other same-color foundation
++        // >= R-3. Apply only to raw tableau-to-foundation candidates.
++        // No deck/waste forcing or other DOMINANCE rule is enabled.
++        let safe_pile_stack = pile_stack & self.final_stack.dominance_mask();
++        if safe_pile_stack != 0 {
++            return MoveMask {
++                pile_stack: safe_pile_stack.isolate_lowest_one(),
++                ..Default::default()
++            };
++        }
+         let pile_stack_dom = pile_stack & dom_sm;
+ 
+         if pile_stack_dom != 0 {
+@@ -306,7 +317,7 @@ impl Solitaire {
+         MoveMask {
+             pile_stack,
+             deck_stack,
+-            stack_pile,
++            stack_pile: 0, // Constructive no-rollback screen; predictions are not loss certificates.
+             deck_pile,
+             reveal,
+         }
+diff --git a/src/traverse.rs b/src/traverse.rs
+index 54c9538..bb368b9 100644
+--- a/src/traverse.rs
++++ b/src/traverse.rs
+@@ -83,7 +83,7 @@ pub fn traverse<T: TranspositionTable, C: Callback>(
+     }
+ 
+     let move_list = game
+-        .gen_moves::<true>()
++        .gen_moves::<false>()
+         .filter(&prune_info.prune_moves(game));
+ 
+     match callback.on_move_gen(&move_list, encode) {

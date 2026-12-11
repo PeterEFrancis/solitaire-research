@@ -1,0 +1,48 @@
+{
+  "approval": "Two-level safety applied ONLY to raw pile_stack candidates preserves solvability under the fixed baseline draw3/unlimited/no-rollback rules. Completed exhaustive losses accepted; budgets/errors remain unresolved.",
+  "baseline_audit": {
+    "path": "/tmp/solitaire-riffle/raw-loss-oracle-audit.json",
+    "sha256": "0dfaf84d5204b18b5bae843b29152b2de15d70a445dca0177aabdf1946f31c0d"
+  },
+  "binary": {
+    "path": "/tmp/solitaire-riffle/lonelybot-raw-2level-safe-tableau-target/release/lonelybot_raw_2level_safe_tableau",
+    "sha256": "1e8b0c297bc82bd93186ab9610dc06d9eb307c9176c4873b6869455e097e2809"
+  },
+  "changed_source": {
+    "path": "/tmp/solitaire-riffle/lonelybot-raw-2level-safe-tableau/src/state.rs",
+    "sha256": "b6397357445da6d23b461d4ba66ef8bbd7f862599a8b959f71f51755a1f29646"
+  },
+  "condition": "rank R one-based: both opposite foundations >= R-2 and other same-color foundation >= R-3, with moving foundation already R-1.",
+  "dominance_mask_membership_check": {
+    "domain": "Every moving suit/rank, own foundation R-1, and every combination of other foundation heights 0..13.",
+    "foundation_card_cases": 142688,
+    "result": "Exact mask membership matched stated condition in every case."
+  },
+  "only_engine_difference": "One inserted safe_pile_stack = pile_stack & final_stack.dominance_mask() block returning one bit. No dominance enabled elsewhere; NoPruner/gen_moves(false)/stack_pile=0 remain.",
+  "other_identical_engine_files": [
+    "card.rs",
+    "convert.rs",
+    "deck.rs",
+    "dependencies.rs",
+    "engine.rs",
+    "formatter.rs",
+    "graph.rs",
+    "hidden.rs",
+    "hop_solver.rs",
+    "lib.rs",
+    "mcts_solver.rs",
+    "moves.rs",
+    "pruning.rs",
+    "shuffler.rs",
+    "solver.rs",
+    "solvitaire.rs",
+    "stack.rs",
+    "standard.rs",
+    "tracking.rs",
+    "traverse.rs",
+    "utils.rs"
+  ],
+  "proof": "Let R be the moving tableau card rank, one-based. Let S contain that card, its two possible opposite-color R-1 children, and the other-same-color R-2 grandchild (when those ranks exist and the cards are not already in foundations). The moving suit foundation is already R-1, both opposite foundations are at least R-2, and the other same-color foundation is at least R-3. Thus every remaining S card is independently foundation-ready. Every card that could build immediately on a member of S is either also in S or permanently in foundations. Any currently tableau S stack can therefore be promoted top-down without touching stock. In a winning continuation, any future waste S play onto tableau can instead go directly to foundation at exactly the same removal time, preserving the complete stock/waste state and phase. No outside-S card loses a usable support; vacancies and hidden exposure only become available earlier. This support-closed ready-set erasure proves that an exposed tableau R can be promoted first. If a raw nominated identity is covered while its rank/color group has availability, move its child suffix onto the other exposed same-color parent (a legal null rearrangement); the S suffix can subsequently be cleared to foundations, so the raw forced promotion preserves a winning representative. This does not justify moving any waste card earlier than the original continuation: NO waste forcing is approved.",
+  "recorded_utc": "2026-12-10T17:16:51.442144+00:00",
+  "schema_version": 1
+}

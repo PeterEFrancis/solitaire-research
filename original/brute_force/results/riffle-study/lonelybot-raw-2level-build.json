@@ -1,0 +1,93 @@
+{
+  "description": "Raw no-rollback/NoPruner/DOMfalse search with audited two-level tableau-only foundation safety",
+  "upstream_commit": "41023bcd7cd9ea90bfbe9540d0220289b564e3fb",
+  "configuration": {
+    "abstract_move_dominance": false,
+    "search_pruner": "NoPruner",
+    "search_allows_foundation_rollback": false,
+    "allow_foundation_to_tableau": false,
+    "tableau_safety": "two-level: opposite >= rank-2; other same-color >= rank-3 (rank one-based)",
+    "waste_forcing": false
+  },
+  "forcing_argument": "For eligible tableau rank R, the ready support-closed set consists of R, the two opposite-color R-1 cards and the other same-color R-2 card. Every remaining member is foundation-ready and any possible immediate child belongs to this set or an existing foundation. Tableau members can promote top-down without changing stock. Future waste members played to tableau can instead promote at the same removal phase; no waste is forced early.",
+  "files": {
+    "adapter": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot_raw_2level_safe_tableau.rs",
+      "sha256": "a94926abf0aece0f3afcf0b99b60d26ab21e2bd035ea2b3f8004e815b3ad5f99"
+    },
+    "engine_state": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot_raw_2level_safe_tableau_state.rs",
+      "sha256": "b6397357445da6d23b461d4ba66ef8bbd7f862599a8b959f71f51755a1f29646"
+    },
+    "engine_patch": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot-raw-2level-safe-tableau-engine.patch",
+      "sha256": "27eaa822957d73d7429a3d6d9a51f078b47e46ee2bdcf337cffafbccb2fa70b4"
+    },
+    "engine_solver": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-2level-safe-tableau/src/solver.rs",
+      "sha256": "1c1eb7f36607ec699a79659b71798de91cf8b3ef181c8de943020ba678e255c3"
+    },
+    "engine_traverse": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-2level-safe-tableau/src/traverse.rs",
+      "sha256": "3a4101e7b466c5c59b40ffc2a13c0d54c1aaaef4ff7d94f73aba30278bf3a261"
+    },
+    "lock": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-2level-safe-tableau/Cargo.lock",
+      "sha256": "8ce4fc7f771972b9cdf30c6d2a3788153d3461fdc60b2231da55cd1b30597a26"
+    },
+    "binary": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-2level-safe-tableau-target/release/lonelybot_raw_2level_safe_tableau",
+      "sha256": "1e8b0c297bc82bd93186ab9610dc06d9eb307c9176c4873b6869455e097e2809"
+    }
+  },
+  "build_command": [
+    "cargo",
+    "+1.100.0",
+    "build",
+    "--manifest-path",
+    "/tmp/solitaire-riffle/lonelybot-raw-2level-safe-tableau/Cargo.toml",
+    "--release",
+    "-p",
+    "lonecli",
+    "--bin",
+    "lonelybot_raw_2level_safe_tableau",
+    "--locked"
+  ],
+  "build_environment": {
+    "CARGO_TARGET_DIR": "/tmp/solitaire-riffle/lonelybot-raw-2level-safe-tableau-target"
+  },
+  "validation": {
+    "pilot_cases": 1001,
+    "independently_verified_pilot_wins": 755,
+    "pilot_abstract_exhaustions": 86,
+    "pilot_budgets": 160,
+    "prior_weak_exhaustions_retained": 83,
+    "known_win_to_exhaustion_contradictions": 0,
+    "pilot_visits_weak": 23545309,
+    "pilot_visits_two_level": 21760669,
+    "hard_probe_cases": 100,
+    "hard_probe_visits": 1000000,
+    "hard_probe_resolved": 0,
+    "larger_hard_probe_cases": 20,
+    "larger_hard_probe_visits": 10000000,
+    "larger_hard_probe_wall_cap_ms": 3000,
+    "larger_hard_probe_verified_wins": 3,
+    "larger_hard_probe_abstract_exhaustions": 2,
+    "larger_hard_probe_budgets": 15,
+    "larger_hard_probe_caveat": "Original weak phase used 2000ms wall cap and typically reached ~8M visits; larger probe permits more visits as well as stronger forcing.",
+    "outputs": [
+      "/tmp/solitaire-riffle/build/lonelybot-raw-2level-safe-tableau-validation.jsonl",
+      "/tmp/solitaire-riffle/build/two-level-hard-verified-output.jsonl",
+      "/tmp/solitaire-riffle/build/two-level-hard20-verified-output.jsonl"
+    ]
+  },
+  "loss_audit": {
+    "approved": true,
+    "foundation_card_mask_truth_table_cases": 142688,
+    "truth_table_contradictions": 0,
+    "baseline_raw_audit": "/tmp/solitaire-riffle/raw-loss-oracle-audit.json",
+    "tableau_only_forcing_proof_independently_reviewed": true,
+    "proof_record": "/tmp/solitaire-riffle/raw-2level-tableau-oracle-audit.json",
+    "proof_record_sha256": "5abcceb79de7761c755862ca379f13480219251caf30eb97b908ab8d3378389d"
+  }
+}

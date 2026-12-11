@@ -1,0 +1,87 @@
+{
+  "description": "Audited raw no-rollback solver plus conservative tableau-only foundation forcing",
+  "upstream_commit": "41023bcd7cd9ea90bfbe9540d0220289b564e3fb",
+  "configuration": {
+    "abstract_move_dominance": false,
+    "search_pruner": "NoPruner",
+    "search_allows_foundation_rollback": false,
+    "allow_foundation_to_tableau": false,
+    "tableau_safety": "both opposite foundations at least rank_index",
+    "waste_forcing": false
+  },
+  "forcing_argument": "A candidate is a visible tableau card eligible for its own foundation. If both opposite-color foundations have heights at least its zero-based rank, both possible immediate tableau children are permanently in foundations. It is therefore physically exposed at the top and cannot be needed as support. Promoting it commutes with stock actions and preserves any win.",
+  "classification": "Outputverdictunknown for nonwins; exhausted_abstract_graph true only on completedrawsearch. Rootmayacceptcompletedexhaustion onlyafterindependentforcingaudit andhashverification.",
+  "files": {
+    "adapter": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot_raw_safe_tableau.rs",
+      "sha256": "58cdced7b9d95bc0c99579229497dc7ecf3467584e3ce55fface0e968bf97114"
+    },
+    "engine_state": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot_raw_safe_tableau_state.rs",
+      "sha256": "3ce76d7250d874542ba89e63f42316fbf903b6ae4ad82576ec448f534d96e71f"
+    },
+    "engine_patch": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot-raw-safe-tableau-engine.patch",
+      "sha256": "9c0e99ada06e1a49f8c2b4732f219f2234667fc5dc8d0182cc7fb0ae3f48c968"
+    },
+    "engine_solver": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau/src/solver.rs",
+      "sha256": "1c1eb7f36607ec699a79659b71798de91cf8b3ef181c8de943020ba678e255c3"
+    },
+    "engine_traverse": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau/src/traverse.rs",
+      "sha256": "3a4101e7b466c5c59b40ffc2a13c0d54c1aaaef4ff7d94f73aba30278bf3a261"
+    },
+    "lock": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau/Cargo.lock",
+      "sha256": "8ce4fc7f771972b9cdf30c6d2a3788153d3461fdc60b2231da55cd1b30597a26"
+    },
+    "binary": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau-target/release/lonelybot_raw_safe_tableau",
+      "sha256": "05b995a4f3651f270ae3a58b5393237300704c4bd8f627763b7e3fe520561ec5"
+    }
+  },
+  "build_command": [
+    "cargo",
+    "+1.100.0",
+    "build",
+    "--manifest-path",
+    "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau/Cargo.toml",
+    "--release",
+    "-p",
+    "lonecli",
+    "--bin",
+    "lonelybot_raw_safe_tableau",
+    "--locked"
+  ],
+  "build_environment": {
+    "CARGO_TARGET_DIR": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau-target"
+  },
+  "validation": {
+    "pilot_cases": 1001,
+    "verified_pilot_wins": 740,
+    "pilot_abstract_exhaustions": 83,
+    "pilot_budgets": 178,
+    "prior_baseline_exhaustions_retained": 81,
+    "complete_status_contradictions": 0,
+    "pilot_visits_baseline": 25542171,
+    "pilot_visits_safe": 23545309,
+    "pending_cases": 300,
+    "verified_pending_wins": 158,
+    "pending_abstract_exhaustions": 17,
+    "pending_budgets": 125,
+    "outputs": [
+      "/tmp/solitaire-riffle/build/lonelybot-raw-safe-tableau-validation.jsonl",
+      "/tmp/solitaire-riffle/build/lonelybot-raw-safe-tableau-pending300-output.jsonl"
+    ]
+  },
+  "baseline_raw_audit": "/tmp/solitaire-riffle/raw-loss-oracle-audit.json",
+  "loss_audit": {
+    "approved": true,
+    "scope": "Draw-three/unlimited/no-rollback; rawNoPruner/DOMfalse plus conservative safe tableau promotion only",
+    "audit": "/tmp/solitaire-riffle/raw-safe-tableau-oracle-audit.json",
+    "audit_sha256": "4cb741863358e19db35f6d9e29090a230b165c5c24b2fa32e5eefa432aee4575",
+    "engine_comparison": "state.rs minus insertedforcingblock equalsrawbaseline;21otherenginefilesidentical",
+    "acceptance": "Only completedexhaustions, with exactbinaryhash and requestedrulemetadata; errors and budgets unknown; everywinningtrace independently replayed."
+  }
+}

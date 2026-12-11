@@ -1,0 +1,17 @@
+# Initial-deal stock-aware closure audit
+
+Verified incomplete-F certificates from the frozen StockAwareClosure implementation are sound loss certificates for an initial deal with empty foundations and waste, preserving original tableau/stock order, and recycling only after stock empties. No generalized midgame use is approved.
+
+Facts E (ever tableau-exposed or waste-top), T (ever in tableau), F (ever visited foundation), and D (ever departed original location) persist. Initial tableau tops belong to E and T. All implications are positive/monotone, so any closed certificate containing initial facts contains every fact reached by the least fixed point.
+
+At its first foundation visit, card c is exposed and its predecessor of the same suit has already visited foundation, unless c is an Ace. At first stock-to-tableau entry, c was waste-top and had an earlier tableau support or an available King space. Foundation rollback is harmless to the proof because F and T record ever-events rather than current occupancy.
+
+An original tableau card cannot first depart as a follower of an original card beneath it: exposing that lower card would already require c to have departed. Its first departure must therefore be as the critical bottom of a moved face-up group, or alone to foundation. The parent-tableau/King-space/foundation conditions are necessary first-event prerequisites. Departure of the original cover permits exposure of the next original hidden card. Departure of an original pile bottom guarantees a space existed at some instant.
+
+For original stock index i, a complete-pass draw packet boundary is determined by the number d of original predecessors already removed before that pass started: i-d equals draw_count-1 modulo draw_count. That pass-start d is no greater than the ever-departed predecessor count. Allowing ANY d from zero to the optimistic count is therefore necessary and optimistic, including removals occurring later in a pass. The minimum residue test in analyze is exactly equivalent to the verifier any-d test.
+
+A final partial draw can expose i only if all original cards following i have departed. A first waste-pop exposure of i requires original i+1 to have departed: if the immediately popped waste card has a larger original index, every original card between it and i was already removed. Draws/recycles are never classified as original departures. Original stock order is preserved, and recycling occurs only after stock empties.
+
+Persisted supports, foundation visits, spaces, and possible departures relax timing and occupancy. Induction over the first occurrence of actual events places every actual E/T/F/D event inside every verified closed certificate. A winning play requires F to contain every card. Therefore a closed certificate with incomplete F proves loss. The independent set-based verifier checks the initial facts and all implications directly; it does not rely on rerunning the bitset fixed-point iteration.
+
+All five existing tests passed, including **2,040** exhaustive small-stock configurations. The source hash matches the existing positive QA containing **10,000** independently verified wins and zero false losses. A screen of **5,671** old hardtail deals produced **122** incomplete-F loss certificates; every positive certificate passed independent verification. Full IDs/certificates are retained in `stock-aware-initial-hardtail-audit.json`. Exact source/test hashes and scope are in `stock-aware-initial-oracle-proof.json`.

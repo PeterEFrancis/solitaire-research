@@ -1,0 +1,61 @@
+{
+  "candidate": "Lonelybot no-rollback constructive screen",
+  "upstream_repository": "https://github.com/vuonghy2442/lonelybot",
+  "upstream_commit": "41023bcd7cd9ea90bfbe9540d0220289b564e3fb",
+  "toolchain": "rustup1.100.0-x86_64-apple-darwin",
+  "engine_change": "Returned MoveMask.stack_pile is always zero in Solitaire.gen_moves; all other engine sources unchanged. Reductions are NOT claimed complete under this modification.",
+  "acceptance": "Only complete concrete traces with no foundation-source moves; every accepted win must be independently replayed in the physical no-rollback game. All candidate losses, search budgets, invalid traces, and other nonwins remain unknown.",
+  "files": {
+    "adapter": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot_no_rollback_engine_screen.rs",
+      "sha256": "1b3463fdaf8fa30b1cfcafe1f95fa6b429de46ca28aac38230b58bf6f623ddf2"
+    },
+    "engine_state": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot_no_rollback_state.rs",
+      "sha256": "6ca0b0539311a4c5c421dc7f9981ff9df4b0638af5614fa689071be6938da7f7"
+    },
+    "engine_patch": {
+      "path": "/tmp/solitaire-riffle/adapter/lonelybot-no-rollback-engine.patch",
+      "sha256": "aa463498289a0cf5f63eb88617ab5c14c26be1a66d1b918d87b31085973bf2a3"
+    },
+    "cargo_lock": {
+      "path": "/tmp/solitaire-riffle/lonelybot-no-rollback/Cargo.lock",
+      "sha256": "8ce4fc7f771972b9cdf30c6d2a3788153d3461fdc60b2231da55cd1b30597a26"
+    },
+    "binary": {
+      "path": "/tmp/solitaire-riffle/lonelybot-no-rollback-target/release/lonelybot_norollback_screen",
+      "sha256": "71d87987edf2086d30cb20564103463c78f55359eb6cf0c4501b708862904653"
+    }
+  },
+  "build_command": [
+    "cargo",
+    "+1.100.0",
+    "build",
+    "--manifest-path",
+    "/tmp/solitaire-riffle/lonelybot-no-rollback/Cargo.toml",
+    "--release",
+    "-p",
+    "lonecli",
+    "--bin",
+    "lonelybot_norollback_screen",
+    "--locked"
+  ],
+  "build_environment": {
+    "CARGO_TARGET_DIR": "/tmp/solitaire-riffle/lonelybot-no-rollback-target"
+  },
+  "validation": {
+    "pilot_cases": 1001,
+    "independently_replayed_pilot_wins": 771,
+    "pending_cases": 300,
+    "independently_replayed_pending_wins": 167,
+    "known_label_contradictions": 0,
+    "rollback_witnesses_accepted": 0,
+    "pilot_outputs": "/tmp/solitaire-riffle/build/lonelybot-no-rollback-engine-validation.jsonl",
+    "pending_outputs": "/tmp/solitaire-riffle/build/lonelybot-no-rollback-pending300-output.jsonl",
+    "pending_budget": {
+      "max_visits": 100000,
+      "time_limit_ms": 100
+    },
+    "pending_wall_seconds": 1.26513718
+  }
+}

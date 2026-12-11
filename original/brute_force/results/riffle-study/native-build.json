@@ -1,0 +1,77 @@
+{
+  "description": "Full physical draw-three/unlimited/no-rollback exact DFS with independently replayable primitive winning traces",
+  "configuration": {
+    "n": 13,
+    "tableau_count": 7,
+    "draw_count": 3,
+    "max_recycles": null,
+    "allow_tableau_stack_splitting": true,
+    "allow_foundation_to_tableau": false,
+    "stock_as_reserve": false,
+    "model_enabled": false
+  },
+  "changes_from_original_native_engine": [
+    "Expose Solver helper methods to isolated adapter; no transition change",
+    "Disable forced waste promotions for draw3 because removal changes stock modular accessibility; ordinary waste promotions remain available"
+  ],
+  "dfs_changes": [
+    "Retain parent primitive move records for winning witness",
+    "Fresh visited set per deal; omit optional cross-deal proved-loss cache",
+    "Same canonical state key, successor generation, and Candidate.score ordering as original exact DFS"
+  ],
+  "sources": {
+    "original_native_source": {
+      "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/native_solver.cpp",
+      "sha256": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e"
+    },
+    "engine_source": {
+      "path": "/tmp/solitaire-riffle/adapter/native_solver_trace_engine.cpp",
+      "sha256": "9f98a9bdcb30a9eef897951a543aac0523d118e295391bfb78b72274e9e2dd2a"
+    },
+    "wrapper_source": {
+      "path": "/tmp/solitaire-riffle/adapter/native_trace.cpp",
+      "sha256": "76249d5818f4ae2144a3b53a43c21d957d2477f067717b26cb1b3c76416011c3"
+    },
+    "binary": {
+      "path": "/tmp/solitaire-riffle/build/native_trace",
+      "sha256": "4b82782a292346b6f66f29e4b3e0e55e4d9d5655a07a967dbeac220502d3d58d"
+    }
+  },
+  "compile_command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "-Wno-deprecated-register",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/boost_1_66_0",
+    "-I",
+    "/private/tmp/solitaire-riffle/engine/lib/rapidjson",
+    "-I",
+    "/private/tmp/solitaire-riffle/engine/src/main",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/gtest-pinned/googletest/include",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/gtest-pinned/googletest",
+    "-I",
+    "/usr/local/opt/libomp/include",
+    "-w",
+    "/tmp/solitaire-riffle/adapter/native_trace.cpp",
+    "-o",
+    "/tmp/solitaire-riffle/build/native_trace"
+  ],
+  "validation": {
+    "cases": 80,
+    "independently_verified_wins": 25,
+    "contradictions": 0,
+    "output": "/tmp/solitaire-riffle/build/native-trace-validation.jsonl"
+  },
+  "loss_trust": "Engine transition audit pending; winning traces independently checked."
+}

@@ -1,0 +1,61 @@
+{
+  "description": "Exact draw/recycle orbit macro search; all wasteplays at every physically reachable phase; tableau moves commute before waiting",
+  "configuration": {
+    "draw_count": 3,
+    "max_recycles": null,
+    "allow_foundation_to_tableau": false,
+    "move_built_group": "all partial groups",
+    "forced_foundations": "safe tableau promotions only"
+  },
+  "sources": {
+    "/tmp/solitaire-riffle/adapter/native_stock_macro_trace.cpp": "5d9dbc39cf0014221844f8f168e62d70751b6422c74114ba7d1de354adfe8307",
+    "/tmp/solitaire-riffle/adapter/native_solver_trace_engine.cpp": "9f98a9bdcb30a9eef897951a543aac0523d118e295391bfb78b72274e9e2dd2a"
+  },
+  "binary": "/tmp/solitaire-riffle/build/native_stock_macro_trace",
+  "binary_sha256": "1d2364e4972c31a33fe0d453c9b50b73c0403961e7caaa9cc5005bd6e4ed1a4a",
+  "compile_command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "-Wno-deprecated-register",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/boost_1_66_0",
+    "-I",
+    "/private/tmp/solitaire-riffle/engine/lib/rapidjson",
+    "-I",
+    "/private/tmp/solitaire-riffle/engine/src/main",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/gtest-pinned/googletest/include",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/gtest-pinned/googletest",
+    "-I",
+    "/usr/local/opt/libomp/include",
+    "-w",
+    "/tmp/solitaire-riffle/adapter/native_stock_macro_trace.cpp",
+    "-o",
+    "/tmp/solitaire-riffle/build/native_stock_macro_trace"
+  ],
+  "validation": {
+    "pilot_cases": 304,
+    "independently_replayed_wins": 73,
+    "complete_losses": 62,
+    "budget_exhaustions": 169,
+    "known_label_contradictions": 0,
+    "output": "/tmp/solitaire-riffle/build/native-stock-macro-validation.jsonl",
+    "reduced_differential_cases": 35100,
+    "reduced_differential_contradictions": 0,
+    "reduced_differential_unknowns": 0,
+    "reduced_differential_source": "/tmp/solitaire-riffle/audit_native_macro.cpp",
+    "reduced_differential_source_sha256": "75216653e36cd82ab6cf8ecab8752a8266f8cc36d8bef3160c76d7a3c5118053",
+    "phase_tail_fixture_passed": true
+  },
+  "loss_trust": "Source-audited complete search; macro graph preserves physical game solvability. Budget exhaustion remains unknown."
+}

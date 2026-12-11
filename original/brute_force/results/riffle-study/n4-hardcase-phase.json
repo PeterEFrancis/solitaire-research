@@ -1,0 +1,227 @@
+{
+  "cohort_shuffles": 4,
+  "definitive_ids": [
+    [
+      4,
+      859
+    ],
+    [
+      4,
+      1517
+    ],
+    [
+      4,
+      3491
+    ],
+    [
+      4,
+      5867
+    ],
+    [
+      4,
+      5988
+    ],
+    [
+      4,
+      6368
+    ],
+    [
+      4,
+      8158
+    ],
+    [
+      4,
+      8669
+    ]
+  ],
+  "counts": {
+    "loss": 6,
+    "win": 2
+  },
+  "complete_attempt_log": "/tmp/solitaire-riffle/n4-hardcase-results.jsonl",
+  "definitive_file": "/tmp/solitaire-riffle/n4-hardcase-definitive.jsonl",
+  "definitive_sha256": "dc3a11af1a9be2e834013912a2832b9021a97afbec68d0a33924e41893dfb586",
+  "base_protocol": "original/brute_force/results/riffle-study/protocol.json",
+  "base_protocol_sha256": "73634828a5d40d6a154978f5b2f4060cce4397a041a9490803b9c4eb1421ea15",
+  "raw_solver_binary_sha256": "1e8b0c297bc82bd93186ab9610dc06d9eb307c9176c4873b6869455e097e2809",
+  "raw_solver_audit": "/tmp/solitaire-riffle/raw-2level-tableau-oracle-audit.json",
+  "raw_solver_audit_sha256": "5abcceb79de7761c755862ca379f13480219251caf30eb97b908ab8d3378389d",
+  "checker_sha256": "c5d74b6c6d1c3a1688ab7e6c50ab4f6ca3bdba2988ba7b3695c5868931bbf284",
+  "original_deck_identity_reconstructed": true,
+  "transformed_canonical_deal_binding_verified": true,
+  "all_winning_traces_independently_replayed": true,
+  "completed_loss_exhaustion_and_rule_metadata_checked": true,
+  "all_nonwins_without_exhaustion_remain_unknown": true,
+  "attempts": [
+    {
+      "id": [
+        4,
+        859
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "loss",
+      "visited_states": 147808501,
+      "exhausted_abstract_graph": true,
+      "elapsed_seconds": 55.83531168475747
+    },
+    {
+      "id": [
+        4,
+        1517
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "loss",
+      "visited_states": 101379941,
+      "exhausted_abstract_graph": true,
+      "elapsed_seconds": 36.987665336579084
+    },
+    {
+      "id": [
+        4,
+        3491
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "loss",
+      "visited_states": 145004950,
+      "exhausted_abstract_graph": true,
+      "elapsed_seconds": 62.48281345143914
+    },
+    {
+      "id": [
+        4,
+        5867
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "loss",
+      "visited_states": 100257038,
+      "exhausted_abstract_graph": true,
+      "elapsed_seconds": 37.281531635671854
+    },
+    {
+      "id": [
+        4,
+        5988
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "win",
+      "visited_states": 146104163,
+      "exhausted_abstract_graph": false,
+      "elapsed_seconds": 59.20807037129998
+    },
+    {
+      "id": [
+        4,
+        6368
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "loss",
+      "visited_states": 203236651,
+      "exhausted_abstract_graph": true,
+      "elapsed_seconds": 81.80791841447353
+    },
+    {
+      "id": [
+        4,
+        7005
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "unknown",
+      "visited_states": 397769728,
+      "exhausted_abstract_graph": false,
+      "elapsed_seconds": 180.31851848214865
+    },
+    {
+      "id": [
+        4,
+        8158
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "loss",
+      "visited_states": 171170306,
+      "exhausted_abstract_graph": true,
+      "elapsed_seconds": 79.95930249243975
+    },
+    {
+      "id": [
+        4,
+        8669
+      ],
+      "suit_permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_visits": 1000000000,
+      "time_limit_ms": 180000,
+      "verdict": "win",
+      "visited_states": 154267439,
+      "exhausted_abstract_graph": false,
+      "elapsed_seconds": 67.68706645444036
+    }
+  ],
+  "unresolved_ids": [
+    [
+      4,
+      7005
+    ]
+  ],
+  "single_solver_worker": true,
+  "cohort_tail_complete": false
+}

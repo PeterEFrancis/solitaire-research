@@ -1,0 +1,71 @@
+{
+  "approval": "Verified incomplete-F certificates from the frozen StockAwareClosure implementation are sound loss certificates for an initial deal with empty foundations and waste, preserving original tableau/stock order, and recycling only after stock empties. No generalized midgame use is approved.",
+  "hardtail_screen": {
+    "by_shuffle_count": {
+      "1": 2,
+      "10": 20,
+      "2": 18,
+      "3": 16,
+      "4": 11,
+      "5": 14,
+      "6": 16,
+      "7": 7,
+      "8": 12,
+      "9": 6
+    },
+    "deals": 5671,
+    "elapsed_seconds": 5.669175572693348,
+    "input": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/riffle-study/candidate-05b995a4-0123-10000000-2000.input.jsonl",
+    "input_sha256": "82acc0d790f9de679bcf7dc8c6944161a548a8631685593bdafb55425e60a49d",
+    "path": "/tmp/solitaire-riffle/stock-aware-initial-hardtail-audit.json",
+    "sha256": "3b53c57f2a974c4e13a3f3592a5dfce3749e3609cdff381f548f5321b3d23945",
+    "source_sha256": "a01f41c461710d2c36f78a547351a585089ca3eafdb495564a79cecbdfe6f97f",
+    "verified_loss_certificates": 122
+  },
+  "prior_positive_QA": {
+    "false_positives": 0,
+    "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/stock-aware-closure-positive-QA.json",
+    "sha256": "ab341937e9448fda069f00cd638f1fb292178fce029bab8484c03a0b1de0a34f",
+    "source_sha_matches": true,
+    "verified_fresh_wins": 10000
+  },
+  "proof": [
+    "Facts E (ever tableau-exposed or waste-top), T (ever in tableau), F (ever visited foundation), and D (ever departed original location) persist. Initial tableau tops belong to E and T. All implications are positive/monotone, so any closed certificate containing initial facts contains every fact reached by the least fixed point.",
+    "At its first foundation visit, card c is exposed and its predecessor of the same suit has already visited foundation, unless c is an Ace. At first stock-to-tableau entry, c was waste-top and had an earlier tableau support or an available King space. Foundation rollback is harmless to the proof because F and T record ever-events rather than current occupancy.",
+    "An original tableau card cannot first depart as a follower of an original card beneath it: exposing that lower card would already require c to have departed. Its first departure must therefore be as the critical bottom of a moved face-up group, or alone to foundation. The parent-tableau/King-space/foundation conditions are necessary first-event prerequisites. Departure of the original cover permits exposure of the next original hidden card. Departure of an original pile bottom guarantees a space existed at some instant.",
+    "For original stock index i, a complete-pass draw packet boundary is determined by the number d of original predecessors already removed before that pass started: i-d equals draw_count-1 modulo draw_count. That pass-start d is no greater than the ever-departed predecessor count. Allowing ANY d from zero to the optimistic count is therefore necessary and optimistic, including removals occurring later in a pass. The minimum residue test in analyze is exactly equivalent to the verifier any-d test.",
+    "A final partial draw can expose i only if all original cards following i have departed. A first waste-pop exposure of i requires original i+1 to have departed: if the immediately popped waste card has a larger original index, every original card between it and i was already removed. Draws/recycles are never classified as original departures. Original stock order is preserved, and recycling occurs only after stock empties.",
+    "Persisted supports, foundation visits, spaces, and possible departures relax timing and occupancy. Induction over the first occurrence of actual events places every actual E/T/F/D event inside every verified closed certificate. A winning play requires F to contain every card. Therefore a closed certificate with incomplete F proves loss. The independent set-based verifier checks the initial facts and all implications directly; it does not rely on rerunning the bitset fixed-point iteration."
+  ],
+  "recorded_utc": "2026-12-10T17:19:36.325897+00:00",
+  "schema_version": 1,
+  "scope": {
+    "canonical_suits": "CDSH, alternating colors by suit parity",
+    "cards": 52,
+    "draw_count": 3,
+    "heights": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "redeals": "unlimited; complete-stock-only recycle",
+    "rollback": "Proof is optimistic even with foundation rollback, and therefore valid for requested no-rollback rules."
+  },
+  "source": {
+    "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/stock_aware_closure.py",
+    "sha256": "a01f41c461710d2c36f78a547351a585089ca3eafdb495564a79cecbdfe6f97f"
+  },
+  "tests": {
+    "elapsed_seconds": 2.591,
+    "exhaustive_small_stock_cases": 2040,
+    "other_controls": "2,000 draw-one closure comparisons; known essential-rollback winning deals; mutated-certificate rejection.",
+    "passed": 5,
+    "path": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/test_stock_aware_closure.py",
+    "sha256": "9ec90930e6b11eaacfef3802b262ec310045f3ba9cfad49539e145fdee626360",
+    "suite": "python3 -m unittest brute_force.test_stock_aware_closure -v"
+  }
+}

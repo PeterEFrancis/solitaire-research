@@ -1,0 +1,77 @@
+{
+  "description": "Complete best-first search over physical solitaire graph; score10*revealed+4*foundationcards; no beam or state drops",
+  "configuration": {
+    "draw_count": 3,
+    "max_recycles": null,
+    "allow_foundation_to_tableau": false,
+    "move_built_group": "all partial groups",
+    "forced_foundations": "safe tableau promotions only",
+    "progress_weights": {
+      "revealed": 10,
+      "foundation_cards": 4
+    },
+    "tie_breaking": [
+      "Candidate.score descending",
+      "depth ascending",
+      "sequence ascending"
+    ]
+  },
+  "sources": {
+    "/tmp/solitaire-riffle/adapter/native_best_first_trace.cpp": "34c55ec08a3395507a916c0371f0d90ec8001381d83e34c31eb6050aad9046a5",
+    "/tmp/solitaire-riffle/adapter/native_solver_trace_engine.cpp": "9f98a9bdcb30a9eef897951a543aac0523d118e295391bfb78b72274e9e2dd2a"
+  },
+  "binary": "/tmp/solitaire-riffle/build/native_best_first_trace",
+  "binary_sha256": "b3d0f6e8d64cf92226684f9b10d003db5af98dd3bdf7357329f65e68af89961b",
+  "compile_command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "-Wno-deprecated-register",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-I",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/boost_1_66_0",
+    "-I",
+    "/private/tmp/solitaire-riffle/engine/lib/rapidjson",
+    "-I",
+    "/private/tmp/solitaire-riffle/engine/src/main",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/gtest-pinned/googletest/include",
+    "-I",
+    "/private/tmp/solitaire-riffle/deps/gtest-pinned/googletest",
+    "-I",
+    "/usr/local/opt/libomp/include",
+    "-w",
+    "/tmp/solitaire-riffle/adapter/native_best_first_trace.cpp",
+    "-o",
+    "/tmp/solitaire-riffle/build/native_best_first_trace"
+  ],
+  "validation": {
+    "pilot_cases": 304,
+    "independently_replayed_wins": 43,
+    "complete_losses": 29,
+    "budget_exhaustions": 232,
+    "node_limit": 1000,
+    "known_label_contradictions": 0,
+    "output": "/tmp/solitaire-riffle/build/native-best-first-validation.jsonl",
+    "underlying_engine_differential_cases": 35000,
+    "underlying_engine_differential_contradictions": 0,
+    "traversal_independently_source_reviewed": true,
+    "larger_budget_probe": {
+      "cases": 100,
+      "prior_status": "unknown",
+      "node_limit": 10000,
+      "verified_wins": 18,
+      "budget_exhaustions": 82,
+      "cpu_seconds": 5.913024999999999,
+      "output": "/tmp/solitaire-riffle/build/native-best-first-10k-validation.jsonl"
+    }
+  },
+  "loss_trust": "Underlying transitions and traversal source-audited complete. Queue exhaustion classifies loss; nodebudget remains unknown."
+}

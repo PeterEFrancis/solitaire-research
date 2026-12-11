@@ -1,0 +1,6 @@
+# Local append log and reproducible phase scratch; packaged gzip is retained.
+outcomes.jsonl
+*.input.jsonl
+*.raw.jsonl
+*.stderr.log
+audit-cache.json

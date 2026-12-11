@@ -244,6 +244,60 @@ def explanation(name, values=None):
     return text
 
 
+def riffle_results_section():
+    """Render the completed fresh-deck and cyclic-cut solvability studies."""
+    from plot_riffle_study import validated_report
+
+    directory = RESULTS / "riffle-study"
+    report, rows, digest = validated_report(directory / "summary.json")
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    require(manifest["files"]["summary.json"]["sha256"] == digest, "Riffle summary differs from its frozen manifest")
+    for image in ("solvability-vs-riffles.png", "solvability-vs-riffles.svg"):
+        require(hashlib.sha256((directory / image).read_bytes()).hexdigest()
+                == manifest["files"][image]["sha256"], "Riffle graph differs from its verified source")
+    require(all(row["unknown"] == 0 for row in rows), "Riffle study contains unresolved deals")
+    require(all(row["count"] == (1 if row["n"] == 0 else 10_000) for row in rows),
+            "Riffle study sample sizes differ from the fixed protocol")
+    expected_deck = list(range(26)) + list(range(51, 38, -1)) + list(range(38, 25, -1))
+    require(report["protocol"]["top_to_bottom_new_deck"] == expected_deck,
+            "Riffle study new-deck order differs")
+    verification = json.loads((directory / "verification.json").read_text(encoding="utf-8"))
+    counts = {"win": sum(row["wins"] for row in rows), "loss": sum(row["losses"] for row in rows)}
+    require(verification["status"] == "passed" and verification["counts"] == counts
+            and verification["unique_fixed_sample_ids"] == 100_001
+            and verification["all_latest_wins_replayed_without_rollback"]
+            and verification["all_latest_losses_checked_against_approved_rules_and_sources"],
+            "Riffle study verification differs from its outcome counts")
+    rotations = json.loads((directory / "cyclic-rotations/summary.json").read_text(encoding="utf-8"))
+    cuts = sorted(rotations["rows"], key=lambda row: row["offset"])
+    require([row["offset"] for row in cuts] == list(range(52)), "Cyclic cuts omit or duplicate rotations")
+    require(rotations["rules"] == report["protocol"]["rules"] and rotations["starting_deck"] == expected_deck,
+            "Cyclic cuts use a different deck or game")
+    require(all(row["verdict"] in ("win", "loss") for row in cuts), "Cyclic cuts contain unresolved deals")
+    ranks = ("A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K")
+    for row in cuts:
+        card = expected_deck[row["offset"]]
+        require(row["top_card"] == ranks[card % 13] + "♣♦♠♥"[card // 13], "Cyclic-cut top card differs")
+    losing = [row for row in cuts if row["verdict"] == "loss"]
+    cut_wins = len(cuts) - len(losing)
+    require(rotations["counts"] == {"win": cut_wins, "loss": len(losing), "unknown": 0}
+            and rotations["verification"]["all_52_rotations_reconstructed"]
+            and rotations["verification"]["unresolved"] == 0,
+            "Cyclic-cut verification differs from its outcomes")
+    values = {
+        "riffle_decks": f"{sum(row['count'] for row in rows):,}",
+        "riffle_rates": table(
+            ("Riffles", "Deals", "Winnable deals", "Solvability", "±1 SD (percentage points)"),
+            [(row["n"], f"{row['count']:,}", f"{row['wins']:,}", f"{100 * row['value']:.2f}%",
+              "0 (exact)" if row["exact"] else f"{100 * row['sigma']:.3f}") for row in rows]),
+        "cyclic_wins": cut_wins,
+        "cyclic_losses": len(losing),
+        "cyclic_losing_cuts": table(("Top cards moved to the bottom", "New top card"),
+                                    [(row["offset"], row["top_card"]) for row in losing]),
+    }
+    return explanation("riffle-shuffles.md", values)
+
+
 def vegas_earnings_section(earnings, frozen, large=None):
     policies = earnings["policies"]
     main = policies["profit"]
@@ -429,7 +483,7 @@ def expanded_report(records, prefix, earnings=None, large=None):
             f"How well can a simple computer scorecard play Klondike, and what can a person learn from it? This guide presents our "
             f"**best selected single-attempt player for each rule set**, tested on **{deals:,} fresh primary deals per version**. "
             "The computer can inspect hidden cards. A separate eight-feature scorecard uses visible information and gives practical "
-            "playing priorities. Neither optimal play nor human performance has been established.\n\n"
+            "playing priorities. These policy tests establish neither optimal play nor human performance.\n\n"
             "Start with [how the player works](#how-the-player-works), inspect the [results](#what-the-independent-test-found), "
             "or look up a measurement in the [42-feature reference](#feature-catalog)."
         ),
@@ -440,7 +494,7 @@ def expanded_report(records, prefix, earnings=None, large=None):
             "The **tableau** is the seven working columns. The **stock** is the reserve you draw from; drawn cards accumulate in the "
             "**waste**, whose top card can be played. The four **foundations** build upward by suit from ace to king. "
             "**Splitting a stack** means moving only the end of a face-up run, leaving some face-up cards in its source.\n\n"
-            f"**Unlimited is a rule, not an unlimited computation.** Every trajectory in this study has a {options['max_steps']:,}-move cap "
+            f"**Unlimited is a rule, not an unlimited computation.** Each greedy policy trajectory has a {options['max_steps']:,}-move cap "
             "and repeated-position avoidance. A cutoff is a policy failure within that budget, not a proof that the deal is unsolvable."
         ),
         explanation("players-and-training.md", values) if prefix == "variant-study" else
@@ -510,6 +564,7 @@ def expanded_report(records, prefix, earnings=None, large=None):
         ),
         explanation("published-results.md", values) if prefix == "variant-study" else
         "## Published winnability results {#published-results}\n\nPolicy win rates and full-information solvability are different quantities.",
+        riffle_results_section() if prefix == "variant-study" else "",
         explanation("earlier-research.md") if prefix == "variant-study" else
         "## Earlier research {#earlier-research}\n\nComparisons require matching rules, information, action representation, and stopping conditions.",
         vegas_earnings_section(earnings, frozen, large) if earnings is not None else "## The Vegas objective: cards returned, not only complete wins\n\n" + (

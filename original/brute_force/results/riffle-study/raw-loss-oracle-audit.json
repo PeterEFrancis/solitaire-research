@@ -1,0 +1,188 @@
+{
+  "additional_variant_approval": "Not included here. Any tableau-only forcing variant requires its own source hash/provenance; no waste forcing is covered.",
+  "approval": "Completed SearchResult::Unsolvable from the exact approved raw fork is sound evidence of physical unsolvability under the scoped rules. The original dominance/pruner solver and other variants are outside this baseline approval.",
+  "approved_engine_source_sha256": {
+    "src/card.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/card.rs",
+      "sha256": "1e7f6c65baebec63f9631de1c2d103c906b5e4ed4e0a38decbf47c5a03f1049c"
+    },
+    "src/convert.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/convert.rs",
+      "sha256": "50e0f2ff4ebfc78c1dff5f92342691d509e72fab862d63c08691e95b1a81f311"
+    },
+    "src/deck.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/deck.rs",
+      "sha256": "0df661f1316db394c773076decb1b084a568c915f43e1014c62dc9cccd0a1154"
+    },
+    "src/dependencies.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/dependencies.rs",
+      "sha256": "ece5d3548712a11c71f359949a05e056193379637e378ac5dc47b85a1c84b43a"
+    },
+    "src/engine.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/engine.rs",
+      "sha256": "785a0b2d1e67ddd79e3136719166a80d4bfe0292525f640363082978b655c051"
+    },
+    "src/formatter.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/formatter.rs",
+      "sha256": "9228a7d039866962fcc5a79f120ae3262da89511d96a75ead300c64ab99635d9"
+    },
+    "src/graph.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/graph.rs",
+      "sha256": "7517147f764a7863f6165e2fc18a1a3836239206e5d7cd598835d0d2678b4585"
+    },
+    "src/hidden.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/hidden.rs",
+      "sha256": "1599e7b1633aa208d538b98d052a4956fa77975dfab7a0f74f5792b842f557ce"
+    },
+    "src/hop_solver.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/hop_solver.rs",
+      "sha256": "e222aae3bed0401e55145c35fbd1ca131d0834a82c9cb50ddbdde7bea41ef8c4"
+    },
+    "src/lib.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/lib.rs",
+      "sha256": "171fff86cef6afc5e0517e8f94488d950d1adb67ebe5d3bb60886e2a91f73c29"
+    },
+    "src/mcts_solver.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/mcts_solver.rs",
+      "sha256": "74545e4b3f08b9dd9e6bb308e75f8689a5d2f2405b4a2b45e64d98110b40a11d"
+    },
+    "src/moves.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/moves.rs",
+      "sha256": "8bbd50ae59757dcad72cd36612cf3f09e962466a599109325b81d928bf1f8ef4"
+    },
+    "src/pruning.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/pruning.rs",
+      "sha256": "6f8b2e9f1e55d2a57061becc495c717754604ed377989e9281354b75f02a506f"
+    },
+    "src/shuffler.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/shuffler.rs",
+      "sha256": "b146a1ad088be73b7ec3f71f95fcde72b726f223a06c85106dd4e9222bfb2da8"
+    },
+    "src/solver.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/solver.rs",
+      "sha256": "1c1eb7f36607ec699a79659b71798de91cf8b3ef181c8de943020ba678e255c3"
+    },
+    "src/solvitaire.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/solvitaire.rs",
+      "sha256": "c01042ca5b955ce3343cd1b59c1fd6b284f0429ce4bdc0b1999ae8e50ac3f585"
+    },
+    "src/stack.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/stack.rs",
+      "sha256": "4138a23fa60bce18271095bd7e16f53a86f6e92b1b011a6ce3d8e36ffd42aa08"
+    },
+    "src/standard.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/standard.rs",
+      "sha256": "230871acdcd33b0fa01cc79b3b8bc96f7748b56f70298faf8562b7bfb689126f"
+    },
+    "src/state.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/state.rs",
+      "sha256": "6ca0b0539311a4c5c421dc7f9981ff9df4b0638af5614fa689071be6938da7f7"
+    },
+    "src/tracking.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/tracking.rs",
+      "sha256": "d981c703fcfcef549db8eb6b1c568c0544c51b114572720fc4c884e23e038226"
+    },
+    "src/traverse.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/traverse.rs",
+      "sha256": "3a4101e7b466c5c59b40ffc2a13c0d54c1aaaef4ff7d94f73aba30278bf3a261"
+    },
+    "src/utils.rs": {
+      "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/src/utils.rs",
+      "sha256": "aeed0d0f01e2ecb5d5ee1707d24ea09414710c9d79c2857b0ef668e71882eb9f"
+    }
+  },
+  "audit_executable": {
+    "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback-target/release/raw_projection_audit",
+    "sha256": "220318ad4521e05bc2a67474e3b2a1f33e0f9994474df4d5832101def1e78c2c"
+  },
+  "audit_kind": "Manual forward-simulation source proof with exhaustive subchecks and mechanical projection validation; not a machine-checked formal verification",
+  "checks": {
+    "bottom_mask": {
+      "method": "Exhaustive local bit-formula truth table for k <= m; checked exactly m > k.",
+      "result": "all matched",
+      "valid_two-bit_parent_child_patterns": 11
+    },
+    "deck_draw_three": {
+      "cases": 325,
+      "domain": "Every deck length 0..24 and every offset 0..length",
+      "method": "Actual Rust Deck::compute_mask(false) compared with literal repeated Deck::deal_once until an offset repeats. Pure-phase Deck::encode equality and mask equality also checked.",
+      "result": "all matched"
+    },
+    "hidden_encoding": {
+      "encoded_maximum": 40319,
+      "encoded_minimum": 0,
+      "method": "Exhaustive mixed-radix digit-vector enumeration matching Hidden::encode; no collisions.",
+      "result": "injective",
+      "valid_vectors": 40320
+    },
+    "physical_projection": {
+      "deals": 500,
+      "legal_physical_midgame_states": 100000,
+      "mapped_abstract_progress_moves": 42629,
+      "method": "Enumerated every available physical non-draw move at each sampled legal midgame. Built independent StandardSolitaire successor, projected with Solitaire::from, and compared with corresponding NoPruner raw-engine move or null equivalence. Source still uses all raw gen_moves(false) without forcing.",
+      "missing_moves": 0,
+      "null_rearrangements": 177382,
+      "physical_non_draw_moves": 220011,
+      "projection_mismatches": 0,
+      "result": "all matched"
+    }
+  },
+  "classifier_binary": {
+    "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback-target/release/lonelybot_raw_norollback_screen",
+    "sha256": "e287447e158facc730ad084b3340151a607318e28510094a77d86ad14707b750"
+  },
+  "classifier_bridge": {
+    "path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/lonecli/src/bin/lonelybot_raw_norollback_screen.rs",
+    "sha256": "1783db4f3fb39f57d1cbc19e454c27a0179f9d1d4c2f54a83e0f63e050b7efad"
+  },
+  "pinned_upstream_commit": "41023bcd7cd9ea90bfbe9540d0220289b564e3fb",
+  "proof_obligations": [
+    {
+      "argument": "For each encoded rank/color pair, m visible parents and k nonlocked visible children satisfy 0 <= k <= m <= 2 in a physical position. The exact get_bottom_mask bit formula marks the pair iff m > k. Thus any physically uncovered parent and any physically playable tableau foundation card pass the raw masks. Marking both same-color parent identities when only one is uncovered is optimistic, which is sufficient for sound losses.",
+      "obligation": "Visible tableau abstraction overapproximates all physical progress moves"
+    },
+    {
+      "argument": "A packed suffix move above a locked frontier changes only ignored face-up attachments and is null. Moving the locked bottom face-up frontier maps to Reveal, exposing the preceding hidden card or emptying that locked prefix. Moving an entire first-layer King pile into an empty column is a column relocation and is null. A tableau-to-foundation move maps to PileStack and updates the same foundation and hidden frontier.",
+      "obligation": "Every physical tableau move is represented or null"
+    },
+    {
+      "argument": "Every occupied physical column is rooted at either a visible locked anchor or a visible King. get_extended_top_mask counts their union, counting a locked King once. Therefore a physical empty column implies the raw free_pile condition.",
+      "obligation": "Empty column condition cannot exclude a physical King placement"
+    },
+    {
+      "argument": "With DOMINANCE=false, get_deck_mask calls Deck.compute_mask(false) without filtering. Its mask is the union of all waste tops reached by zero or more actual draw-three/recycle steps, including an initial transient tail. A chosen card at deck position p is removed with residual offset p, exactly the physical post-play state. Pure offsets (multiples of three and the final offset) lie on the same deterministic cycle; normalizing them to deck length preserves all enabled macro removals and their successor offsets. A physical draw prefix can therefore be represented by choosing the corresponding raw deck macro; isolated draws require no search edge.",
+      "obligation": "All physical waste plays and draw-three phases are represented"
+    },
+    {
+      "argument": "Foundation heights use four independent four-bit fields. Hidden prefix lengths use an injective mixed-radix encoding with 40,320 values. Deck card-presence bits occupy 24 bits and normalized offset at most 24 occupies five more. These are packed into disjoint 16/16/29-bit blocks in u64. Original tableau/deck templates are fixed within each search. The visible and locked masks are determined by these fields and those templates. The only intentional stock phase alias is the cycle equivalence proved above. HashSet compares full u64 values, not hashes alone.",
+      "obligation": "Encoded transposition keys do not lose relevant distinctions"
+    },
+    {
+      "argument": "The approved fork changes exactly the returned stack_pile mask to zero, FullPruner to NoPruner, and traverse generation from DOMINANCE=true to false. Remaining first-layer King reveal omission is the null relocation above. Every raw move increases a foundation, removes a stock card, or decreases a hidden prefix; no foundation rollback exists. Thus forward paths have at most 52+24+28=104 progress steps, below the 1,024-entry history capacity. A fresh transposition set is used per deal. Only SearchResult::Unsolvable after exhaustive traversal is accepted as loss; budget termination, errors, panics, conversion failures, and other outcomes stay unresolved.",
+      "obligation": "Search exhausts the raw graph without unsafe pruning"
+    }
+  ],
+  "raw_patch": {
+    "path": "/tmp/solitaire-riffle/adapter/lonelybot-raw-no-rollback-engine.patch",
+    "sha256": "c6b9b293e35a2f0f9b2fad4351a4c8c8c67a50b0514f80e53a08f8739617ecb8"
+  },
+  "recorded_utc": "2026-12-10T17:03:08.837021+00:00",
+  "repository": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback",
+  "retained_audit_source": {
+    "original_path": "/tmp/solitaire-riffle/lonelybot-raw-no-rollback/lonecli/src/bin/raw_projection_audit.rs",
+    "path": "/tmp/solitaire-riffle/raw_projection_audit.rs",
+    "sha256": "d2f24c0eaae37ee41860f895c5e8260c53dc9e6cab047eea0df3542a6cb0a103"
+  },
+  "schema_version": 1,
+  "scope": {
+    "cards": 52,
+    "draw_count": 3,
+    "empty_columns": "Kings only",
+    "foundation_to_tableau": false,
+    "initial_deal_validation": "52 unique canonical card IDs",
+    "input_deal": "column-major tableau bottom-to-top, followed by stock in draw order",
+    "redeals": "unlimited",
+    "tableau_columns": 7,
+    "tableau_moves": "all legal partial packed suffixes"
+  }
+}

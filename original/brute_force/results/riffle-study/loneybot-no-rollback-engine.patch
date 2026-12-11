@@ -1,0 +1,13 @@
+diff --git a/src/state.rs b/src/state.rs
+index 446b79e..e192158 100644
+--- a/src/state.rs
++++ b/src/state.rs
+@@ -306,7 +306,7 @@ impl Solitaire {
+         MoveMask {
+             pile_stack,
+             deck_stack,
+-            stack_pile,
++            stack_pile: 0, // Constructive no-rollback screen; predictions are not loss certificates.
+             deck_pile,
+             reveal,
+         }

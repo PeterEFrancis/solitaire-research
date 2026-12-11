@@ -1,0 +1,71 @@
+{
+  "additional_approved_artifacts": {
+    "stock_aware_proof": {
+      "approval_examples_checked": 122,
+      "path": "/tmp/solitaire-riffle/stock-aware-initial-oracle-proof.json",
+      "sha256": "d5fa752d20f83ab55537b67205bfe2751c661af0ab7f349e00dd3b474007f916",
+      "verifier_source_sha256": "a01f41c461710d2c36f78a547351a585089ca3eafdb495564a79cecbdfe6f97f"
+    },
+    "two_level_proof": {
+      "binary_sha256": "1e8b0c297bc82bd93186ab9610dc06d9eb307c9176c4873b6869455e097e2809",
+      "path": "/tmp/solitaire-riffle/raw-2level-tableau-oracle-audit.json",
+      "sha256": "5abcceb79de7761c755862ca379f13480219251caf30eb97b908ab8d3378389d"
+    }
+  },
+  "all_latest_losses_checked_against_approved_rules_and_sources": true,
+  "all_latest_wins_replayed_without_rollback": true,
+  "audit_source_sha256": "7c372fab16ad7a2a15b8a56cd310580d03061407edb07af66d091364c1436210",
+  "cached_proofs_reused": 99903,
+  "checker_source_sha256": {
+    "deadlock_closure.py": "39a7a1acae003418aefebe3d0b9c30939bd164711703d35b6d048c9e19f3828a",
+    "matched_klondike.py": "c5d74b6c6d1c3a1688ab7e6c50ab4f6ca3bdba2988ba7b3695c5868931bbf284",
+    "riffle_study.py": "5c29f40850142809f55ffc5d2e3f3b2ed9095bb98a9b28758e32981e12974b3f",
+    "solvitaire_adapter.py": "51b430e7ebeb7f6defc7c95b9e48dc8871105591f3ff26d285234440c78ed95f",
+    "stock_aware_closure.py": "a01f41c461710d2c36f78a547351a585089ca3eafdb495564a79cecbdfe6f97f"
+  },
+  "completed_utc": "2026-12-10T18:20:42.636254+00:00",
+  "contradictory_definitive_outcomes": 0,
+  "counts": {
+    "loss": 17157,
+    "win": 82844
+  },
+  "elapsed_seconds": 10.55597884953022,
+  "input_binding_archive": "phase-inputs.tar.gz",
+  "loss_binary_hash_counts": {
+    "05b995a4f3651f270ae3a58b5393237300704c4bd8f627763b7e3fe520561ec5": 2760,
+    "1d2364e4972c31a33fe0d453c9b50b73c0403961e7caaa9cc5005bd6e4ed1a4a": 11,
+    "1e8b0c297bc82bd93186ab9610dc06d9eb307c9176c4873b6869455e097e2809": 1371,
+    "4b82782a292346b6f66f29e4b3e0e55e4d9d5655a07a967dbeac220502d3d58d": 3089,
+    "dab40e887cff4e4e5a346ca0c36ff99c25d47859a0eaad118a01f0701887daea": 106,
+    "e287447e158facc730ad084b3340151a607318e28510094a77d86ad14707b750": 6109
+  },
+  "partial_tail_bytes_at_start": 0,
+  "proof_kinds": {
+    "approved-complete-physical-loss": 3206,
+    "approved-complete-raw-loss": 10240,
+    "independent-deadlock-invariant": 3695,
+    "independent-stock-aware-invariant": 16,
+    "physical-SV-macro-win": 2470,
+    "physical-primitive-win": 80374
+  },
+  "protocol_sha256": "73634828a5d40d6a154978f5b2f4060cce4397a041a9490803b9c4eb1421ea15",
+  "raw_loss_hashes_approved_for_this_audit": [
+    "05b995a4f3651f270ae3a58b5393237300704c4bd8f627763b7e3fe520561ec5",
+    "1e8b0c297bc82bd93186ab9610dc06d9eb307c9176c4873b6869455e097e2809",
+    "e287447e158facc730ad084b3340151a607318e28510094a77d86ad14707b750"
+  ],
+  "regenerated_all_fixed_decks_and_physical_deals": true,
+  "replayed_this_run": 98,
+  "snapshot_byte_offset": 448744063,
+  "snapshot_prefix_sha256": "3657e60e29043a6e4515c2c4b3281f825c8fd2339f3d4f3d33b10c7aa9cb7cd6",
+  "snapshot_record_count": 275887,
+  "source": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/riffle-study/outcomes.jsonl",
+  "source_archive": "outcomes.jsonl.gz",
+  "source_device_inode": [
+    16777220,
+    1363257441
+  ],
+  "source_size_at_start": 448744063,
+  "status": "passed",
+  "unique_fixed_sample_ids": 100001
+}

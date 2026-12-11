@@ -1,0 +1,60 @@
+{
+  "approval": "Completed exhaustive losses from this frozen raw+tableau-only-forcing variant are sound under the baseline fixed rules. No waste forcing, foundation rollback, or other dominance/pruner rule is approved.",
+  "baseline_audit": {
+    "path": "/tmp/solitaire-riffle/raw-loss-oracle-audit.json",
+    "sha256": "0dfaf84d5204b18b5bae843b29152b2de15d70a445dca0177aabdf1946f31c0d"
+  },
+  "baseline_identical_engine_files": [
+    "src/card.rs",
+    "src/convert.rs",
+    "src/deck.rs",
+    "src/dependencies.rs",
+    "src/engine.rs",
+    "src/formatter.rs",
+    "src/graph.rs",
+    "src/hidden.rs",
+    "src/hop_solver.rs",
+    "src/lib.rs",
+    "src/mcts_solver.rs",
+    "src/moves.rs",
+    "src/pruning.rs",
+    "src/shuffler.rs",
+    "src/solver.rs",
+    "src/solvitaire.rs",
+    "src/stack.rs",
+    "src/standard.rs",
+    "src/tracking.rs",
+    "src/traverse.rs",
+    "src/utils.rs"
+  ],
+  "changed_engine_source": {
+    "path": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau/src/state.rs",
+    "sha256": "3ce76d7250d874542ba89e63f42316fbf903b6ae4ad82576ec448f534d96e71f"
+  },
+  "classifier_binary": {
+    "path": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau-target/release/lonelybot_raw_safe_tableau",
+    "sha256": "05b995a4f3651f270ae3a58b5393237300704c4bd8f627763b7e3fe520561ec5"
+  },
+  "classifier_bridge": {
+    "path": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau/lonecli/src/bin/lonelybot_raw_safe_tableau.rs",
+    "sha256": "58cdced7b9d95bc0c99579229497dc7ecf3467584e3ce55fface0e968bf97114"
+  },
+  "condition": "Candidate belongs to raw pile_stack; F(card.swap_color().suit()) >= card.rank() AND F(card.swap_color().swap_suit().suit()) >= card.rank(). Card.rank() is zero-based. Force exactly one tableau promotion by returning its isolated lowest bit.",
+  "only_engine_difference_from_approved_baseline": "Inserted conservative tableau-only promotion block immediately after pile_stack calculation in src/state.rs. All other engine files byte-identical.",
+  "proof": "For a visible pile_stack candidate of zero-based rank r, both opposite-color foundation heights >= r mean both possible immediate child cards (rank r-1, if any) are permanently in foundations. With no rollback, the card therefore cannot have a tableau child in any physical representative and cannot be required as a future tableau support. It is physically exposed and legally foundation-ready. Promoting it changes no stock/waste cards or phase, frees its former location, and may reveal a hidden card sooner. Any winning play can perform this promotion first and omit the later identical promotion; intervening moves never need the promoted card as support. Thus forcing one qualifying tableau promotion preserves solvability. The raw forward-simulation and exhaustive-search argument otherwise remains exactly the baseline audit.",
+  "recorded_utc": "2026-12-10T17:04:29.281126+00:00",
+  "repository": "/tmp/solitaire-riffle/lonelybot-raw-safe-tableau",
+  "schema_version": 1,
+  "scope": {
+    "cards": 52,
+    "draw_count": 3,
+    "empty_columns": "Kings only",
+    "foundation_to_tableau": false,
+    "initial_deal_validation": "52 unique canonical card IDs",
+    "input_deal": "column-major tableau bottom-to-top, followed by stock in draw order",
+    "redeals": "unlimited",
+    "tableau_columns": 7,
+    "tableau_moves": "all legal partial packed suffixes"
+  },
+  "status_of_validation": "Source proof and exact file-difference audit; empirical pilot validation maintained separately by solver_review. Baseline mechanical projection/count tests are retained in referenced audit."
+}
