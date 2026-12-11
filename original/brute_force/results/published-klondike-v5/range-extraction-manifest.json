@@ -1,0 +1,115 @@
+{
+  "archive_size": 6632443196,
+  "directories_present": [
+    "solvitaire-paper-v8-Jan2023/StatusLists/simple-simon",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-2-noworryback",
+    "solvitaire-paper-v8-Jan2023/StatusLists/free-cell-0-cell",
+    "solvitaire-paper-v8-Jan2023/StatusLists/will-o-the-wisp",
+    "solvitaire-paper-v8-Jan2023/StatusLists/trigon",
+    "solvitaire-paper-v8-Jan2023/StatusLists/northwest-territory",
+    "solvitaire-paper-v8-Jan2023/StatusLists/american-canister",
+    "solvitaire-paper-v8-Jan2023/StatusLists/free-cell-3-cell",
+    "solvitaire-paper-v8-Jan2023/StatusLists/delta-star",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-12-noworryback",
+    "solvitaire-paper-v8-Jan2023/StatusLists/siegecraft",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-12",
+    "solvitaire-paper-v8-Jan2023/StatusLists/mrs-mop",
+    "solvitaire-paper-v8-Jan2023/StatusLists/thirtysix",
+    "solvitaire-paper-v8-Jan2023/StatusLists/free-cell",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-3-anysuit",
+    "solvitaire-paper-v8-Jan2023/StatusLists/fore-cell",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-13",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-5-noworryback",
+    "solvitaire-paper-v8-Jan2023/StatusLists/bakers-game",
+    "solvitaire-paper-v8-Jan2023/StatusLists/black-hole",
+    "solvitaire-paper-v8-Jan2023/StatusLists/spiderette",
+    "solvitaire-paper-v8-Jan2023/StatusLists/worm-hole",
+    "solvitaire-paper-v8-Jan2023/StatusLists/fore-cell-same-suit",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-4",
+    "solvitaire-paper-v8-Jan2023/StatusLists/accordion",
+    "solvitaire-paper-v8-Jan2023/StatusLists/beleaguered-castle",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-9-noworryback",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-5",
+    "solvitaire-paper-v8-Jan2023/StatusLists/free-cell-2-cell",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-2",
+    "solvitaire-paper-v8-Jan2023/StatusLists/east-haven",
+    "solvitaire-paper-v8-Jan2023/StatusLists/late-binding-solitaire",
+    "solvitaire-paper-v8-Jan2023/StatusLists/free-cell-6-pile",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-3-noworryback",
+    "solvitaire-paper-v8-Jan2023/StatusLists/british-canister",
+    "solvitaire-paper-v8-Jan2023/StatusLists/stronghold",
+    "solvitaire-paper-v8-Jan2023/StatusLists/canfield",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-6-noworryback",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-3-samesuitnospace",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-3-anyspace",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-3-samesuit",
+    "solvitaire-paper-v8-Jan2023/StatusLists/spanish-patience",
+    "solvitaire-paper-v8-Jan2023/StatusLists/streets-and-alleys",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-3-samesuitanyspace",
+    "solvitaire-paper-v8-Jan2023/StatusLists/somerset",
+    "solvitaire-paper-v8-Jan2023/StatusLists/golf",
+    "solvitaire-paper-v8-Jan2023/StatusLists/king-albert",
+    "solvitaire-paper-v8-Jan2023/StatusLists/raglan",
+    "solvitaire-paper-v8-Jan2023/StatusLists/free-cell-7-pile",
+    "solvitaire-paper-v8-Jan2023/StatusLists/fortunes-favor",
+    "solvitaire-paper-v8-Jan2023/StatusLists/klondike-deal-11-noworryback"
+  ],
+  "file_id": 38720802,
+  "members": [
+    {
+      "decoded_lines": 180241,
+      "name": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.directly-unsolvable.txt.gz",
+      "sha256": "a4fea6d5d6abae9a5c88aa361c76de775f3d81f39644b6324941d919b596c65a",
+      "size": 419528
+    },
+    {
+      "decoded_lines": 819371,
+      "name": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.all-solved.txt.gz",
+      "sha256": "f5186ad3c6671a038291ca3358ab627f00b4df4b55ac86ffa4aef8bdb8fd659b",
+      "size": 1809511
+    },
+    {
+      "decoded_lines": 396,
+      "name": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.directly-unknown.txt.gz",
+      "sha256": "a4f131bf21e685995933de93588e932f7c197909bbd76a63f658b5168e8a76f6",
+      "size": 1315
+    },
+    {
+      "decoded_lines": 180472,
+      "name": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.all-unsolvable.txt.gz",
+      "sha256": "7a387691d9b85a62ef13e14a966c86c945317e86c8254e3d460a0790ef0a74d6",
+      "size": 420003
+    },
+    {
+      "decoded_lines": 819363,
+      "name": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.directly-solved.txt.gz",
+      "sha256": "7afd2921e2d251ed582c4258adf68915b2ecb9be9e444dbffc62f14aa0a1c614",
+      "size": 1809497
+    },
+    {
+      "decoded_lines": 231,
+      "name": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.deduced-unsolvable.txt.gz",
+      "sha256": "1d91f5ddfebdc688f3b8a27915905f8ab376a0654e00e42a1efcd1ca99f06c9a",
+      "size": 775
+    },
+    {
+      "decoded_lines": 157,
+      "name": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.all-unknown.txt.gz",
+      "sha256": "a15396700a22c97954ffb3e1212d2a8b01e4ba6b660c53c69228d247c9f9bb57",
+      "size": 536
+    },
+    {
+      "decoded_lines": 8,
+      "name": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.deduced-solved.txt.gz",
+      "sha256": "b574985d36c8177f40a8f3508854b2bada0c1a91e45f1eab454975f4297ed589",
+      "size": 62
+    }
+  ],
+  "range_end": 6632443195,
+  "range_sha256": "a5c77466930cf078adee3c466ee1ac534d7dfdafab81c6753e3426b986205ad9",
+  "range_start": 6364007740,
+  "self_contained_stored_block_offset": 6407940824,
+  "source": "https://ndownloader.figshare.com/files/38720802",
+  "tar_header_offset_in_suffix": 41210
+}

@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "audited_utc": "2026-12-10T19:48:10.400956+00:00",
+  "method": "Independent read-only NumPy/gzip reader. No solitaire/collector/report-builder modules imported. Arrays were hashed, decoded and summarized independently; Wilson intervals used statistics.NormalDist and a direct formula.",
+  "scope": "All four variants x two players x two splits; every retained checkpoint and array; all published progress/cycle rows and all headline milestone crossings and preceding thresholds.",
+  "source_report": {
+    "file": "rollback-large-sample-study.json",
+    "sha256": "a781f4cc49f73105017bab72b4a36921623005ef405e72d05d9a83188e73461e"
+  },
+  "source_protocol": {
+    "file": "rollback-large-sample.protocol.json",
+    "sha256": "bcc77dbf1dbc3bd729fff68a36762cba2286f9e6b1f92f9b9773500c0639eb5c"
+  },
+  "source_milestones": {
+    "file": "rollback-large-sample-milestones.json",
+    "sha256": "bb99e357c14dd721d03e131be6f0e88bd4291ecf93beb07158d431cd499f15d7"
+  },
+  "selected_policies_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0",
+  "audit_reader_sha256": "929e675875dd761f87dbb553c18fea7425add49a14c211571ec5280f14879f5a",
+  "dataset_rows_checked": 16,
+  "total_policy_attempts_checked": 24000000,
+  "checkpoint_records_checked": 96,
+  "gzip_arrays_checked": 480,
+  "uncompressed_array_bytes_checked": 144000000,
+  "progress_and_cycle_curve_rows_checked": 2811,
+  "win_counts_rates_and_wilson_intervals_match": true,
+  "final_and_peak_foundation_counts_sums_squares_means_match": true,
+  "pointwise_outcomes_foundations_peaks_observed_and_cycles_consistent": true,
+  "all_chunk_gzip_and_raw_hashes_lengths_and_contiguous_indices_match": true,
+  "primary_replication_separation": {
+    "method": "Enumerated each uint64 RNG seed and computed the exact sorted set intersection, independent of the collector overlap helper.",
+    "primary_count": 2500000,
+    "replication_count": 500000,
+    "intersection_count": 0,
+    "distinct_seeds_within_each_stream": true,
+    "indexed_seed_multiplier": 11400714819323198485,
+    "seeds_uint64le_sha256": {
+      "primary": "c61ba499f55e769b2af8b80f6707fbd08c138710fbe42d6d30183b768e3b57e5",
+      "replication": "29cbeab34294516ba1b145e01bedbee1a9e860ccaf468130a8a08148a6b8dbad"
+    },
+    "all_checkpoint_base_and_start_seeds_match_their_streams": true,
+    "meaning": "No repeated RNG seed indices between the streams. This does not assert that distinct random seeds can never produce the same card permutation."
+  },
+  "milestone_checks": {
+    "split_crossings_and_predecessors_checked": 80,
+    "primary_replication_comparisons": 40,
+    "agreements": 39,
+    "fifty_percent_agreements": 8,
+    "differences": [
+      {
+        "profile": "draw3_limited_rollback",
+        "kind": "foundation",
+        "target_percent": 99,
+        "primary_threshold": 34,
+        "replication_threshold": 33
+      }
+    ],
+    "selected_examples": [
+      {
+        "profile": "draw1_limited_rollback",
+        "kind": "foundation",
+        "target_percent": 50,
+        "primary": 0,
+        "replication": 0
+      },
+      {
+        "profile": "draw1_limited_rollback",
+        "kind": "foundation",
+        "target_percent": 99,
+        "primary": 30,
+        "replication": 30
+      },
+      {
+        "profile": "draw1_limited_rollback",
+        "kind": "observed",
+        "target_percent": 50,
+        "primary": 7,
+        "replication": 7
+      },
+      {
+        "profile": "draw1_limited_rollback",
+        "kind": "observed",
+        "target_percent": 99,
+        "primary": 50,
+        "replication": 50
+      },
+      {
+        "profile": "draw1_unlimited_rollback",
+        "kind": "foundation",
+        "target_percent": 50,
+        "primary": 0,
+        "replication": 0
+      },
+      {
+        "profile": "draw1_unlimited_rollback",
+        "kind": "foundation",
+        "target_percent": 99,
+        "primary": 30,
+        "replication": 30
+      },
+      {
+        "profile": "draw1_unlimited_rollback",
+        "kind": "observed",
+        "target_percent": 50,
+        "primary": 7,
+        "replication": 7
+      },
+      {
+        "profile": "draw1_unlimited_rollback",
+        "kind": "observed",
+        "target_percent": 99,
+        "primary": 50,
+        "replication": 50
+      },
+      {
+        "profile": "draw3_limited_rollback",
+        "kind": "foundation",
+        "target_percent": 50,
+        "primary": 12,
+        "replication": 12
+      },
+      {
+        "profile": "draw3_limited_rollback",
+        "kind": "foundation",
+        "target_percent": 99,
+        "primary": 34,
+        "replication": 33
+      },
+      {
+        "profile": "draw3_limited_rollback",
+        "kind": "observed",
+        "target_percent": 50,
+        "primary": 45,
+        "replication": 45
+      },
+      {
+        "profile": "draw3_limited_rollback",
+        "kind": "observed",
+        "target_percent": 99,
+        "primary": null,
+        "replication": null
+      },
+      {
+        "profile": "draw3_unlimited_rollback",
+        "kind": "foundation",
+        "target_percent": 50,
+        "primary": 11,
+        "replication": 11
+      },
+      {
+        "profile": "draw3_unlimited_rollback",
+        "kind": "foundation",
+        "target_percent": 99,
+        "primary": 33,
+        "replication": 33
+      },
+      {
+        "profile": "draw3_unlimited_rollback",
+        "kind": "observed",
+        "target_percent": 50,
+        "primary": 43,
+        "replication": 43
+      },
+      {
+        "profile": "draw3_unlimited_rollback",
+        "kind": "observed",
+        "target_percent": 99,
+        "primary": null,
+        "replication": null
+      }
+    ]
+  },
+  "foundation_return_counter_limit": "Return move and attempt totals match summed native checkpoint counters and satisfy array-derived peak-minus-final lower bounds. The retained per-deal arrays do not independently encode every return move or return attempt.",
+  "inputs_stable_across_audit": true,
+  "data_rows": [
+    {
+      "split": "primary",
+      "variant": "draw1_limited_rollback",
+      "player": "headline",
+      "policy": "full",
+      "sample_size": 2500000,
+      "wins": 1424794,
+      "win_probability": 0.5699176,
+      "final_foundation_cards_total": 82803681,
+      "final_foundation_cards_squared_total": 3957941519,
+      "peak_foundation_cards_total": 85388470,
+      "mean_final_foundations": 33.1214724,
+      "mean_peak_foundations": 34.155388,
+      "peak_exceeds_final_attempts": 898587,
+      "sum_peak_minus_final": 2584789,
+      "foundation_return_moves_from_checkpoint_counters": 58052147,
+      "foundation_return_attempts_from_checkpoint_counters": 2282242,
+      "concatenated_raw_array_sha256": {
+        "wins": "133bb921f84728bba2a19f610d3ac9056daada7c34f2a8de4a5c0b6e9274470b",
+        "foundations": "431c966ba39e564dd68714f9529e15f19168b7b8b502bb7dc63a537930b19df5",
+        "peak_foundations": "b947b32494d9c00b5e98399d66db572ac59a2300c27d8129eccf44cf203a6ec7",
+        "observed": "9ec223ec3cec879f90fcb09b32139fbfd6d14932cd2b2976519a6e083f84f4cf",
+        "cycles": "4c9dedccdf13b239941909eb932fbf9a1a34c64b3a9bcc6d625279e74bfeafb7"
+      }
+    },
+    {
+      "split": "primary",
+      "variant": "draw1_limited_rollback",
+      "player": "scorecard",
+      "policy": "simple_eight",
+      "sample_size": 2500000,
+      "wins": 1222660,
+      "win_probability": 0.489064,
+      "final_foundation_cards_total": 73687063,
+      "final_foundation_cards_squared_total": 3425168451,
+      "peak_foundation_cards_total": 77095748,
+      "mean_final_foundations": 29.4748252,
+      "mean_peak_foundations": 30.8382992,
+      "peak_exceeds_final_attempts": 941737,
+      "sum_peak_minus_final": 3408685,
+      "foundation_return_moves_from_checkpoint_counters": 122687028,
+      "foundation_return_attempts_from_checkpoint_counters": 2278122,
+      "concatenated_raw_array_sha256": {
+        "wins": "9b202dcaf6cc53350e3552d794f7b248b38d2ae15f3a339b8363cf0cee4d2071",
+        "foundations": "776b1f282df0916b0162cc65dd73e8ce6501168f46b86018dfdd42a4349aed3d",
+        "peak_foundations": "d862d378c5067237cbada01ae4acaff02562499f41042a7cb8b9a5fe0a11d9c9",
+        "observed": "cdaa26923903192db15e8e8d3ed7fd7ca7552a4694126645fa8b0206e6d0b8e8",
+        "cycles": "18c2d0c8726c434fa036794b2713350308b27a94fde19061eeffd1e4de80cd7d"
+      }
+    },
+    {
+      "split": "primary",
+      "variant": "draw1_unlimited_rollback",
+      "player": "headline",
+      "policy": "full",
+      "sample_size": 2500000,
+      "wins": 1480340,
+      "win_probability": 0.592136,
+      "final_foundation_cards_total": 85544936,
+      "final_foundation_cards_squared_total": 4107574210,
+      "peak_foundation_cards_total": 87873728,
+      "mean_final_foundations": 34.2179744,
+      "mean_peak_foundations": 35.1494912,
+      "peak_exceeds_final_attempts": 837572,
+      "sum_peak_minus_final": 2328792,
+      "foundation_return_moves_from_checkpoint_counters": 21617940,
+      "foundation_return_attempts_from_checkpoint_counters": 1204799,
+      "concatenated_raw_array_sha256": {
+        "wins": "212edf15d1fb73ee6570f7e219481ef3f67965468940d72ba9892451c7956663",
+        "foundations": "b172c8d64e0f65c7867ba13af106018530c695ce4579158df4d761b956c5bd98",
+        "peak_foundations": "42d42648017c82b1877979d3892fd874e0f82a695d4df16afbd6f702cfbf52cf",
+        "observed": "4f66fb0c0714619ca8e618022260bc5f10f05a10e507cbb6a0470d179f1cb679",
+        "cycles": "f5519cd51c529586d43c95dbb67d131ac8f8313a14526950c9bf8af30f8e177c"
+      }
+    },
+    {
+      "split": "primary",
+      "variant": "draw1_unlimited_rollback",
+      "player": "scorecard",
+      "policy": "simple_eight",
+      "sample_size": 2500000,
+      "wins": 1239022,
+      "win_probability": 0.4956088,
+      "final_foundation_cards_total": 74202169,
+      "final_foundation_cards_squared_total": 3463618597,
+      "peak_foundation_cards_total": 77790848,
+      "mean_final_foundations": 29.6808676,
+      "mean_peak_foundations": 31.1163392,
+      "peak_exceeds_final_attempts": 1056510,
+      "sum_peak_minus_final": 3588679,
+      "foundation_return_moves_from_checkpoint_counters": 138964976,
+      "foundation_return_attempts_from_checkpoint_counters": 2275824,
+      "concatenated_raw_array_sha256": {
+        "wins": "a4f1378b3cce1c22e3ba79d2feb0c53a1c8134ebe810b6d636becec911511db8",
+        "foundations": "257077df16776ea6802754d6bc877e7cf3f02860df87455f4e80402a6bdc1a9d",
+        "peak_foundations": "403916836356fad64d8fce636a725cd16c078ef7369fff95c554bb0bedb626d6",
+        "observed": "04d06963bf634e12bf2cbd8984d48ddb355b4d06c2076050f415c78a9a00a08b",
+        "cycles": "eb2847cd4d38ef7e30a890b725d0238182c2b063f59a39d4252d3b0cd97a4a9b"
+      }
+    },
+    {
+      "split": "primary",
+      "variant": "draw3_limited_rollback",
+      "player": "headline",
+      "policy": "full",
+      "sample_size": 2500000,
+      "wins": 335826,
+      "win_probability": 0.1343304,
+      "final_foundation_cards_total": 28573947,
+      "final_foundation_cards_squared_total": 1013051833,
+      "peak_foundation_cards_total": 31773129,
+      "mean_final_foundations": 11.4295788,
+      "mean_peak_foundations": 12.7092516,
+      "peak_exceeds_final_attempts": 1464616,
+      "sum_peak_minus_final": 3199182,
+      "foundation_return_moves_from_checkpoint_counters": 72415903,
+      "foundation_return_attempts_from_checkpoint_counters": 2142495,
+      "concatenated_raw_array_sha256": {
+        "wins": "8d1fea7c8781731261aae93d51ce41d907ab6abafa690fbcd942158300fbc090",
+        "foundations": "7d85cc830378ac2790127d2d2da39be7204945a050d51c34be546591a9555cce",
+        "peak_foundations": "dc85899de9549ec2fbf803535636a6994e12e8e13e75813c4f926134ddd1fd5f",
+        "observed": "e94bfcbfbacea7a11d929ab1421aa9d95323976a4a0da0053bc4d86350f0e547",
+        "cycles": "1c080a0ab6b81a32a8a5d0d638139cae4b4074431ab1efa7af0638274dc7d16e"
+      }
+    },
+    {
+      "split": "primary",
+      "variant": "draw3_limited_rollback",
+      "player": "scorecard",
+      "policy": "simple_eight",
+      "sample_size": 2500000,
+      "wins": 288670,
+      "win_probability": 0.115468,
+      "final_foundation_cards_total": 26525765,
+      "final_foundation_cards_squared_total": 891512413,
+      "peak_foundation_cards_total": 29986800,
+      "mean_final_foundations": 10.610306,
+      "mean_peak_foundations": 11.99472,
+      "peak_exceeds_final_attempts": 1419859,
+      "sum_peak_minus_final": 3461035,
+      "foundation_return_moves_from_checkpoint_counters": 143743568,
+      "foundation_return_attempts_from_checkpoint_counters": 2191941,
+      "concatenated_raw_array_sha256": {
+        "wins": "544d3cfeccf2618ce549f7b9da710cd1e42d165ceaf18f30d47dfa166471b5fa",
+        "foundations": "b1d5dfc9b3628ab7faaf712c2c618e5d216f0df8ade45337201d51fb61acac42",
+        "peak_foundations": "21442587ffeae8eb4d26bb92f5b28c8359d5fd0fb541ce256d5ec1ef7be2bb92",
+        "observed": "2b9f0758751314b97c7b5b71b6ac5e18661b07bd7da7856fdfe5c71b0a6aec6a",
+        "cycles": "9d6d486e2135254059a1691203c96e990d73e7bde85bf71a257486ccd3853fae"
+      }
+    },
+    {
+      "split": "primary",
+      "variant": "draw3_unlimited_rollback",
+      "player": "headline",
+      "policy": "full",
+      "sample_size": 2500000,
+      "wins": 488779,
+      "win_probability": 0.1955116,
+      "final_foundation_cards_total": 36892430,
+      "final_foundation_cards_squared_total": 1441715612,
+      "peak_foundation_cards_total": 39753172,
+      "mean_final_foundations": 14.756972,
+      "mean_peak_foundations": 15.9012688,
+      "peak_exceeds_final_attempts": 1411241,
+      "sum_peak_minus_final": 2860742,
+      "foundation_return_moves_from_checkpoint_counters": 39982226,
+      "foundation_return_attempts_from_checkpoint_counters": 1753922,
+      "concatenated_raw_array_sha256": {
+        "wins": "adb13d10fe5748b7707746c69609733c35183d5de485ad333c871068fa90b3a8",
+        "foundations": "30138ef511dec4702697e2fd66872d7464a8f620eed9bf5d8b61bc5578b4a770",
+        "peak_foundations": "1b2b963901c50895c8fa11cda5026304ad8c9258b8f1da4de566c4b5ad6623d9",
+        "observed": "6fedf476bf63b95bbbd8fbd9eded55f19111ad656f795ec97994aca6be1d08c6",
+        "cycles": "54e7b088e4db7f8b77854052c8c5fbf7ae0f459d21c459dac7102e16e8151e2d"
+      }
+    },
+    {
+      "split": "primary",
+      "variant": "draw3_unlimited_rollback",
+      "player": "scorecard",
+      "policy": "simple_eight",
+      "sample_size": 2500000,
+      "wins": 398189,
+      "win_probability": 0.1592756,
+      "final_foundation_cards_total": 31696204,
+      "final_foundation_cards_squared_total": 1181846696,
+      "peak_foundation_cards_total": 35156189,
+      "mean_final_foundations": 12.6784816,
+      "mean_peak_foundations": 14.0624756,
+      "peak_exceeds_final_attempts": 1476262,
+      "sum_peak_minus_final": 3459985,
+      "foundation_return_moves_from_checkpoint_counters": 101275520,
+      "foundation_return_attempts_from_checkpoint_counters": 2107492,
+      "concatenated_raw_array_sha256": {
+        "wins": "34ab52e7b87d7c2cbfea81a029f55c33c68eb3151ae1c7f397c3018a5a2c645c",
+        "foundations": "43a457349f2ce3899b7cd90d7b5c46b5c529817f193cdf9f77ba1309c20d2765",
+        "peak_foundations": "955f33a4efb64521b25bed1322cf55e2ec0e2bfd33f7f0cfcd72e4dd660194e2",
+        "observed": "015f34095a353e1ab6458e566633efc28f395f06135968ed556b3987cb06df3f",
+        "cycles": "c4e3ec8f2b48923dbf4b113598e52f03d39f862c9e5896c018d3bc2dae30f879"
+      }
+    },
+    {
+      "split": "replication",
+      "variant": "draw1_limited_rollback",
+      "player": "headline",
+      "policy": "full",
+      "sample_size": 500000,
+      "wins": 285282,
+      "win_probability": 0.570564,
+      "final_foundation_cards_total": 16577419,
+      "final_foundation_cards_squared_total": 792463403,
+      "peak_foundation_cards_total": 17094084,
+      "mean_final_foundations": 33.154838,
+      "mean_peak_foundations": 34.188168,
+      "peak_exceeds_final_attempts": 179473,
+      "sum_peak_minus_final": 516665,
+      "foundation_return_moves_from_checkpoint_counters": 11564472,
+      "foundation_return_attempts_from_checkpoint_counters": 456627,
+      "concatenated_raw_array_sha256": {
+        "wins": "7773003c68217eb3a0a3128f5b2a91db053f9297e13d99216cd552d209200246",
+        "foundations": "cd147b30191e3470f9d0350250b3435db7a58089b3ce2efeadee05f01e9fc5d7",
+        "peak_foundations": "f2e52168047be7749b6220f3c4b883b82ff2225bb43c712ead63ed75dd640798",
+        "observed": "d0125a194393c572e549a1af24e84c0c5654988eecd41230aaf6ec5ba8926619",
+        "cycles": "7d7c42f4b5f0616076345a022d231902cf841c8c9175ca33a1c7f148084729b4"
+      }
+    },
+    {
+      "split": "replication",
+      "variant": "draw1_limited_rollback",
+      "player": "scorecard",
+      "policy": "simple_eight",
+      "sample_size": 500000,
+      "wins": 244736,
+      "win_probability": 0.489472,
+      "final_foundation_cards_total": 14748810,
+      "final_foundation_cards_squared_total": 685594314,
+      "peak_foundation_cards_total": 15429685,
+      "mean_final_foundations": 29.49762,
+      "mean_peak_foundations": 30.85937,
+      "peak_exceeds_final_attempts": 188393,
+      "sum_peak_minus_final": 680875,
+      "foundation_return_moves_from_checkpoint_counters": 24554596,
+      "foundation_return_attempts_from_checkpoint_counters": 456212,
+      "concatenated_raw_array_sha256": {
+        "wins": "b8a9faa8294914ee9c964c6ff68952b28abb99eef6dd6e19e08e6f5746b7c411",
+        "foundations": "0510cf233ab1aee5d190b82047208df7197f941f1683ddd12887d84a6d8eec55",
+        "peak_foundations": "7b0b92f4a09f019b6da7e4d7e0dd5fae3a69fec8289437ef6c4a45566f1350dd",
+        "observed": "84dfc30220225ff380cf05d9f0f25d83d49402feb740aff2830c9b8f24dd49f8",
+        "cycles": "5453c4f6ad17ad16e6e11815c9a37510c322708fa1dadaa9d2bdd5d56feca591"
+      }
+    },
+    {
+      "split": "replication",
+      "variant": "draw1_unlimited_rollback",
+      "player": "headline",
+      "policy": "full",
+      "sample_size": 500000,
+      "wins": 296616,
+      "win_probability": 0.593232,
+      "final_foundation_cards_total": 17133469,
+      "final_foundation_cards_squared_total": 822941581,
+      "peak_foundation_cards_total": 17599571,
+      "mean_final_foundations": 34.266938,
+      "mean_peak_foundations": 35.199142,
+      "peak_exceeds_final_attempts": 167410,
+      "sum_peak_minus_final": 466102,
+      "foundation_return_moves_from_checkpoint_counters": 4329489,
+      "foundation_return_attempts_from_checkpoint_counters": 241403,
+      "concatenated_raw_array_sha256": {
+        "wins": "010108d738993a9de464aeb8f1d810fe93148d022cd5e20e986e12393b9e5649",
+        "foundations": "c3df86f435320be23c38634d82042f037ed3045f38389fbf11ba6a935290d716",
+        "peak_foundations": "692f6c766c7c01237740763583f6d36143626fefcc76492c51a6eae4a90c6126",
+        "observed": "c009e7bb82316d2178e506c4f140ba483ae6a034cd27d3faa96adfdea604a2ce",
+        "cycles": "7c70e736a9f37ad611ce8b9829c439d766016b2323d6d586967425eebf214b28"
+      }
+    },
+    {
+      "split": "replication",
+      "variant": "draw1_unlimited_rollback",
+      "player": "scorecard",
+      "policy": "simple_eight",
+      "sample_size": 500000,
+      "wins": 248215,
+      "win_probability": 0.49643,
+      "final_foundation_cards_total": 14860793,
+      "final_foundation_cards_squared_total": 693816753,
+      "peak_foundation_cards_total": 15576740,
+      "mean_final_foundations": 29.721586,
+      "mean_peak_foundations": 31.15348,
+      "peak_exceeds_final_attempts": 211003,
+      "sum_peak_minus_final": 715947,
+      "foundation_return_moves_from_checkpoint_counters": 27779845,
+      "foundation_return_attempts_from_checkpoint_counters": 455704,
+      "concatenated_raw_array_sha256": {
+        "wins": "9244e40dc3b61ed6617a09ead4926ffb14ac01f31ae810b3ac2006558d0f229a",
+        "foundations": "bc8c8ec6926eea4cea06abd9f29d0f68951ef405a9eae100b38b688037774683",
+        "peak_foundations": "fde44d25bb91a4812842613428fb639abf06d30e632afe168eaf056a06349f4e",
+        "observed": "b2f856a8b370b512cf96daa7828b7e28367a724b3f529d35ee4123d9fdedbb0e",
+        "cycles": "7e5188349226f7a11fa4b676fe8793d321c84b52279fe279df65e2a928a50d32"
+      }
+    },
+    {
+      "split": "replication",
+      "variant": "draw3_limited_rollback",
+      "player": "headline",
+      "policy": "full",
+      "sample_size": 500000,
+      "wins": 67011,
+      "win_probability": 0.134022,
+      "final_foundation_cards_total": 5707494,
+      "final_foundation_cards_squared_total": 202211280,
+      "peak_foundation_cards_total": 6347891,
+      "mean_final_foundations": 11.414988,
+      "mean_peak_foundations": 12.695782,
+      "peak_exceeds_final_attempts": 293020,
+      "sum_peak_minus_final": 640397,
+      "foundation_return_moves_from_checkpoint_counters": 14528937,
+      "foundation_return_attempts_from_checkpoint_counters": 428060,
+      "concatenated_raw_array_sha256": {
+        "wins": "3eeb9f6b4798ba4474bb119e9dfe4e692daa7d8a93359940b242ccd81347a6d8",
+        "foundations": "301dc7da714efa39b3721973506a9d8eba05536dd4640288b204f9373b76ac1e",
+        "peak_foundations": "9e9368c912f42c382ced8ff940dd4c0a2d279426cf5084999406269eba5ef6dc",
+        "observed": "2722baafdccb20f0ce5bf3d5e9346e49248041392f7b89e3560c6c06e7ea25ef",
+        "cycles": "99b58bbe4e64bbd5fb8387612ca83bf29004d8d30f80c965fc14e755bdb9fecd"
+      }
+    },
+    {
+      "split": "replication",
+      "variant": "draw3_limited_rollback",
+      "player": "scorecard",
+      "policy": "simple_eight",
+      "sample_size": 500000,
+      "wins": 57758,
+      "win_probability": 0.115516,
+      "final_foundation_cards_total": 5305663,
+      "final_foundation_cards_squared_total": 178370641,
+      "peak_foundation_cards_total": 5999772,
+      "mean_final_foundations": 10.611326,
+      "mean_peak_foundations": 11.999544,
+      "peak_exceeds_final_attempts": 284049,
+      "sum_peak_minus_final": 694109,
+      "foundation_return_moves_from_checkpoint_counters": 28836515,
+      "foundation_return_attempts_from_checkpoint_counters": 437911,
+      "concatenated_raw_array_sha256": {
+        "wins": "6afc06ecc4a8c1f5d13df8a69b6778cf9b2249faf6c5da9f5f71d858cea610f1",
+        "foundations": "0f01f389ff7dfcca0fd49ff15a21840c0400f7a42d9d8b00b64b095b3f9afe6d",
+        "peak_foundations": "8bba525d81d7cca269e63493e0dd04d828be9a5b04484adbc40cd341893d7f46",
+        "observed": "e484c4090516a4034a3483897106e431354b41b5593e71940defa1dc18c666e8",
+        "cycles": "43e4106df93da1a7ef9a9bcca7e6476770482a8f23211646d2a0eff053ef19ee"
+      }
+    },
+    {
+      "split": "replication",
+      "variant": "draw3_unlimited_rollback",
+      "player": "headline",
+      "policy": "full",
+      "sample_size": 500000,
+      "wins": 98079,
+      "win_probability": 0.196158,
+      "final_foundation_cards_total": 7390533,
+      "final_foundation_cards_squared_total": 289138129,
+      "peak_foundation_cards_total": 7962960,
+      "mean_final_foundations": 14.781066,
+      "mean_peak_foundations": 15.92592,
+      "peak_exceeds_final_attempts": 281949,
+      "sum_peak_minus_final": 572427,
+      "foundation_return_moves_from_checkpoint_counters": 8011140,
+      "foundation_return_attempts_from_checkpoint_counters": 350621,
+      "concatenated_raw_array_sha256": {
+        "wins": "009432591b3035e6f7c637013f03f98ee06a0dcc9e5178de4592b9194a3fc823",
+        "foundations": "5d6d18a9057912747e8c3385410056acceb3f241b9f5f72846556d57047c7673",
+        "peak_foundations": "679e276dcdec03413fda23e31d3fed2fb2cd9caf201c3a75d0fdb30e502961a1",
+        "observed": "79aed1aea4dff6e9de14a9d940c500ed258524b2112e7174ea0ecd7f82a82c68",
+        "cycles": "18119b2860901073e2c73ac2154c00c25099be4aea10548aff8c9887f8a838c4"
+      }
+    },
+    {
+      "split": "replication",
+      "variant": "draw3_unlimited_rollback",
+      "player": "scorecard",
+      "policy": "simple_eight",
+      "sample_size": 500000,
+      "wins": 79754,
+      "win_probability": 0.159508,
+      "final_foundation_cards_total": 6345618,
+      "final_foundation_cards_squared_total": 236728716,
+      "peak_foundation_cards_total": 7036335,
+      "mean_final_foundations": 12.691236,
+      "mean_peak_foundations": 14.07267,
+      "peak_exceeds_final_attempts": 295052,
+      "sum_peak_minus_final": 690717,
+      "foundation_return_moves_from_checkpoint_counters": 20280928,
+      "foundation_return_attempts_from_checkpoint_counters": 421047,
+      "concatenated_raw_array_sha256": {
+        "wins": "70b5d2fd80fb1c4b107f4eb37413b6df07e9f385d7c203ac34aa76bb84c1d272",
+        "foundations": "9a4730d12eb54753fad36a00b8eb4027cdb4668c73f14aaf17954ad9662c2965",
+        "peak_foundations": "40c593bba1aa771a6670be808642ee866501daacff343644534e882ca8a75e90",
+        "observed": "3c8c0b6e05e92a8547fde1e1b67d28c2c60b8722164c3b76a4ed234f4f95f84a",
+        "cycles": "12da61e7ce6791661a664d32c77e3ebe1029322e5dffed3393dff4c4eac44753"
+      }
+    }
+  ],
+  "checkpoint_hashes_sha256": "470350e2f8032a57a55ea64efbd9f257195e2b7bb98e98285f950577268c39d3",
+  "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+  "numpy_version": "2.5.5",
+  "elapsed_seconds": 3.6682279855012894,
+  "retained_reproducibility": {
+    "reader": {
+      "file": "rollback-independent-audit/reader.py",
+      "sha256": "929e675875dd761f87dbb553c18fea7425add49a14c211571ec5280f14879f5a",
+      "bytes": 21330
+    },
+    "execution_log": {
+      "file": "rollback-independent-audit/execution.log",
+      "sha256": "38ecdbd7252855f30f4b1f01c07d291a21af7994a97c622cd366aea181e4f243",
+      "bytes": 1246
+    },
+    "manifest": {
+      "file": "rollback-independent-audit/manifest.json",
+      "sha256": "1888e4053ab17246ab1aed50435a7e88ee09529da120507c164391a9bd4676f3",
+      "bytes": 1759
+    },
+    "archive_only": true,
+    "audit_rerun_during_archiving": false,
+    "scientific_inputs_unchanged": true,
+    "pre_archive_audit_sha256": "b6e17bf5c05fc2e5acecdef05d254d27754abaab8fc64d166940f950e80e8ee0"
+  }
+}

@@ -12,7 +12,7 @@ import json
 import math
 from pathlib import Path
 
-from plot_progress import DEFAULT_REPORT, PROFILES, validated_report, variant_label, policy_label
+from plot_progress import DEFAULT_REPORT, ROLLBACK_PROFILES, validated_report, variant_label, policy_label
 
 
 def expit(value):
@@ -128,8 +128,7 @@ def fit_variant(report):
 def fit_report(study, digest, source_name):
     import scipy
     variants = {}
-    for profile in PROFILES:
-        report = study["variants"][profile]
+    for profile, report in study["variants"].items():
         variants[profile] = {
             "label": variant_label(profile, report), "policy": report["policy"],
             "config": report["config"], **fit_variant(report),
@@ -194,9 +193,9 @@ def check_variant(report, saved):
 
 def check_fit(study, digest, saved):
     if (saved["schema_version"] != 1 or saved["source_sha256"] != digest
-            or set(saved["variants"]) != set(PROFILES)):
+            or set(saved["variants"]) != set(study["variants"])):
         raise ValueError("Saved fits do not match the full empirical study")
-    for profile in PROFILES:
+    for profile in study["variants"]:
         report, fitted = study["variants"][profile], saved["variants"][profile]
         if (fitted["policy"] != report["policy"] or fitted["config"] != report["config"]
                 or fitted["label"] != variant_label(profile, report)):
@@ -242,7 +241,9 @@ def plot_comparison(profile, report, saved, output_directory, source_digest):
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
         ax.set_xticks([0, 10, 20, 30, 40, 51] if kind == "foundation" else [7, 15, 25, 35, 45, 52])
         ax.set_title(title, loc="left", pad=16, fontsize=15, weight="bold")
-        ax.set_xlabel("Foundation cards reached" if kind == "foundation" else "Distinct cards observed", labelpad=12)
+        foundation_label = ("Maximum foundation cards reached" if report["config"].get("allow_foundation_to_tableau", False)
+                            else "Foundation cards reached")
+        ax.set_xlabel(foundation_label if kind == "foundation" else "Distinct cards observed", labelpad=12)
         if kind == "foundation":
             ax.set_ylabel("Chance of eventually winning", labelpad=10)
         ax.tick_params(axis="both", length=0, pad=7)
@@ -269,10 +270,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--output-directory", type=Path, default=DEFAULT_REPORT.parent)
+    parser.add_argument("--output", type=Path, help="Fit JSON destination; foundation-return studies have a separate default")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     report, digest = validated_report(args.report)
-    destination = args.output_directory / "progress-logistic.json"
+    name = "rollback-progress-logistic.json" if set(report["variants"]) == set(ROLLBACK_PROFILES) else "progress-logistic.json"
+    destination = args.output or args.output_directory / name
     if args.check:
         saved = json.loads(destination.read_text())
         check_fit(report, digest, saved)
@@ -282,7 +285,7 @@ def main():
     check_fit(report, digest, saved)
     args.output_directory.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(saved, indent=2, sort_keys=True, allow_nan=False) + "\n")
-    for profile in PROFILES:
+    for profile in report["variants"]:
         fitted = saved["variants"][profile]
         for kind, fits in fitted["fits"].items():
             for name in ("ordinary", "baseline_adjusted"):

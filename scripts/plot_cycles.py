@@ -19,6 +19,16 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REPORT = ROOT / "original/brute_force/results/cycle-study.json"
 CURRENT_REPORT = DEFAULT_REPORT.with_name("large-sample-study.json")
 PROFILES = ("draw1_unlimited", "draw3_unlimited")
+ROLLBACK_PROFILES = tuple(profile + "_rollback" for profile in PROFILES)
+
+
+def report_profiles(variants):
+    """Keep original and foundation-return figures in separate two-panel pairs."""
+    if set(ROLLBACK_PROFILES) <= set(variants) and not set(PROFILES) & set(variants):
+        return ROLLBACK_PROFILES
+    if set(PROFILES) <= set(variants) and not set(ROLLBACK_PROFILES) & set(variants):
+        return PROFILES
+    raise ValueError("Require one complete pair of unlimited rule variants")
 
 
 def wilson(wins, attempts):
@@ -37,7 +47,8 @@ def validate_variant(profile, variant):
         raise ValueError(f"Invalid sample or cycle count for {profile}")
     config = variant["config"]
     if (config["max_recycles"] is not None
-            or config["draw_count"] != (1 if profile == "draw1_unlimited" else 3)):
+            or config["draw_count"] != (1 if profile.startswith("draw1_") else 3)
+            or profile.endswith("_rollback") != bool(config.get("allow_foundation_to_tableau", False))):
         raise ValueError(f"Expected unlimited recycling with the matching draw count: {profile}")
     if not variant["policy"] or not variant["label"]:
         raise ValueError(f"Missing policy or label for {profile}")
@@ -72,11 +83,13 @@ def validated_report(path, split="primary"):
     if "primary" in report:
         if report["schema_version"] != 1 or split not in ("primary", "replication"):
             raise ValueError("Expected schema 1 and a primary or replication sample")
+        profiles = report_profiles(report[split]["variants"])
         report = {"schema_version": 1, "source_split": split, "variants": {
             profile: {**report[split]["variants"][profile], **report[split]["variants"][profile]["cycles"]}
-            for profile in PROFILES
+            for profile in profiles
         }}
-    if report["schema_version"] != 1 or set(report["variants"]) != set(PROFILES):
+    profiles = report_profiles(report["variants"])
+    if report["schema_version"] != 1 or set(report["variants"]) != set(profiles):
         raise ValueError("Expected exactly the two unlimited-recycle variants")
     for profile, variant in report["variants"].items():
         validate_variant(profile, variant)
@@ -128,14 +141,18 @@ def plot(report_path, output_directory, split="primary"):
     from matplotlib.ticker import FuncFormatter, LogLocator, NullLocator, PercentFormatter
 
     study, digest = validated_report(report_path, split)
+    profiles = report_profiles(study["variants"])
+    rollback = profiles == ROLLBACK_PROFILES
     output_directory.mkdir(parents=True, exist_ok=True)
     plot_style()
     plt.rcParams["svg.hashsalt"] = "solitaire-unlimited-cycle-progress"
     fig = plt.figure(figsize=(13.2, 9.4), facecolor=PAPER)
-    fig.text(.075, .951, "Unlimited recycling: later stock passes and winning", fontsize=21, weight="bold")
+    title = ("Unlimited recycling with foundation returns: later passes and winning" if rollback
+             else "Unlimited recycling: later stock passes and winning")
+    fig.text(.075, .951, title, fontsize=21 if not rollback else 18, weight="bold")
     fig.text(.075, .909, "Eventual wins among attempts that began at least the stock pass shown", color=MUTED, fontsize=11)
     fig.text(.075, .876, "The initial pass is 1; each actual recycle begins the next pass.", color=MUTED, fontsize=10)
-    for column, profile, color in ((0, PROFILES[0], GREEN), (1, PROFILES[1], BLUE)):
+    for column, profile, color in ((0, profiles[0], GREEN), (1, profiles[1], BLUE)):
         variant = study["variants"][profile]
         rows, maximum = variant["rows"], variant["max_cycles"]
         left = .09 if column == 0 else .585
@@ -179,7 +196,7 @@ def plot(report_path, output_directory, split="primary"):
     fig.text(.075, .035, "Frozen full-information players · unlimited recycles · 1,000-move budget · one attempt per deal", color=MUTED, fontsize=10)
     sample = study.get("source_split", "original")
     description = f"Empirical eventual-win rates by unlimited stock passes begun; {sample} sample. Source JSON SHA-256: " + digest
-    save_figure(fig, output_directory / "unlimited-cycle-progress", description)
+    save_figure(fig, output_directory / ("rollback-unlimited-cycle-progress" if rollback else "unlimited-cycle-progress"), description)
 
 
 def main():
@@ -193,7 +210,7 @@ def main():
     if args.check:
         report, digest = validated_report(args.report, args.split)
         print("Cycle counts and pointwise intervals verified; source SHA-256:", digest)
-        for profile in PROFILES:
+        for profile in report_profiles(report["variants"]):
             variant = report["variants"][profile]
             print(f"{profile}: {variant['sample_size']:,} attempts; passes 1–{variant['max_cycles']}")
     else:

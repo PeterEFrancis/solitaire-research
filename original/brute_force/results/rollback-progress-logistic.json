@@ -1,0 +1,2144 @@
+{
+  "schema_version": 1,
+  "scipy_version": "1.18.1",
+  "source_file": "rollback-large-sample-study.json",
+  "source_sha256": "a781f4cc49f73105017bab72b4a36921623005ef405e72d05d9a83188e73461e",
+  "variants": {
+    "draw1_limited_rollback": {
+      "baseline_probability": 0.5699176,
+      "config": {
+        "allow_foundation_to_tableau": true,
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": 3,
+        "n": 13,
+        "t": 7
+      },
+      "fits": {
+        "foundation": {
+          "baseline_adjusted": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.5699176,
+                "error_percentage_points": 1.5067131138120637,
+                "fitted_probability": 0.5849847311381207,
+                "threshold": 0
+              },
+              {
+                "empirical_probability": 0.7319555851919131,
+                "error_percentage_points": -1.3335516304231798,
+                "fitted_probability": 0.7186200688876813,
+                "threshold": 10
+              },
+              {
+                "empirical_probability": 0.9375328595201639,
+                "error_percentage_points": 1.2991354342995032,
+                "fitted_probability": 0.9505242138631589,
+                "threshold": 20
+              },
+              {
+                "empirical_probability": 0.9918137431659374,
+                "error_percentage_points": 0.43795591815541934,
+                "fitted_probability": 0.9961933023474916,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.9995692461386494,
+                "error_percentage_points": 0.016706938633781476,
+                "fitted_probability": 0.9997363155249872,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.9999971925844927,
+                "error_percentage_points": -0.001105926414401992,
+                "fitted_probability": 0.9999861333203487,
+                "threshold": 51
+              }
+            ],
+            "fit_thresholds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -3.3157996865458537,
+            "max_absolute_error_at_threshold": 3,
+            "max_absolute_error_percentage_points": 2.2724390584856313,
+            "odds_multiplier_per_card": null,
+            "optimizer": {
+              "evaluations": 11,
+              "optimality": 1.9679304465612712e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.2678041318891044,
+              "ceiling": 1.0,
+              "floor": 0.5699176,
+              "m": 12.381435876870265
+            },
+            "probability_50_percent_is_extrapolated": null,
+            "probability_50_percent_note": "No finite 50% crossing: the fixed floor is already at or above 50%",
+            "probability_at_core_midpoint": 0.7849588000000001,
+            "rescaled_odds_multiplier_per_card": 1.3070910974764394,
+            "rmse_percentage_points": 0.9735322021158203,
+            "threshold_for_probability_50_percent": null
+          },
+          "ordinary": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.5699176,
+                "error_percentage_points": -8.380179851233205,
+                "fitted_probability": 0.486115801487668,
+                "threshold": 0
+              },
+              {
+                "empirical_probability": 0.7319555851919131,
+                "error_percentage_points": 3.2111070732026015,
+                "fitted_probability": 0.7640666559239391,
+                "threshold": 10
+              },
+              {
+                "empirical_probability": 0.9375328595201639,
+                "error_percentage_points": -2.0267191623400405,
+                "fitted_probability": 0.9172656678967634,
+                "threshold": 20
+              },
+              {
+                "empirical_probability": 0.9918137431659374,
+                "error_percentage_points": -1.7483938012867295,
+                "fitted_probability": 0.9743298051530701,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.9995692461386494,
+                "error_percentage_points": -0.7206307224020603,
+                "fitted_probability": 0.9923629389146288,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.9999971925844927,
+                "error_percentage_points": -0.19809070555653063,
+                "fitted_probability": 0.9980162855289274,
+                "threshold": 51
+              }
+            ],
+            "fit_thresholds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -0.05555107516582963,
+            "max_absolute_error_at_threshold": 0,
+            "max_absolute_error_percentage_points": 8.380179851233205,
+            "odds_multiplier_per_card": 1.1309586978086372,
+            "optimizer": {
+              "evaluations": 13,
+              "optimality": 3.0744132229938256e-07,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.1230656781724237,
+              "ceiling": 1.0,
+              "floor": 0.0,
+              "m": 0.45139372724212073
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5,
+            "rescaled_odds_multiplier_per_card": 1.1309586978086372,
+            "rmse_percentage_points": 2.333331069033103,
+            "threshold_for_probability_50_percent": 0.45139372724212073
+          },
+          "selected_model": "baseline_adjusted",
+          "selection": {
+            "candidate_models": [
+              "ordinary",
+              "baseline_adjusted"
+            ],
+            "direction": "minimize",
+            "estimated_parameters_per_model": 2,
+            "interpretation": "Descriptive selection on the displayed thresholds, not an out-of-sample comparison",
+            "metric": "rmse_percentage_points"
+          }
+        },
+        "observed": {
+          "baseline_adjusted": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.5699176,
+                "error_percentage_points": 2.8115511674364768e-05,
+                "fitted_probability": 0.5699178811551168,
+                "threshold": 7
+              },
+              {
+                "empirical_probability": 0.5699176,
+                "error_percentage_points": 0.18498235115128603,
+                "fitted_probability": 0.5717674235115129,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.6536259003564955,
+                "error_percentage_points": -1.2670036430899811,
+                "fitted_probability": 0.6409558639255957,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.7993628857974475,
+                "error_percentage_points": 1.6765274503305783,
+                "fitted_probability": 0.8161281603007533,
+                "threshold": 45
+              },
+              {
+                "empirical_probability": 0.9918282420243739,
+                "error_percentage_points": -3.45702019308628,
+                "fitted_probability": 0.9572580400935111,
+                "threshold": 50
+              },
+              {
+                "empirical_probability": 0.9981980795395154,
+                "error_percentage_points": -2.830752946530357,
+                "fitted_probability": 0.9698905500742119,
+                "threshold": 51
+              },
+              {
+                "empirical_probability": 0.9988411767138913,
+                "error_percentage_points": -1.9849195240814521,
+                "fitted_probability": 0.9789919814730768,
+                "threshold": 52
+              }
+            ],
+            "fit_thresholds": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -16.917624875854585,
+            "max_absolute_error_at_threshold": 50,
+            "max_absolute_error_percentage_points": 3.45702019308628,
+            "odds_multiplier_per_card": null,
+            "optimizer": {
+              "evaluations": 12,
+              "optimality": 1.0340497251469338e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.3824349553403148,
+              "ceiling": 1.0,
+              "floor": 0.5699176,
+              "m": 44.236607139638195
+            },
+            "probability_50_percent_is_extrapolated": null,
+            "probability_50_percent_note": "No finite 50% crossing: the fixed floor is already at or above 50%",
+            "probability_at_core_midpoint": 0.7849588000000001,
+            "rescaled_odds_multiplier_per_card": 1.4658495255730946,
+            "rmse_percentage_points": 0.9751716215480769,
+            "threshold_for_probability_50_percent": null
+          },
+          "ordinary": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.5699176,
+                "error_percentage_points": -9.570702376303009,
+                "fitted_probability": 0.47421057623696994,
+                "threshold": 7
+              },
+              {
+                "empirical_probability": 0.5699176,
+                "error_percentage_points": 8.618849780361149,
+                "fitted_probability": 0.6561060978036115,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.6536259003564955,
+                "error_percentage_points": 7.184132747736283,
+                "fitted_probability": 0.7254672278338583,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.7993628857974475,
+                "error_percentage_points": -4.267179668795862,
+                "fitted_probability": 0.7566910891094889,
+                "threshold": 45
+              },
+              {
+                "empirical_probability": 0.9918282420243739,
+                "error_percentage_points": -20.641410502337997,
+                "fitted_probability": 0.7854141370009939,
+                "threshold": 50
+              },
+              {
+                "empirical_probability": 0.9981980795395154,
+                "error_percentage_points": -20.73447442237123,
+                "fitted_probability": 0.7908533353158032,
+                "threshold": 51
+              },
+              {
+                "empirical_probability": 0.9988411767138913,
+                "error_percentage_points": -20.265073651020383,
+                "fitted_probability": 0.7961904402036875,
+                "threshold": 52
+              }
+            ],
+            "fit_thresholds": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -0.3312784737075956,
+            "max_absolute_error_at_threshold": 51,
+            "max_absolute_error_percentage_points": 20.73447442237123,
+            "odds_multiplier_per_card": 1.0331119865048315,
+            "optimizer": {
+              "evaluations": 13,
+              "optimality": 6.570958966306634e-06,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.032575593269250955,
+              "ceiling": 1.0,
+              "floor": 0.0,
+              "m": 10.169530021124709
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5,
+            "rescaled_odds_multiplier_per_card": 1.0331119865048315,
+            "rmse_percentage_points": 8.991651761562402,
+            "threshold_for_probability_50_percent": 10.169530021124709
+          },
+          "selected_model": "baseline_adjusted",
+          "selection": {
+            "candidate_models": [
+              "ordinary",
+              "baseline_adjusted"
+            ],
+            "direction": "minimize",
+            "estimated_parameters_per_model": 2,
+            "interpretation": "Descriptive selection on the displayed thresholds, not an out-of-sample comparison",
+            "metric": "rmse_percentage_points"
+          }
+        }
+      },
+      "label": "Draw one / four passes / foundation return",
+      "method": {
+        "baseline_adjusted": "Two fitted parameters; lower asymptote fixed at wins/sample_size and ceiling fixed at 1",
+        "bounds": {
+          "b": [
+            1e-06,
+            10.0
+          ],
+          "m": [
+            -200.0,
+            250.0
+          ]
+        },
+        "dependence": "Thresholds share the same attempts; no independent-trial coefficient errors, p-values, or fit confidence intervals are reported",
+        "floor_at_start": "The baseline is a lower asymptote; the adjusted model is not constrained to equal it at the first observed threshold",
+        "floor_midpoint": "m is the halfway point between the fixed asymptotes; for a nonzero floor it is not the 50% probability threshold",
+        "floor_odds": "exp(b) multiplies odds of the rescaled quantity (p-floor)/(1-floor), not the actual winning odds when floor is nonzero",
+        "foundation_domain": "All integer thresholds 0 through 51; 52 excluded because it is already a win",
+        "interpretation": "Descriptive smoothing of one frozen policy's conditional outcomes; no policy training, causal effect, or optimal-play estimate",
+        "objective": "Unweighted nonlinear least squares on empirical threshold probabilities",
+        "observed_domain": "All integer thresholds 7 through 52",
+        "ordinary": "Two fitted parameters, positive slope b and midpoint m; floor 0 and ceiling 1 fixed"
+      },
+      "policy": "full",
+      "sample_size": 2500000,
+      "wins": 1424794
+    },
+    "draw1_unlimited_rollback": {
+      "baseline_probability": 0.592136,
+      "config": {
+        "allow_foundation_to_tableau": true,
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "fits": {
+        "foundation": {
+          "baseline_adjusted": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.592136,
+                "error_percentage_points": 1.5120817420495425,
+                "fitted_probability": 0.6072568174204954,
+                "threshold": 0
+              },
+              {
+                "empirical_probability": 0.7442084471383965,
+                "error_percentage_points": -1.2184305862449563,
+                "fitted_probability": 0.732024141275947,
+                "threshold": 10
+              },
+              {
+                "empirical_probability": 0.9381448264323702,
+                "error_percentage_points": 1.1363773907300145,
+                "fitted_probability": 0.9495086003396703,
+                "threshold": 20
+              },
+              {
+                "empirical_probability": 0.9916904707036169,
+                "error_percentage_points": 0.41033199652987795,
+                "fitted_probability": 0.9957937906689157,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.9995982267959094,
+                "error_percentage_points": 0.008855956526909736,
+                "fitted_probability": 0.9996867863611785,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.9999979734426413,
+                "error_percentage_points": -0.0015785531851109091,
+                "fitted_probability": 0.9999821879107902,
+                "threshold": 51
+              }
+            ],
+            "fit_thresholds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -3.257083487324886,
+            "max_absolute_error_at_threshold": 3,
+            "max_absolute_error_percentage_points": 2.1090534686098894,
+            "odds_multiplier_per_card": null,
+            "optimizer": {
+              "evaluations": 11,
+              "optimality": 1.025130184863708e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.26070297026191525,
+              "ceiling": 1.0,
+              "floor": 0.592136,
+              "m": 12.493465203149228
+            },
+            "probability_50_percent_is_extrapolated": null,
+            "probability_50_percent_note": "No finite 50% crossing: the fixed floor is already at or above 50%",
+            "probability_at_core_midpoint": 0.796068,
+            "rescaled_odds_multiplier_per_card": 1.297842110473731,
+            "rmse_percentage_points": 0.8882862442422247,
+            "threshold_for_probability_50_percent": null
+          },
+          "ordinary": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.592136,
+                "error_percentage_points": -7.889031422223347,
+                "fitted_probability": 0.5132456857777665,
+                "threshold": 0
+              },
+              {
+                "empirical_probability": 0.7442084471383965,
+                "error_percentage_points": 3.1690706599083684,
+                "fitted_probability": 0.7758991537374802,
+                "threshold": 10
+              },
+              {
+                "empirical_probability": 0.9381448264323702,
+                "error_percentage_points": -1.8994535886880493,
+                "fitted_probability": 0.9191502905454897,
+                "threshold": 20
+              },
+              {
+                "empirical_probability": 0.9916904707036169,
+                "error_percentage_points": -1.7779908874085537,
+                "fitted_probability": 0.9739105618295314,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.9995982267959094,
+                "error_percentage_points": -0.7690501926169602,
+                "fitted_probability": 0.9919077248697398,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.9999979734426413,
+                "error_percentage_points": -0.21991831963470432,
+                "fitted_probability": 0.9977987902462943,
+                "threshold": 51
+              }
+            ],
+            "fit_thresholds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": 0.05299514263458436,
+            "max_absolute_error_at_threshold": 0,
+            "max_absolute_error_percentage_points": 7.889031422223347,
+            "odds_multiplier_per_card": 1.1262495445563037,
+            "optimizer": {
+              "evaluations": 14,
+              "optimality": 1.437417568096184e-07,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.11889312555080944,
+              "ceiling": 1.0,
+              "floor": 0.0,
+              "m": -0.44573765210619076
+            },
+            "probability_50_percent_is_extrapolated": true,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5,
+            "rescaled_odds_multiplier_per_card": 1.1262495445563037,
+            "rmse_percentage_points": 2.2326452830223826,
+            "threshold_for_probability_50_percent": -0.44573765210619076
+          },
+          "selected_model": "baseline_adjusted",
+          "selection": {
+            "candidate_models": [
+              "ordinary",
+              "baseline_adjusted"
+            ],
+            "direction": "minimize",
+            "estimated_parameters_per_model": 2,
+            "interpretation": "Descriptive selection on the displayed thresholds, not an out-of-sample comparison",
+            "metric": "rmse_percentage_points"
+          }
+        },
+        "observed": {
+          "baseline_adjusted": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.592136,
+                "error_percentage_points": 4.1985900078866933e-05,
+                "fitted_probability": 0.5921364198590008,
+                "threshold": 7
+              },
+              {
+                "empirical_probability": 0.592136,
+                "error_percentage_points": 0.22256456028451055,
+                "fitted_probability": 0.5943616456028451,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.6800026826375472,
+                "error_percentage_points": -1.1897964443603914,
+                "fitted_probability": 0.6681047181939432,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.8178014370111583,
+                "error_percentage_points": 1.7631128763961557,
+                "fitted_probability": 0.8354325657751198,
+                "threshold": 45
+              },
+              {
+                "empirical_probability": 0.996839800866378,
+                "error_percentage_points": -3.5504161019945912,
+                "fitted_probability": 0.9613356398464321,
+                "threshold": 50
+              },
+              {
+                "empirical_probability": 0.9999506894359884,
+                "error_percentage_points": -2.7384896229664335,
+                "fitted_probability": 0.9725657932063241,
+                "threshold": 51
+              },
+              {
+                "empirical_probability": 0.9999614968147058,
+                "error_percentage_points": -1.925690236699007,
+                "fitted_probability": 0.9807045944477157,
+                "threshold": 52
+              }
+            ],
+            "fit_thresholds": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -16.39816636105165,
+            "max_absolute_error_at_threshold": 50,
+            "max_absolute_error_percentage_points": 3.5504161019945912,
+            "odds_multiplier_per_card": null,
+            "optimizer": {
+              "evaluations": 12,
+              "optimality": 1.2969739470429135e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.3730917127744889,
+              "ceiling": 1.0,
+              "floor": 0.592136,
+              "m": 43.95210560724338
+            },
+            "probability_50_percent_is_extrapolated": null,
+            "probability_50_percent_note": "No finite 50% crossing: the fixed floor is already at or above 50%",
+            "probability_at_core_midpoint": 0.796068,
+            "rescaled_odds_multiplier_per_card": 1.4522175206234698,
+            "rmse_percentage_points": 0.9917148013960859,
+            "threshold_for_probability_50_percent": null
+          },
+          "ordinary": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.592136,
+                "error_percentage_points": -9.236792138172556,
+                "fitted_probability": 0.49976807861827444,
+                "threshold": 7
+              },
+              {
+                "empirical_probability": 0.592136,
+                "error_percentage_points": 8.532109750432337,
+                "fitted_probability": 0.6774570975043234,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.6800026826375472,
+                "error_percentage_points": 6.367460853920748,
+                "fitted_probability": 0.7436772911767546,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.8178014370111583,
+                "error_percentage_points": -4.456097812527426,
+                "fitted_probability": 0.773240458885884,
+                "threshold": 45
+              },
+              {
+                "empirical_probability": 0.996839800866378,
+                "error_percentage_points": -19.653030195945288,
+                "fitted_probability": 0.8003094989069252,
+                "threshold": 50
+              },
+              {
+                "empirical_probability": 0.9999506894359884,
+                "error_percentage_points": -19.452828359597085,
+                "fitted_probability": 0.8054224058400176,
+                "threshold": 51
+              },
+              {
+                "empirical_probability": 0.9999614968147058,
+                "error_percentage_points": -18.95260874377087,
+                "fitted_probability": 0.8104354093769971,
+                "threshold": 52
+              }
+            ],
+            "fit_thresholds": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -0.22706961049347427,
+            "max_absolute_error_at_threshold": 50,
+            "max_absolute_error_percentage_points": 19.653030195945288,
+            "odds_multiplier_per_card": 1.0328334929262555,
+            "optimizer": {
+              "evaluations": 13,
+              "optimality": 9.183297992964014e-06,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.03230598927143447,
+              "ceiling": 1.0,
+              "floor": 0.0,
+              "m": 7.028715591577727
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5,
+            "rescaled_odds_multiplier_per_card": 1.0328334929262555,
+            "rmse_percentage_points": 8.577804445181647,
+            "threshold_for_probability_50_percent": 7.028715591577727
+          },
+          "selected_model": "baseline_adjusted",
+          "selection": {
+            "candidate_models": [
+              "ordinary",
+              "baseline_adjusted"
+            ],
+            "direction": "minimize",
+            "estimated_parameters_per_model": 2,
+            "interpretation": "Descriptive selection on the displayed thresholds, not an out-of-sample comparison",
+            "metric": "rmse_percentage_points"
+          }
+        }
+      },
+      "label": "Draw one / unlimited / foundation return",
+      "method": {
+        "baseline_adjusted": "Two fitted parameters; lower asymptote fixed at wins/sample_size and ceiling fixed at 1",
+        "bounds": {
+          "b": [
+            1e-06,
+            10.0
+          ],
+          "m": [
+            -200.0,
+            250.0
+          ]
+        },
+        "dependence": "Thresholds share the same attempts; no independent-trial coefficient errors, p-values, or fit confidence intervals are reported",
+        "floor_at_start": "The baseline is a lower asymptote; the adjusted model is not constrained to equal it at the first observed threshold",
+        "floor_midpoint": "m is the halfway point between the fixed asymptotes; for a nonzero floor it is not the 50% probability threshold",
+        "floor_odds": "exp(b) multiplies odds of the rescaled quantity (p-floor)/(1-floor), not the actual winning odds when floor is nonzero",
+        "foundation_domain": "All integer thresholds 0 through 51; 52 excluded because it is already a win",
+        "interpretation": "Descriptive smoothing of one frozen policy's conditional outcomes; no policy training, causal effect, or optimal-play estimate",
+        "objective": "Unweighted nonlinear least squares on empirical threshold probabilities",
+        "observed_domain": "All integer thresholds 7 through 52",
+        "ordinary": "Two fitted parameters, positive slope b and midpoint m; floor 0 and ceiling 1 fixed"
+      },
+      "policy": "full",
+      "sample_size": 2500000,
+      "wins": 1480340
+    },
+    "draw3_limited_rollback": {
+      "baseline_probability": 0.1343304,
+      "config": {
+        "allow_foundation_to_tableau": true,
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 3,
+        "k": 2,
+        "max_recycles": 3,
+        "n": 13,
+        "t": 7
+      },
+      "fits": {
+        "foundation": {
+          "baseline_adjusted": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.1343304,
+                "error_percentage_points": 3.15156233967582,
+                "fitted_probability": 0.1658460233967582,
+                "threshold": 0
+              },
+              {
+                "empirical_probability": 0.4142788060614733,
+                "error_percentage_points": -1.6362966172194404,
+                "fitted_probability": 0.3979158398892789,
+                "threshold": 10
+              },
+              {
+                "empirical_probability": 0.8418337419345135,
+                "error_percentage_points": 1.5617859518492039,
+                "fitted_probability": 0.8574516014530056,
+                "threshold": 20
+              },
+              {
+                "empirical_probability": 0.9787649513861363,
+                "error_percentage_points": 0.6754246796426999,
+                "fitted_probability": 0.9855191981825633,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.9991431478605474,
+                "error_percentage_points": -0.04122517654369107,
+                "fitted_probability": 0.9987308960951105,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 1.0,
+                "error_percentage_points": -0.008584367064456977,
+                "fitted_probability": 0.9999141563293554,
+                "threshold": 51
+              }
+            ],
+            "fit_thresholds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -3.2759346058190952,
+            "max_absolute_error_at_threshold": 2,
+            "max_absolute_error_percentage_points": 3.5942531518942444,
+            "odds_multiplier_per_card": null,
+            "optimizer": {
+              "evaluations": 10,
+              "optimality": 3.085722307398419e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.2449914934911047,
+              "ceiling": 1.0,
+              "floor": 0.1343304,
+              "m": 13.371625925199888
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5671652,
+            "rescaled_odds_multiplier_per_card": 1.2776104451540455,
+            "rmse_percentage_points": 1.4819536533553936,
+            "threshold_for_probability_50_percent": 12.094528910479426
+          },
+          "ordinary": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.1343304,
+                "error_percentage_points": -4.208914901145906,
+                "fitted_probability": 0.09224125098854093,
+                "threshold": 0
+              },
+              {
+                "empirical_probability": 0.4142788060614733,
+                "error_percentage_points": 0.8016067762126766,
+                "fitted_probability": 0.4222948738236001,
+                "threshold": 10
+              },
+              {
+                "empirical_probability": 0.8418337419345135,
+                "error_percentage_points": -0.1615646834424722,
+                "fitted_probability": 0.8402180951000888,
+                "threshold": 20
+              },
+              {
+                "empirical_probability": 0.9787649513861363,
+                "error_percentage_points": -0.45192204178839956,
+                "fitted_probability": 0.9742457309682523,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.9991431478605474,
+                "error_percentage_points": -0.2804427308016222,
+                "fitted_probability": 0.9963387205525311,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 1.0,
+                "error_percentage_points": -0.041917314796913185,
+                "fitted_probability": 0.9995808268520309,
+                "threshold": 51
+              }
+            ],
+            "fit_thresholds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -2.286571210186445,
+            "max_absolute_error_at_threshold": 0,
+            "max_absolute_error_percentage_points": 4.208914901145906,
+            "odds_multiplier_per_card": 1.2181351767919368,
+            "optimizer": {
+              "evaluations": 11,
+              "optimality": 6.60020667714072e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.19732114571739062,
+              "ceiling": 1.0,
+              "floor": 0.0,
+              "m": 11.588069803027306
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5,
+            "rescaled_odds_multiplier_per_card": 1.2181351767919368,
+            "rmse_percentage_points": 0.8779946632318373,
+            "threshold_for_probability_50_percent": 11.588069803027306
+          },
+          "selected_model": "ordinary",
+          "selection": {
+            "candidate_models": [
+              "ordinary",
+              "baseline_adjusted"
+            ],
+            "direction": "minimize",
+            "estimated_parameters_per_model": 2,
+            "interpretation": "Descriptive selection on the displayed thresholds, not an out-of-sample comparison",
+            "metric": "rmse_percentage_points"
+          }
+        },
+        "observed": {
+          "baseline_adjusted": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.1343304,
+                "error_percentage_points": 0.002002190308125762,
+                "fitted_probability": 0.13435042190308125,
+                "threshold": 7
+              },
+              {
+                "empirical_probability": 0.16915698043411245,
+                "error_percentage_points": -2.186072057634525,
+                "fitted_probability": 0.1472962598577672,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.3237641659958255,
+                "error_percentage_points": -1.3343553058922042,
+                "fitted_probability": 0.3104206129369035,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.5301522451582756,
+                "error_percentage_points": 4.684053937019728,
+                "fitted_probability": 0.5769927845284729,
+                "threshold": 45
+              },
+              {
+                "empirical_probability": 0.8928669231444136,
+                "error_percentage_points": -5.655802433448375,
+                "fitted_probability": 0.8363088988099299,
+                "threshold": 50
+              },
+              {
+                "empirical_probability": 0.9484065010802186,
+                "error_percentage_points": -7.787977419959957,
+                "fitted_probability": 0.870526726880619,
+                "threshold": 51
+              },
+              {
+                "empirical_probability": 0.987767107372384,
+                "error_percentage_points": -8.914244240238789,
+                "fitted_probability": 0.8986246649699962,
+                "threshold": 52
+              }
+            ],
+            "fit_thresholds": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -12.649113563282523,
+            "max_absolute_error_at_threshold": 52,
+            "max_absolute_error_percentage_points": 8.914244240238789,
+            "odds_multiplier_per_card": null,
+            "optimizer": {
+              "evaluations": 12,
+              "optimality": 2.2353524917170276e-07,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.28210070431879875,
+              "ceiling": 1.0,
+              "floor": 0.1343304,
+              "m": 44.83900029185289
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5671652,
+            "rescaled_odds_multiplier_per_card": 1.3259122383524913,
+            "rmse_percentage_points": 2.8033512819874598,
+            "threshold_for_probability_50_percent": 43.729900242900804
+          },
+          "ordinary": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.1343304,
+                "error_percentage_points": -12.596210210133174,
+                "fitted_probability": 0.008368297898668255,
+                "threshold": 7
+              },
+              {
+                "empirical_probability": 0.16915698043411245,
+                "error_percentage_points": -1.2396454330743683,
+                "fitted_probability": 0.15676052610336877,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.3237641659958255,
+                "error_percentage_points": 9.252559403184895,
+                "fitted_probability": 0.4162897600276745,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.5301522451582756,
+                "error_percentage_points": 5.263627139221594,
+                "fitted_probability": 0.5827885165504916,
+                "threshold": 45
+              },
+              {
+                "empirical_probability": 0.8928669231444136,
+                "error_percentage_points": -16.05351530208976,
+                "fitted_probability": 0.732331770123516,
+                "threshold": 50
+              },
+              {
+                "empirical_probability": 0.9484065010802186,
+                "error_percentage_points": -19.055500948702342,
+                "fitted_probability": 0.7578514915931952,
+                "threshold": 51
+              },
+              {
+                "empirical_probability": 0.987767107372384,
+                "error_percentage_points": -20.610357359014497,
+                "fitted_probability": 0.7816635337822391,
+                "threshold": 52
+              }
+            ],
+            "fit_thresholds": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -5.716057229763336,
+            "max_absolute_error_at_threshold": 52,
+            "max_absolute_error_percentage_points": 20.610357359014497,
+            "odds_multiplier_per_card": 1.1439084371182433,
+            "optimizer": {
+              "evaluations": 26,
+              "optimality": 5.658106909440204e-07,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.1344508522703828,
+              "ceiling": 1.0,
+              "floor": 0.0,
+              "m": 42.514101868750174
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5,
+            "rescaled_odds_multiplier_per_card": 1.1439084371182433,
+            "rmse_percentage_points": 9.347113890614457,
+            "threshold_for_probability_50_percent": 42.514101868750174
+          },
+          "selected_model": "baseline_adjusted",
+          "selection": {
+            "candidate_models": [
+              "ordinary",
+              "baseline_adjusted"
+            ],
+            "direction": "minimize",
+            "estimated_parameters_per_model": 2,
+            "interpretation": "Descriptive selection on the displayed thresholds, not an out-of-sample comparison",
+            "metric": "rmse_percentage_points"
+          }
+        }
+      },
+      "label": "Draw three / four passes / foundation return",
+      "method": {
+        "baseline_adjusted": "Two fitted parameters; lower asymptote fixed at wins/sample_size and ceiling fixed at 1",
+        "bounds": {
+          "b": [
+            1e-06,
+            10.0
+          ],
+          "m": [
+            -200.0,
+            250.0
+          ]
+        },
+        "dependence": "Thresholds share the same attempts; no independent-trial coefficient errors, p-values, or fit confidence intervals are reported",
+        "floor_at_start": "The baseline is a lower asymptote; the adjusted model is not constrained to equal it at the first observed threshold",
+        "floor_midpoint": "m is the halfway point between the fixed asymptotes; for a nonzero floor it is not the 50% probability threshold",
+        "floor_odds": "exp(b) multiplies odds of the rescaled quantity (p-floor)/(1-floor), not the actual winning odds when floor is nonzero",
+        "foundation_domain": "All integer thresholds 0 through 51; 52 excluded because it is already a win",
+        "interpretation": "Descriptive smoothing of one frozen policy's conditional outcomes; no policy training, causal effect, or optimal-play estimate",
+        "objective": "Unweighted nonlinear least squares on empirical threshold probabilities",
+        "observed_domain": "All integer thresholds 7 through 52",
+        "ordinary": "Two fitted parameters, positive slope b and midpoint m; floor 0 and ceiling 1 fixed"
+      },
+      "policy": "full",
+      "sample_size": 2500000,
+      "wins": 335826
+    },
+    "draw3_unlimited_rollback": {
+      "baseline_probability": 0.1955116,
+      "config": {
+        "allow_foundation_to_tableau": true,
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 3,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "fits": {
+        "foundation": {
+          "baseline_adjusted": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.1955116,
+                "error_percentage_points": 3.595192131930319,
+                "fitted_probability": 0.2314635213193032,
+                "threshold": 0
+              },
+              {
+                "empirical_probability": 0.48648134859060654,
+                "error_percentage_points": -1.9536513044892234,
+                "fitted_probability": 0.4669448355457143,
+                "threshold": 10
+              },
+              {
+                "empirical_probability": 0.8608825834632287,
+                "error_percentage_points": 1.6158379433097947,
+                "fitted_probability": 0.8770409628963266,
+                "threshold": 20
+              },
+              {
+                "empirical_probability": 0.9801809642603607,
+                "error_percentage_points": 0.6702378463902647,
+                "fitted_probability": 0.9868833427242634,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.9992047721846073,
+                "error_percentage_points": -0.0427890244812823,
+                "fitted_probability": 0.9987768819397945,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.9999979540897745,
+                "error_percentage_points": -0.008658082410006873,
+                "fitted_probability": 0.9999113732656745,
+                "threshold": 51
+              }
+            ],
+            "fit_thresholds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -3.0623055022833494,
+            "max_absolute_error_at_threshold": 1,
+            "max_absolute_error_percentage_points": 3.839901728104078,
+            "odds_multiplier_per_card": null,
+            "optimizer": {
+              "evaluations": 10,
+              "optimality": 6.688158697519512e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.2387396784976054,
+              "ceiling": 1.0,
+              "floor": 0.1955116,
+              "m": 12.826965008726292
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5977558000000001,
+            "rescaled_odds_multiplier_per_card": 1.2696479768909488,
+            "rmse_percentage_points": 1.5081221748017128,
+            "threshold_for_probability_50_percent": 10.749492548525454
+          },
+          "ordinary": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.1955116,
+                "error_percentage_points": -5.198632660523911,
+                "fitted_probability": 0.1435252733947609,
+                "threshold": 0
+              },
+              {
+                "empirical_probability": 0.48648134859060654,
+                "error_percentage_points": 1.2570707144168913,
+                "fitted_probability": 0.49905205573477546,
+                "threshold": 10
+              },
+              {
+                "empirical_probability": 0.8608825834632287,
+                "error_percentage_points": -0.534259464163267,
+                "fitted_probability": 0.855539988821596,
+                "threshold": 20
+              },
+              {
+                "empirical_probability": 0.9801809642603607,
+                "error_percentage_points": -0.7799743201992282,
+                "fitted_probability": 0.9723812210583684,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.9992047721846073,
+                "error_percentage_points": -0.3959859083627504,
+                "fitted_probability": 0.9952449131009798,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.9999979540897745,
+                "error_percentage_points": -0.06699756039907356,
+                "fitted_probability": 0.9993279784857838,
+                "threshold": 51
+              }
+            ],
+            "fit_thresholds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -1.7863136686607715,
+            "max_absolute_error_at_threshold": 0,
+            "max_absolute_error_percentage_points": 5.198632660523911,
+            "odds_multiplier_per_card": 1.1951266806842062,
+            "optimizer": {
+              "evaluations": 9,
+              "optimality": 1.3486609283860017e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.1782521887056817,
+              "ceiling": 1.0,
+              "floor": 0.0,
+              "m": 10.021272005867008
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5,
+            "rescaled_odds_multiplier_per_card": 1.1951266806842062,
+            "rmse_percentage_points": 1.1421883822786214,
+            "threshold_for_probability_50_percent": 10.021272005867008
+          },
+          "selected_model": "ordinary",
+          "selection": {
+            "candidate_models": [
+              "ordinary",
+              "baseline_adjusted"
+            ],
+            "direction": "minimize",
+            "estimated_parameters_per_model": 2,
+            "interpretation": "Descriptive selection on the displayed thresholds, not an out-of-sample comparison",
+            "metric": "rmse_percentage_points"
+          }
+        },
+        "observed": {
+          "baseline_adjusted": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.1955116,
+                "error_percentage_points": 0.00603734329451544,
+                "fitted_probability": 0.19557197343294516,
+                "threshold": 7
+              },
+              {
+                "empirical_probability": 0.23976267968870718,
+                "error_percentage_points": -2.2791824204809243,
+                "fitted_probability": 0.21697085548389794,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.4075899375663467,
+                "error_percentage_points": -0.06883640042298356,
+                "fitted_probability": 0.40690157356211687,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.6053410515156469,
+                "error_percentage_points": 4.263764557770699,
+                "fitted_probability": 0.6479786970933539,
+                "threshold": 45
+              },
+              {
+                "empirical_probability": 0.9159511271855031,
+                "error_percentage_points": -5.870970304775602,
+                "fitted_probability": 0.8572414241377471,
+                "threshold": 50
+              },
+              {
+                "empirical_probability": 0.9556226379680807,
+                "error_percentage_points": -7.06994877009155,
+                "fitted_probability": 0.8849231502671652,
+                "threshold": 51
+              },
+              {
+                "empirical_probability": 0.9857694595984551,
+                "error_percentage_points": -7.778583773055592,
+                "fitted_probability": 0.9079836218678992,
+                "threshold": 52
+              }
+            ],
+            "fit_thresholds": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -11.293088327513674,
+            "max_absolute_error_at_threshold": 52,
+            "max_absolute_error_percentage_points": 7.778583773055592,
+            "odds_multiplier_per_card": null,
+            "optimizer": {
+              "evaluations": 12,
+              "optimality": 4.604147360688143e-08,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.2565358151336896,
+              "ceiling": 1.0,
+              "floor": 0.1955116,
+              "m": 44.021488078101136
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5977558000000001,
+            "rescaled_odds_multiplier_per_card": 1.2924450540631622,
+            "rmse_percentage_points": 2.56732440957363,
+            "threshold_for_probability_50_percent": 42.088131883850025
+          },
+          "ordinary": {
+            "comparisons": [
+              {
+                "empirical_probability": 0.1955116,
+                "error_percentage_points": -14.324331886771487,
+                "fitted_probability": 0.05226828113228512,
+                "threshold": 7
+              },
+              {
+                "empirical_probability": 0.23976267968870718,
+                "error_percentage_points": 5.813666940833972,
+                "fitted_probability": 0.2978993490970469,
+                "threshold": 30
+              },
+              {
+                "empirical_probability": 0.4075899375663467,
+                "error_percentage_points": 9.98575702264129,
+                "fitted_probability": 0.5074475077927596,
+                "threshold": 40
+              },
+              {
+                "empirical_probability": 0.6053410515156469,
+                "error_percentage_points": 1.0835037689177929,
+                "fitted_probability": 0.6161760892048248,
+                "threshold": 45
+              },
+              {
+                "empirical_probability": 0.9159511271855031,
+                "error_percentage_points": -20.15399531910862,
+                "fitted_probability": 0.7144111739944169,
+                "threshold": 50
+              },
+              {
+                "empirical_probability": 0.9556226379680807,
+                "error_percentage_points": -22.34611443539205,
+                "fitted_probability": 0.7321614936141602,
+                "threshold": 51
+              },
+              {
+                "empirical_probability": 0.9857694595984551,
+                "error_percentage_points": -23.65735802858069,
+                "fitted_probability": 0.7491958793126482,
+                "threshold": 52
+              }
+            ],
+            "fit_thresholds": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "formula": "p(k) = floor + (1 - floor) / (1 + exp(-b * (k - m)))",
+            "intercept_of_logistic_core": -3.518661089083159,
+            "max_absolute_error_at_threshold": 52,
+            "max_absolute_error_percentage_points": 23.65735802858069,
+            "odds_multiplier_per_card": 1.0927651656498778,
+            "optimizer": {
+              "evaluations": 19,
+              "optimality": 5.119423515886635e-07,
+              "status": 2,
+              "success": true
+            },
+            "parameters": {
+              "b": 0.08871133309086014,
+              "ceiling": 1.0,
+              "floor": 0.0,
+              "m": 39.66416653303211
+            },
+            "probability_50_percent_is_extrapolated": false,
+            "probability_50_percent_note": "Finite model crossing; check whether it lies inside the fitted threshold domain",
+            "probability_at_core_midpoint": 0.5,
+            "rescaled_odds_multiplier_per_card": 1.0927651656498778,
+            "rmse_percentage_points": 10.113814648492733,
+            "threshold_for_probability_50_percent": 39.66416653303211
+          },
+          "selected_model": "baseline_adjusted",
+          "selection": {
+            "candidate_models": [
+              "ordinary",
+              "baseline_adjusted"
+            ],
+            "direction": "minimize",
+            "estimated_parameters_per_model": 2,
+            "interpretation": "Descriptive selection on the displayed thresholds, not an out-of-sample comparison",
+            "metric": "rmse_percentage_points"
+          }
+        }
+      },
+      "label": "Draw three / unlimited / foundation return",
+      "method": {
+        "baseline_adjusted": "Two fitted parameters; lower asymptote fixed at wins/sample_size and ceiling fixed at 1",
+        "bounds": {
+          "b": [
+            1e-06,
+            10.0
+          ],
+          "m": [
+            -200.0,
+            250.0
+          ]
+        },
+        "dependence": "Thresholds share the same attempts; no independent-trial coefficient errors, p-values, or fit confidence intervals are reported",
+        "floor_at_start": "The baseline is a lower asymptote; the adjusted model is not constrained to equal it at the first observed threshold",
+        "floor_midpoint": "m is the halfway point between the fixed asymptotes; for a nonzero floor it is not the 50% probability threshold",
+        "floor_odds": "exp(b) multiplies odds of the rescaled quantity (p-floor)/(1-floor), not the actual winning odds when floor is nonzero",
+        "foundation_domain": "All integer thresholds 0 through 51; 52 excluded because it is already a win",
+        "interpretation": "Descriptive smoothing of one frozen policy's conditional outcomes; no policy training, causal effect, or optimal-play estimate",
+        "objective": "Unweighted nonlinear least squares on empirical threshold probabilities",
+        "observed_domain": "All integer thresholds 7 through 52",
+        "ordinary": "Two fitted parameters, positive slope b and midpoint m; floor 0 and ceiling 1 fixed"
+      },
+      "policy": "full",
+      "sample_size": 2500000,
+      "wins": 488779
+    }
+  }
+}

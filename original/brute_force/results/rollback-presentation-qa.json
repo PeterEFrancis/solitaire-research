@@ -1,0 +1,347 @@
+{
+  "checked_at_utc": "2026-12-10T19:56:57.668366+00:00",
+  "commands_completed": [
+    "new empirical progress regeneration",
+    "guide regeneration with old and new numerical reconstruction",
+    "Pages regeneration",
+    "renderer tests",
+    "Pages --check",
+    "new empirical progress --check",
+    "new cycle progress --check",
+    "new archived logistic --check",
+    "promotion-only clarification: full guide regeneration, Pages regeneration/check and five renderer tests"
+  ],
+  "figures_visually_checked": [
+    {
+      "files": {
+        ".png": {
+          "bytes": 225242,
+          "sha256": "51b2705cc01e6171f5855ec39cd7968f2832ac819d54c12185dd16291aab9c37"
+        },
+        ".svg": {
+          "bytes": 139915,
+          "sha256": "c5868067c5ae113a5a93a3a1cc18e0a285caad3d9b909bb34868dc110be4738a"
+        }
+      },
+      "stem": "draw1_limited_rollback-progress",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    },
+    {
+      "files": {
+        ".png": {
+          "bytes": 256362,
+          "sha256": "42ec824b6ab5801290ba84dbbafe1f1530ae5548d9befe9c17c1b3d9863232df"
+        },
+        ".svg": {
+          "bytes": 135386,
+          "sha256": "39504ee0e5e55d5c061eeb9196f95da5080d1d4dc62f360ae0b0bcaebb27bc1b"
+        }
+      },
+      "stem": "draw1_limited_rollback-progress-logistic",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    },
+    {
+      "files": {
+        ".png": {
+          "bytes": 226290,
+          "sha256": "4f046bdd5ef459d447624f5a753a00da1b1db3d32625f660bf6e99cf2ca10190"
+        },
+        ".svg": {
+          "bytes": 140599,
+          "sha256": "3ab77ae2b3f4138d328e4b8b24ed03d74c2c4870f68774e8dfacbc40f6bea1de"
+        }
+      },
+      "stem": "draw1_unlimited_rollback-progress",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    },
+    {
+      "files": {
+        ".png": {
+          "bytes": 254711,
+          "sha256": "2e5d4c36175cc2988a962c1f8f47ba942f9d94533ff392d2ef758eef8195b941"
+        },
+        ".svg": {
+          "bytes": 135816,
+          "sha256": "d7b88f9e51643812cbdd74498097f06ff36147e14878b03515b74e7a61a6e945"
+        }
+      },
+      "stem": "draw1_unlimited_rollback-progress-logistic",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    },
+    {
+      "files": {
+        ".png": {
+          "bytes": 236743,
+          "sha256": "615e8030ce525aa0c2b72736ee52d92abe7944b5e9afc1b586ddde578b060da5"
+        },
+        ".svg": {
+          "bytes": 140565,
+          "sha256": "6f4c41136f83946eb248911b4c72cce666a037ce9c4fbaa8f15ae5906d3bea1d"
+        }
+      },
+      "stem": "draw3_limited_rollback-progress",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    },
+    {
+      "files": {
+        ".png": {
+          "bytes": 267618,
+          "sha256": "688d9ea860a50d5d0c69034c646963396bc4ee2ee939544857c458dfbf65260d"
+        },
+        ".svg": {
+          "bytes": 135980,
+          "sha256": "07e5a9a3e89cf5005c050dbb262628921ac5be53505ef33cb280d99ea63c624f"
+        }
+      },
+      "stem": "draw3_limited_rollback-progress-logistic",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    },
+    {
+      "files": {
+        ".png": {
+          "bytes": 236194,
+          "sha256": "b237ba1981e6d022385ed0192813140adb2953fbc36aa314533d8fe42742fbf3"
+        },
+        ".svg": {
+          "bytes": 140207,
+          "sha256": "e66063ec5429d132ad447322d44f15fdc1afd93d835e18c6608935ef2a492997"
+        }
+      },
+      "stem": "draw3_unlimited_rollback-progress",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    },
+    {
+      "files": {
+        ".png": {
+          "bytes": 268537,
+          "sha256": "1dda23c59754aaa6c611a7474effb9e72f5e6fa2228b981a864b964a30c988a6"
+        },
+        ".svg": {
+          "bytes": 136279,
+          "sha256": "e2b6b1f490fa2eb1a3d7362f2bebef27082af42d483601f736370b52490f2fb5"
+        }
+      },
+      "stem": "draw3_unlimited_rollback-progress-logistic",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    },
+    {
+      "files": {
+        ".png": {
+          "bytes": 247923,
+          "sha256": "fc4de0aa47018ec5eae78de43c741d79838de1c8d4e3a3408ef8ec81f2be5687"
+        },
+        ".svg": {
+          "bytes": 413835,
+          "sha256": "56478aaa9d1e344edb89b546a5787413b167e0e07a8fe6d9515c8fa1383f8c13"
+        }
+      },
+      "stem": "rollback-unlimited-cycle-progress",
+      "visual_inspection": "passed; readable labels, limits and caveats; no clipping or overlaps"
+    }
+  ],
+  "frozen_numeric_sources_unchanged": 11,
+  "guide_pages_synchronized": true,
+  "guide_sha256": "458cd202ece6254f8f64a84077f22d2b4737a6503ef9a383c819b5445e07a16a",
+  "limitations": [
+    "Link checks establish local targets and in-document anchors; external websites were not re-fetched.",
+    "Visual QA inspected all nine PNGs; their matching SVG files were checked for presence, labels and hashes."
+  ],
+  "links_checked": {
+    "external_links": 18,
+    "internal_anchors": 19,
+    "local_files": 55
+  },
+  "numeric_table_rows_checked": {
+    "actual_return_usage": 4,
+    "all_52_observed": 4,
+    "baselines": 4,
+    "confirmation": 16,
+    "cutoffs": 4,
+    "eight_coefficients": 4,
+    "headline_and_scorecard": 4,
+    "model_sizes": 4,
+    "paired_comparisons": 16,
+    "progress_milestones": 20
+  },
+  "original_figure_preservation": {
+    "evidence": "All 22 original figure mtimes predate this task (November 20, 2026). Ten original logistic figure files also match HEAD. No pre-extension hash inventory exists for the original empirical/cycle files, so a historical before/after hash comparison is not asserted. The final-QA regeneration command used only the rollback report and wrote only the four rollback-specific empirical figure pairs. All 22 original files retained their hashes during this QA.",
+    "files": [
+      {
+        "file": "original/brute_force/results/draw1_limited-progress.png",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T22:34:39+00:00",
+        "sha256": "f3907a30091435eb6addc50c324c646bb3c5af11e4f87e2fbf2327969eecd030"
+      },
+      {
+        "file": "original/brute_force/results/draw1_limited-progress.svg",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:28.532289+00:00",
+        "sha256": "7a9f0c7c16ac4fe3460f31d2850fe24d295a8a026cd509ed70de91aa4b122702"
+      },
+      {
+        "file": "original/brute_force/results/draw1_limited-progress-logistic.png",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:34:50.369766+00:00",
+        "sha256": "b15633874161d830bd20c9e5dfb7b0face7b630cb6ed2101288fe284d63f08b5"
+      },
+      {
+        "file": "original/brute_force/results/draw1_limited-progress-logistic.svg",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:37:21.738167+00:00",
+        "sha256": "e8987deeafb8773e5a4c32d4078f0000a4fac0fa94b3c4853a01ba76e9549ce6"
+      },
+      {
+        "file": "original/brute_force/results/draw1_unlimited-progress.png",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:29.809142+00:00",
+        "sha256": "4535a7947786612c6de6497430004af6c54e88a5eacb1f0e14017d56062e0b18"
+      },
+      {
+        "file": "original/brute_force/results/draw1_unlimited-progress.svg",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:30.348226+00:00",
+        "sha256": "910d5c949a52485e11a36d08861d390db63c5fd283c9523aebd1360686d3076b"
+      },
+      {
+        "file": "original/brute_force/results/draw1_unlimited-progress-logistic.png",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:34:51.905858+00:00",
+        "sha256": "e3663da04fc7883cde18a45f8f0e74405c86a1de0e4265e06362a26ccfe0cc66"
+      },
+      {
+        "file": "original/brute_force/results/draw1_unlimited-progress-logistic.svg",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:37:21.746990+00:00",
+        "sha256": "5cd579d1e65a1d43ec2beb22650841522c4445402fcceba17e0bcc88bad2a183"
+      },
+      {
+        "file": "original/brute_force/results/draw3_limited-progress.png",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:31.702871+00:00",
+        "sha256": "f56ff97a4037897863bd48d72d831d99aaf47fc37b92f9e7bbcf5ef785613d16"
+      },
+      {
+        "file": "original/brute_force/results/draw3_limited-progress.svg",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:32.242019+00:00",
+        "sha256": "1a458c34c9006dfea2c4bae6fea8b355ba78c496a7b7d3d9970831faf5383ce4"
+      },
+      {
+        "file": "original/brute_force/results/draw3_limited-progress-logistic.png",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:34:53.489713+00:00",
+        "sha256": "5bbbef03273e5119f02bc35fa4f0dfed6ddc56b0f52f86c46a2a1a5f6ca9f7b9"
+      },
+      {
+        "file": "original/brute_force/results/draw3_limited-progress-logistic.svg",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:37:21.756029+00:00",
+        "sha256": "d7b43e4308db4c4e3d3bd70617fc377fc9fbe43e0c70803f83a930ddb8802086"
+      },
+      {
+        "file": "original/brute_force/results/draw3_unlimited-progress.png",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:33.362976+00:00",
+        "sha256": "8623887d3947e63b70088d3d7a24174e3a4b1dbbfd445965a94012a1dfd1d42f"
+      },
+      {
+        "file": "original/brute_force/results/draw3_unlimited-progress.svg",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:33.846735+00:00",
+        "sha256": "01b9c5493b5e6ca74307ab044843e909538c0a50388062c7cf928ac0869edb18"
+      },
+      {
+        "file": "original/brute_force/results/draw3_unlimited-progress-logistic.png",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:34:55.152700+00:00",
+        "sha256": "21d67b4aac6265386732347ca9f858a815166b726f3bc05a7a7fd891250656ac"
+      },
+      {
+        "file": "original/brute_force/results/draw3_unlimited-progress-logistic.svg",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:37:21.762084+00:00",
+        "sha256": "611f84c49020279603f1b81487d6da77cc2fe3e3d52055d1e4409632a6d1dca0"
+      },
+      {
+        "file": "original/brute_force/results/vegas-progress.png",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:35.035566+00:00",
+        "sha256": "0fdb6ac89ccd64d79c0866fb81dda8a08efd5c21142c82190a3fe439a3444542"
+      },
+      {
+        "file": "original/brute_force/results/vegas-progress.svg",
+        "head_available": true,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:35.720202+00:00",
+        "sha256": "527bb0c336d82e6d546723165aedc87ff1c7f8c119bba8c9d03e62db1560a755"
+      },
+      {
+        "file": "original/brute_force/results/vegas-progress-logistic.png",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:34:56.918657+00:00",
+        "sha256": "09f90810e6c1efdd5c1c09b872874d312ee2ff8464835261a871b08a44a8fd2f"
+      },
+      {
+        "file": "original/brute_force/results/vegas-progress-logistic.svg",
+        "head_available": true,
+        "matches_head": true,
+        "mtime_utc": "2026-11-20T22:37:21.767940+00:00",
+        "sha256": "d7bcc371ad53eafac552ecf1be3d58d16b263e01334592a8aff60fe985c66e95"
+      },
+      {
+        "file": "original/brute_force/results/unlimited-cycle-progress.png",
+        "head_available": false,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T22:56:01+00:00",
+        "sha256": "ba1f56b34d7bee2ab8569fc1f6676a89b792dc4516ca9170676ea2a78e240782"
+      },
+      {
+        "file": "original/brute_force/results/unlimited-cycle-progress.svg",
+        "head_available": false,
+        "matches_head": false,
+        "mtime_utc": "2026-11-20T23:57:29.284899+00:00",
+        "sha256": "fce183f6b33e8d129d3945fb939705ed772565924686b031b2c45c04df8f925c"
+      }
+    ]
+  },
+  "pages_sha256": "a33efb06d982fa2d4e11b0a3b667a5d2028b9ec15d5d67cd4aaf1193a20e35e1",
+  "presentation_corrections": [
+    "Near-100% observed-card endpoint uses >99.99% and exact 1,480,340 / 1,480,397 counts, preserving the 57 observed failures.",
+    "Original-five result, scorecard, progress and computation-limit scopes and seeds are explicit; historical anchors are retained.",
+    "Shared tableau-card feature includes allowed foundation returns; the single greedy trajectory is distinguished from branch search.",
+    "Shared S/safe_foundation, foundation_lag and unsafe_foundation_distance explicitly apply only to promotions to a foundation and give zero on foundation returns."
+  ],
+  "promotion_only_followup_numeric_and_figure_hashes_unchanged": true,
+  "renderer_tests": {
+    "command": "python3 -m unittest discover -s scripts -p 'test_*.py' -v",
+    "passed": 5,
+    "tests": 5
+  },
+  "scope": "Final actual-data presentation QA of the four foundation-return variants; this does not establish exact winnability.",
+  "source_records": {
+    "rollback-large-sample-milestones.json": "bb99e357c14dd721d03e131be6f0e88bd4291ecf93beb07158d431cd499f15d7",
+    "rollback-large-sample-study.json": "a781f4cc49f73105017bab72b4a36921623005ef405e72d05d9a83188e73461e",
+    "rollback-progress-logistic.json": "867867929c684546060abd6a755f04e79e9e86bf17416598629f6bc5c8c70aa9",
+    "rollback-study.confirmation.json": "7e771517ee1799d51465a8d2daa4a13db51ef5e68b072e8d46221b00a6711fcf",
+    "rollback-study.selected-policies.json": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0"
+  },
+  "status": "passed"
+}

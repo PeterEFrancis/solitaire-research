@@ -1,0 +1,150 @@
+{
+  "artifacts": {
+    "docs/index.md": {
+      "bytes": 93118,
+      "sha256": "a33efb06d982fa2d4e11b0a3b667a5d2028b9ec15d5d67cd4aaf1193a20e35e1"
+    },
+    "original/brute_force/results/rollback-cli-integration-audit.json": {
+      "bytes": 37344,
+      "sha256": "7f4953c0a34187d3cc899b9f76c84210083ac59eba51978401d117fed492a2a7"
+    },
+    "original/brute_force/results/rollback-collection-finish-stability-audit.json": {
+      "bytes": 19017,
+      "sha256": "050f51bf5d38d67745ff142d6e44a5beea181d8a862dca9358f39452f6969015"
+    },
+    "original/brute_force/results/rollback-executed-build/manifest.json": {
+      "bytes": 5831,
+      "sha256": "1bcd3b8bc7dd6cf6f526b35fcf7f26655fe3e6492a7971a0e2e0be28a1db2335"
+    },
+    "original/brute_force/results/rollback-large-sample-independent-audit.json": {
+      "bytes": 25964,
+      "sha256": "53b9513ac8a944be7aca37e0be51301f01a3699cef1d13eccbf0b52c428c3453"
+    },
+    "original/brute_force/results/rollback-large-sample-milestones.json": {
+      "bytes": 62738,
+      "sha256": "bb99e357c14dd721d03e131be6f0e88bd4291ecf93beb07158d431cd499f15d7"
+    },
+    "original/brute_force/results/rollback-large-sample-study.json": {
+      "bytes": 1086773,
+      "sha256": "a781f4cc49f73105017bab72b4a36921623005ef405e72d05d9a83188e73461e"
+    },
+    "original/brute_force/results/rollback-large-sample.protocol.json": {
+      "bytes": 10145,
+      "sha256": "bcc77dbf1dbc3bd729fff68a36762cba2286f9e6b1f92f9b9773500c0639eb5c"
+    },
+    "original/brute_force/results/rollback-presentation-qa.json": {
+      "bytes": 14369,
+      "sha256": "660a87c2dfe887cf4d0d449a559b46d7cc50ec87832240534ae5a41a28b82239"
+    },
+    "original/brute_force/results/rollback-progress-logistic.json": {
+      "bytes": 71012,
+      "sha256": "867867929c684546060abd6a755f04e79e9e86bf17416598629f6bc5c8c70aa9"
+    },
+    "original/brute_force/results/rollback-runtime-source-snapshot/manifest.json": {
+      "bytes": 4219,
+      "sha256": "f78166dcfbdbac84c487baa0289b30dcb72c9ee3bb823982819e7e924ff111bc"
+    },
+    "original/brute_force/results/rollback-source-snapshot/manifest.json": {
+      "bytes": 1310,
+      "sha256": "ded0811a9743ed456cd3b3f30a22319538bfecfc2b542c3101497e7337a7effa"
+    },
+    "original/brute_force/results/rollback-study.confirmation.json": {
+      "bytes": 84519,
+      "sha256": "7e771517ee1799d51465a8d2daa4a13db51ef5e68b072e8d46221b00a6711fcf"
+    },
+    "original/brute_force/results/rollback-study.protocol.json": {
+      "bytes": 6847,
+      "sha256": "1a8c6735fd33aef45948d013cab30d3bdf42f9a5cb2793fb5bfc23dd74fc7025"
+    },
+    "original/brute_force/results/rollback-study.selected-policies.json": {
+      "bytes": 72053,
+      "sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0"
+    },
+    "original/brute_force/results/rollback-study.training.json": {
+      "bytes": 2048148,
+      "sha256": "a42417a423ecb812a0843a0fc3e1ae1c2d9fe047b812fb5d1ead945fd99039eb"
+    },
+    "original/brute_force/results/rollback-test-evidence/manifest.json": {
+      "bytes": 3681,
+      "sha256": "b92dd45162ee3c70044346968589edd8796d2682f265a878cd4ccce80d857daf"
+    },
+    "original/strategy-guide.md": {
+      "bytes": 87038,
+      "sha256": "458cd202ece6254f8f64a84077f22d2b4737a6503ef9a383c819b5445e07a16a"
+    }
+  },
+  "complete_confirmation_policy_rows": 48,
+  "completed_at_utc": "2026-12-10T19:59:43.245114+00:00",
+  "final_checks": [
+    {
+      "command": "python scripts/update_strategy_guide.py --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-guide-check.log",
+      "name": "guide-check",
+      "returncode": 0,
+      "sha256": "129ab11c2882a13e8ad7ffe6f51589e14efdf39aee136451de68181fc0a0ffbe"
+    },
+    {
+      "command": "python scripts/build_pages.py --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-pages-check.log",
+      "name": "pages-check",
+      "returncode": 0,
+      "sha256": "c95e7aeb22059e82ddc9f148294693e4fe0c84c19161283006c2535afa06e0d8"
+    },
+    {
+      "command": "python -m unittest discover -s scripts -p 'test_*.py'",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-renderer-tests.log",
+      "name": "renderer-tests",
+      "returncode": 0,
+      "sha256": "9f6e1522c9be113e2bf61db826162f6b6729cf73b773e873c44ddf23f1a4a856"
+    },
+    {
+      "command": "python scripts/plot_progress.py --report original/brute_force/results/rollback-large-sample-study.json --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-progress-check.log",
+      "name": "progress-check",
+      "returncode": 0,
+      "sha256": "a1743d7aa7c524cd6013c3d579abf0643abc8a7118219058f3e8bb05d0ea6d9b"
+    },
+    {
+      "command": "python scripts/plot_cycles.py --report original/brute_force/results/rollback-large-sample-study.json --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-cycle-check.log",
+      "name": "cycle-check",
+      "returncode": 0,
+      "sha256": "a8f47206fa314e8a228f4e74724078d15edb57e79dad0f782c350747000e53b5"
+    },
+    {
+      "command": "python scripts/fit_progress.py --report original/brute_force/results/rollback-large-sample-study.json --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-fit-check.log",
+      "name": "fit-check",
+      "returncode": 0,
+      "sha256": "ca01093c0216a3b69a138e02db05146201ed460643e0e98b64b71ba756a563c5"
+    }
+  ],
+  "independent_actual_data_audit": "24m attempts, 96 checkpoints, 480 arrays, 2811 curve rows, and 80 split milestone crossings matched; primary and replication seed sets are disjoint.",
+  "new_enlarged_attempts": 24000000,
+  "new_profiles": [
+    "draw1_limited_rollback",
+    "draw1_unlimited_rollback",
+    "draw3_limited_rollback",
+    "draw3_unlimited_rollback"
+  ],
+  "original_git_index_preserved": {
+    "other_staged_changes": 0,
+    "staged_deletions": 306
+  },
+  "owned_native_processes_remaining": [],
+  "passing_unit_tests": {
+    "engine_and_research": 264,
+    "one_color": 12,
+    "reporting": 5,
+    "total": 281
+  },
+  "primary_headline_policy_win_rates": {
+    "draw1_limited_rollback": 0.5699176,
+    "draw1_unlimited_rollback": 0.592136,
+    "draw3_limited_rollback": 0.1343304,
+    "draw3_unlimited_rollback": 0.1955116
+  },
+  "source_stability": "11 frozen numeric and 14 supplemental runtime sources unchanged through collection.",
+  "status": "complete",
+  "total_named_games": 9
+}

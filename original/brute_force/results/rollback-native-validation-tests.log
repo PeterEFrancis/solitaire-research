@@ -1,0 +1,9 @@
+test_all_42_features_and_ordered_successors_agree_on_rollback_paths (brute_force.test_foundation_rollback_native.NativeFoundationRollbackTests.test_all_42_features_and_ordered_successors_agree_on_rollback_paths) ... ok
+test_exact_search_requires_return_in_the_verified_essential_position (brute_force.test_foundation_rollback_native.NativeFoundationRollbackTests.test_exact_search_requires_return_in_the_verified_essential_position) ... ok
+test_peak_foundation_count_preserves_the_pre_return_threshold_and_resets (brute_force.test_foundation_rollback_native.NativeFoundationRollbackTests.test_peak_foundation_count_preserves_the_pre_return_threshold_and_resets) ... ok
+test_peak_output_is_deterministic_and_keeps_final_outcomes_separate (brute_force.test_foundation_rollback_native.NativeFoundationRollbackTests.test_peak_output_is_deterministic_and_keeps_final_outcomes_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 22.932s
+
+OK

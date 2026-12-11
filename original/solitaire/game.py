@@ -15,6 +15,7 @@ class MoveKind:
     TABLEAU_TO_FOUNDATION = "tableau_to_foundation"
     WASTE_TO_TABLEAU = "waste_to_tableau"
     TABLEAU_TO_TABLEAU = "tableau_to_tableau"
+    FOUNDATION_TO_TABLEAU = "foundation_to_tableau"
 
 
 @dataclass(frozen=True, init=False)
@@ -25,6 +26,7 @@ class DeckConfig:
     draw_count: int = 1
     max_recycles: Optional[int] = 3
     allow_tableau_stack_splitting: bool = True
+    allow_foundation_to_tableau: bool = False
 
     def __init__(
         self,
@@ -34,6 +36,7 @@ class DeckConfig:
         draw_count: int = 1,
         max_recycles: Optional[int] = 3,
         allow_tableau_stack_splitting: bool = True,
+        allow_foundation_to_tableau: bool = False,
         *,
         ranks: Optional[int] = None,
         suits: Optional[int] = None,
@@ -66,6 +69,8 @@ class DeckConfig:
             raise ValueError("max_recycles must be >= 0 or None")
         if not isinstance(allow_tableau_stack_splitting, bool):
             raise ValueError("allow_tableau_stack_splitting must be a boolean")
+        if not isinstance(allow_foundation_to_tableau, bool):
+            raise ValueError("allow_foundation_to_tableau must be a boolean")
 
         object.__setattr__(self, "n", n)
         object.__setattr__(self, "k", k)
@@ -73,6 +78,7 @@ class DeckConfig:
         object.__setattr__(self, "draw_count", draw_count)
         object.__setattr__(self, "max_recycles", max_recycles)
         object.__setattr__(self, "allow_tableau_stack_splitting", allow_tableau_stack_splitting)
+        object.__setattr__(self, "allow_foundation_to_tableau", allow_foundation_to_tableau)
 
     @property
     def suits(self) -> int:
@@ -105,6 +111,7 @@ class DeckConfig:
         return (
             self.n, self.k, self.resolved_tableau_columns(), self.draw_count,
             self.max_recycles, self.allow_tableau_stack_splitting,
+            self.allow_foundation_to_tableau,
         )
 
 
@@ -211,6 +218,18 @@ class GameState:
                             )
                         )
 
+        # Appending the new move family preserves every legacy tie order.
+        # source_index denotes the suit's foundation, rather than a column.
+        if self.config.allow_foundation_to_tableau:
+            for suit, rank in enumerate(self.foundations):
+                if rank == 0:
+                    continue
+                card = Card(suit, rank, True)
+                for dest_index, dest in enumerate(self.tableau):
+                    if self.can_build_on_tableau(card, dest):
+                        moves.append(Move(MoveKind.FOUNDATION_TO_TABLEAU,
+                                          source_index=suit, dest_index=dest_index))
+
         return tuple(moves)
 
     def can_move_to_foundation(self, card: Card) -> bool:
@@ -268,6 +287,19 @@ class GameState:
             del tableau[source][-move.count :]
             tableau[dest].extend(moving_stack)
             reveal_tableau_top(tableau[source])
+
+        elif move.kind == MoveKind.FOUNDATION_TO_TABLEAU:
+            source = require_index(move.source_index, "source_index")
+            dest = require_index(move.dest_index, "dest_index")
+            if (not self.config.allow_foundation_to_tableau or move.count != 1
+                    or not 0 <= source < len(foundations)
+                    or not 0 <= dest < len(tableau) or foundations[source] == 0):
+                raise ValueError(f"illegal foundation rollback: {move}")
+            card = Card(source, foundations[source], True)
+            if not self.can_build_on_tableau(card, self.tableau[dest]):
+                raise ValueError(f"illegal foundation rollback: {move}")
+            foundations[source] -= 1
+            tableau[dest].append(card)
 
         else:
             raise ValueError(f"unknown move kind: {move.kind}")

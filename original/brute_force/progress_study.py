@@ -24,7 +24,8 @@ from solitaire.player import PARAMETER_NAMES
 from .compare_policies import wilson_interval, write_report
 from .vegas_earnings import RESULTS, read_foundations
 from .variant_study import PROFILES, configuration
-from .progress_native import SOURCE, generate_source
+from . import progress_native
+from .historical_native import builder_hashes, matching_builder
 
 
 COLLECTION_FILE = "progress-study.collection.json"
@@ -112,8 +113,10 @@ def collect_profile(profile, binary, threads, manifest, results_dir):
     protocol, config, evaluation, weights, wins, foundations, source = load_inputs(profile, results_dir)
     draw, recycles, splitting = PROFILES[profile]
     binary = binary.resolve()
-    base_digest = digest(SOURCE.read_bytes())
-    generated_digest = digest(generate_source(SOURCE.read_text()).encode())
+    expected_hashes = {name: manifest[name]["sha256"] for name in ("source", "generated_source", "builder")}
+    builder = matching_builder("progress", progress_native, expected_hashes)
+    hashes = builder_hashes("progress", builder)
+    base_digest, generated_digest = hashes["source"], hashes["generated_source"]
     binary_digest = digest(binary.read_bytes())
     if (manifest["source"]["sha256"] != base_digest
             or manifest["generated_source"]["sha256"] != generated_digest
@@ -190,8 +193,11 @@ def profile_report(profile, collection, results_dir):
             or collection.get("observed_file") != observed_file(profile)):
         raise ValueError("observation collection does not match the frozen study")
     manifest = collection["build_manifest"]
-    if (collection["native_source_sha256"] != digest(SOURCE.read_bytes())
-            or collection["observed_source_sha256"] != digest(generate_source(SOURCE.read_text()).encode())
+    expected_hashes = {name: manifest[name]["sha256"] for name in ("source", "generated_source", "builder")}
+    builder = matching_builder("progress", progress_native, expected_hashes)
+    hashes = builder_hashes("progress", builder)
+    if (collection["native_source_sha256"] != hashes["source"]
+            or collection["observed_source_sha256"] != hashes["generated_source"]
             or manifest["source"]["sha256"] != collection["native_source_sha256"]
             or manifest["generated_source"]["sha256"] != collection["observed_source_sha256"]
             or manifest["binary"]["sha256"] != collection["binary_sha256"]):

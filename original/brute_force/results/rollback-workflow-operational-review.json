@@ -1,0 +1,137 @@
+{
+  "collection_finish_stability_audit": {
+    "all_checks_passed": true,
+    "changed_or_failed_checks": [],
+    "checked_at_utc": "2026-12-10T19:44:30.835598+00:00",
+    "collected_attempts": 24000000,
+    "file": "rollback-collection-finish-stability-audit.json",
+    "report_assembled": true,
+    "sha256": "050f51bf5d38d67745ff142d6e44a5beea181d8a862dca9358f39452f6969015"
+  },
+  "downstream_contract": {
+    "cycle_figures": [
+      "rollback-unlimited-cycle-progress.png",
+      "rollback-unlimited-cycle-progress.svg"
+    ],
+    "fits": "rollback-progress-logistic.json and four rollback-profile progress-logistic PNG/SVG pairs. Fit CLI defaults to primary; no --split flag is needed.",
+    "guide": "The guide generator reconstructs original and rollback evidence, loads the rollback milestones, and uses matching graph/result links. The Pages generator validates that guide-relative linked files exist.",
+    "milestones": "rollback-large-sample-milestones.json reconstructs the retained report and uses peak foundations for progress.",
+    "post_collection_verification": "Existing phase sequence checks retained outcomes during report reconstruction, milestones and guide generation. Optional --check invocations after completion can verify the enlarged report, milestones, empirical plot schemas, frozen fit arithmetic, generated guide and Pages without new simulations.",
+    "progress_figures": [
+      "draw1_limited_rollback-progress.png",
+      "draw1_limited_rollback-progress.svg",
+      "draw1_unlimited_rollback-progress.png",
+      "draw1_unlimited_rollback-progress.svg",
+      "draw3_limited_rollback-progress.png",
+      "draw3_limited_rollback-progress.svg",
+      "draw3_unlimited_rollback-progress.png",
+      "draw3_unlimited_rollback-progress.svg"
+    ],
+    "report": "rollback-large-sample-study.json contains both primary/replication and four headline/scorecard variants, with total_attempts=24000000."
+  },
+  "finding": "No operational blocker identified. Current writer should continue unchanged.",
+  "provenance_and_freeze": {
+    "additional_snapshot_suggestion": "Preserve solitaire/player.py (and preferably the Python solitaire package) or an explicit PARAMETER_NAMES ordering snapshot alongside the existing source snapshot. PARAMETER_NAMES is imported by the collector and supplies the native weight order. This is additive archival provenance, not a change to the frozen protocol or calculation.",
+    "collector_binary_hash_checks": "Before and after every native chunk execution.",
+    "generated_native_source_exists": true,
+    "native_binary_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+    "native_build_sidecar_exists": true,
+    "protocol_checks": "Existing protocol is recomputed from source/build hashes, rules, selected policy hashes, confirmation hash, streams and helper hashes; a changed protocol or input rejects resume/report reconstruction.",
+    "python_player_source_sha256_at_review": "d80f46263449789350bd0e8563bba4e56b1e5d46cd8f828235180ab83c1c9c0a",
+    "supplemental_runtime_snapshot": {
+      "captured_after_training_selection": true,
+      "files_preserved": 14,
+      "finish_stability_check": "Passed: all 14 live and archived supplemental files match their unchanged capture manifest.",
+      "manifest_file": "rollback-runtime-source-snapshot/manifest.json",
+      "manifest_sha256": "f78166dcfbdbac84c487baa0289b30dcb72c9ee3bb823982819e7e924ff111bc"
+    }
+  },
+  "resource_budget": {
+    "enlarged_raw_outcome_bytes": 144000000,
+    "fit_plot_dependencies": "SciPy 1.18.1, NumPy 2.5.5, Matplotlib 3.11.2 and PIL import successfully in the finishing-workflow venv. Pages generation requires only the standard library.",
+    "free_disk_observed": "291 GiB",
+    "raw_bytes_per_attempt": 6,
+    "report_reconstruction_memory": "One profile/tier/split is reconstructed at a time: 15 MB raw arrays at primary size plus decoded cycle list and validation temporaries; comfortably below the available memory on this machine.",
+    "sleep_prevention": "No workflow-owned assertion was observed. Other apps currently prevent idle sleep. An independent caffeinate -i -w 28600 guard can protect this existing workflow without restarting or editing it.",
+    "temporary_native_output_per_chunk_bytes": 1500000
+  },
+  "resume_contract": {
+    "chunk_size": 250000,
+    "existing_complete_checkpoint": "Verify its protocol/config/seed/weight/binary identity, array paths, compressed and raw hashes, byte counts, gzip timestamp, counters and semantic invariants before reusing it.",
+    "interruption_before_checkpoint": "Orphan or partial array files do not cause a false completed chunk. A new collection replays that indexed chunk and atomically replaces its outputs before committing the JSON checkpoint.",
+    "outcome_arrays_per_chunk": 5,
+    "planned_chunks": 96,
+    "planned_compressed_array_files": 480,
+    "recovery_condition": "On a phase failure, preserve the current journal and logs; verify that no existing workflow, collector, or native collection child remains alive; then resume through a separate single-writer locked recovery script. Preserve old phase logs because the current workflow uses mode w and resets its in-memory journal on a fresh invocation.",
+    "resumption_protection": "The collector has no single-writer lock and reuses deterministic .tmp names. Never run two collectors or finishing workflows against these destinations simultaneously."
+  },
+  "reviewed_at_utc": "2026-12-10T17:32:07.233827+00:00",
+  "schema_version": 1,
+  "scope": "Read-only operational review of the active finishing workflow, frozen enlarged collector, frozen source snapshot, and downstream output contract. No sampled outcomes were read or re-evaluated; no frozen source, policies, live orchestration, or git index was modified.",
+  "snapshot_integrity": {
+    "compare_policies.py": {
+      "live_matches": true,
+      "recorded_sha256": "46f8e58ce70504c2c06f22e0393dcbbead7e14fa631ca3f77015e6a44fdfc59b",
+      "snapshot_matches": true
+    },
+    "cycle_native.py": {
+      "live_matches": true,
+      "recorded_sha256": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+      "snapshot_matches": true
+    },
+    "cycle_study.py": {
+      "live_matches": true,
+      "recorded_sha256": "188cf40c285ab9e57964766e979d2e880b18a386b876136e33b31fdf255111c1",
+      "snapshot_matches": true
+    },
+    "large_sample_native.py": {
+      "live_matches": true,
+      "recorded_sha256": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+      "snapshot_matches": true
+    },
+    "native_solver.cpp": {
+      "live_matches": true,
+      "recorded_sha256": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+      "snapshot_matches": true
+    },
+    "progress_native.py": {
+      "live_matches": true,
+      "recorded_sha256": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0",
+      "snapshot_matches": true
+    },
+    "progress_study.py": {
+      "live_matches": true,
+      "recorded_sha256": "e3fca5ecd1d319d31cd0159b067c47674334ea7532bbf119831b52ebeaacc0f5",
+      "snapshot_matches": true
+    },
+    "rollback_large_sample_milestones.py": {
+      "live_matches": true,
+      "recorded_sha256": "ea96b75b2b2928a549b2633bd286a3101b7973182608b9c44167e0ed6ea159a5",
+      "snapshot_matches": true
+    },
+    "rollback_large_sample_study.py": {
+      "live_matches": true,
+      "recorded_sha256": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce",
+      "snapshot_matches": true
+    },
+    "rollback_study.py": {
+      "live_matches": true,
+      "recorded_sha256": "e575d918107d6c89d91c84776817318cb38ed2038842d5b4e7c7410836e28594",
+      "snapshot_matches": true
+    },
+    "variant_study.py": {
+      "live_matches": true,
+      "recorded_sha256": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746",
+      "snapshot_matches": true
+    }
+  },
+  "workflow": {
+    "confirmation_json_is_written_atomically": true,
+    "observed_pid": 28600,
+    "path": "/private/tmp/solitaire-rollback-finish-workflow.py",
+    "planned_enlarged_attempts": 24000000,
+    "sha256": "2cce1daf9b8ad03f02e00c337831bc2af45544525757529a326f146805b4d4a9",
+    "verification_before_collection": "brute_force.verify_variant_study --binary /private/tmp/solitaire-rollback-native",
+    "waits_for_complete_confirmation": true
+  }
+}

@@ -17,11 +17,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REPORT = ROOT / "original/brute_force/results/progress-study.json"
 CURRENT_REPORT = DEFAULT_REPORT.with_name("large-sample-study.json")
 PROFILES = ("draw1_limited", "draw1_unlimited", "draw3_limited", "draw3_unlimited", "vegas")
+ROLLBACK_PROFILES = tuple(profile + "_rollback" for profile in PROFILES if profile != "vegas")
 DEFAULT_LABELS = {
     "draw1_limited": "Draw one / four passes", "draw1_unlimited": "Draw one / unlimited",
     "draw3_limited": "Draw three / four passes", "draw3_unlimited": "Draw three / unlimited",
     "vegas": "Vegas / one pass",
 }
+DEFAULT_LABELS.update({profile: DEFAULT_LABELS[profile.removesuffix("_rollback")] + " / foundation returns"
+                       for profile in ROLLBACK_PROFILES})
 PAPER, INK, MUTED = "#faf9f5", "#1f3028", "#637067"
 GREEN, BLUE, GRID = "#244f3e", "#426f86", "#d8ddd4"
 LABELS = {
@@ -35,6 +38,9 @@ def validate_variant(report):
     if (type(sample_size) is not int or type(wins) is not int
             or not 0 < wins <= sample_size):
         raise ValueError("Require positive integer sample and win counts")
+    if report["config"].get("allow_foundation_to_tableau", False):
+        if report.get("foundation_progress_measure") != "maximum_during_attempt":
+            raise ValueError("Foundation-return progress must use the recorded maximum, not the terminal count")
     for kind, minimum in (("foundation", 0), ("observed", 7)):
         rows = report["curves"][kind]["rows"]
         if [row["threshold"] for row in rows] != list(range(minimum, 53)):
@@ -71,9 +77,12 @@ def validated_report(path, split="primary"):
         if report["schema_version"] != 1 or split not in ("primary", "replication"):
             raise ValueError("Expected schema 1 and a primary or replication sample")
         report = {"schema_version": 1, **report[split], "source_split": split}
-    if report["schema_version"] != 1 or set(report["variants"]) != set(PROFILES):
-        raise ValueError("Expected all five progress-study variants")
-    for variant in report["variants"].values():
+    profiles = set(report["variants"])
+    if report["schema_version"] != 1 or profiles not in (set(PROFILES), set(ROLLBACK_PROFILES), set(PROFILES + ROLLBACK_PROFILES)):
+        raise ValueError("Expected a complete original, foundation-return, or combined variant study")
+    for name, variant in report["variants"].items():
+        if name.endswith("_rollback") != bool(variant["config"].get("allow_foundation_to_tableau", False)):
+            raise ValueError(f"Profile name and foundation-return rule disagree: {name}")
         validate_variant(variant)
     return report, hashlib.sha256(raw).hexdigest()
 
@@ -92,7 +101,8 @@ def rules_label(report):
     recycles = config["max_recycles"]
     passes = "unlimited passes" if recycles is None else f"{recycles + 1} stock pass" + ("es" if recycles else "")
     transfers = "partial-run transfers allowed" if config["allow_tableau_stack_splitting"] else "whole-run transfers"
-    return f"{draw} · {passes} · {transfers}"
+    returns = " · foundation returns allowed" if config.get("allow_foundation_to_tableau", False) else ""
+    return f"{draw} · {passes} · {transfers}" + returns
 
 
 def plot_style():
@@ -104,10 +114,12 @@ def plot_style():
     })
 
 
-def draw_curve(ax, rows, kind):
+def draw_curve(ax, rows, kind, peak=False):
     from matplotlib.ticker import PercentFormatter
 
     title, xlabel, color = LABELS[kind]
+    if kind == "foundation" and peak:
+        title, xlabel = "Maximum foundation cards", "Maximum foundation cards reached"
     x = [row["threshold"] for row in rows]
     y = [row["win_probability"] for row in rows]
     low = [row["wilson_95_ci"][0] for row in rows]
@@ -135,6 +147,9 @@ def endpoint_note(report, kind):
     row = report["curves"][kind]["rows"][-1]
     if kind == "foundation":
         return f"52 cards = already won · {row['deals_reaching']:,} attempts"
+    if row["win_probability"] < 1 and round(100 * row["win_probability"], 2) == 100:
+        return (f"All 52 seen: >99.99% won · {row['wins']:,} / "
+                f"{row['deals_reaching']:,} attempts")
     return (f"All 52 seen: {row['win_probability']:.2%} went on to win"
             f" · {row['deals_reaching']:,} attempts")
 
@@ -157,7 +172,7 @@ def plot(report_path, output_directory, split="primary"):
     study, digest = validated_report(report_path, split)
     output_directory.mkdir(parents=True, exist_ok=True)
     plot_style()
-    for profile in PROFILES:
+    for profile in (name for name in PROFILES + ROLLBACK_PROFILES if name in study["variants"]):
         report = study["variants"][profile]
         fig = plt.figure(figsize=(13.2, 7.6), facecolor=PAPER)
         fig.text(.075, .945, f"{variant_label(profile, report)}: progress and winning", fontsize=21, weight="bold")
@@ -168,7 +183,8 @@ def plot(report_path, output_directory, split="primary"):
         ), color=MUTED, fontsize=10)
         for left, kind in ((.075, "foundation"), (.57, "observed")):
             ax = fig.add_axes((left, .30, .385, .48))
-            draw_curve(ax, report["curves"][kind]["rows"], kind)
+            draw_curve(ax, report["curves"][kind]["rows"], kind,
+                       peak=report["config"].get("allow_foundation_to_tableau", False))
             if kind == "observed":
                 ax.set_ylabel("")
             fig.text(left, .188, endpoint_note(report, kind), color=LABELS[kind][2], fontsize=9.5, weight="bold")

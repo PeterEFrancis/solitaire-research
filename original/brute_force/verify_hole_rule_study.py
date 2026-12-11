@@ -17,6 +17,7 @@ from statistics import NormalDist
 from typing import Any
 import zlib
 
+from .historical_native import matching_source
 from .verify_variant_study import (
     SIMPLE_FEATURES, VISIBLE_FEATURES, VerificationError, compare, expected_paired,
     expected_statistics, integer, read_json, read_outcome, require, sha256,
@@ -87,7 +88,8 @@ def verify_sources(protocol: dict[str, Any], *, binary: Path | None,
     for filename, key in (("native_solver.cpp", "native_source_sha256"),
                           ("hole_rule_study.py", "study_source_sha256"),
                           ("hole_rule_native.py", "builder_source_sha256")):
-        compare(sha256(SOURCE_DIRECTORY / filename), protocol[key], filename + " source hash")
+        source = matching_source(filename, protocol[key], current=SOURCE_DIRECTORY / filename)
+        compare(sha256(source), protocol[key], filename + " source hash")
     compare(protocol["policy_source"], "variant-study.selected-policies.json", "policy_source")
     policy_path = RESULTS / protocol["policy_source"]
     compare(sha256(policy_path), protocol["policy_source_sha256"], "frozen policy source hash")
@@ -112,7 +114,9 @@ def verify_sources(protocol: dict[str, Any], *, binary: Path | None,
     # Reconstruct only the generated text, never compile or run it. Its hashed
     # builder and unchanged original source uniquely determine this output.
     from .hole_rule_native import patched_source
-    generated = patched_source((SOURCE_DIRECTORY / "native_solver.cpp").read_text())
+    original_source = matching_source("native_solver.cpp", protocol["native_source_sha256"],
+                                      current=SOURCE_DIRECTORY / "native_solver.cpp")
+    generated = patched_source(original_source.read_text())
     compare(hashlib.sha256(generated.encode()).hexdigest(), build["generated_source"]["sha256"],
             "generated native source hash")
     for name in ("binary", "generated_source", "source", "builder"):

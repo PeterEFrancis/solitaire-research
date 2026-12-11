@@ -44,8 +44,8 @@ def progress_section(results, profiles, table, large=None):
                         count(crossing(profile, "foundation", 50)["primary"]),
                         count(crossing(profile, "observed", 50)["primary"])))
     sections = [
-        "## Progress and winning chances {#progress-and-winning}\n\n"
-        "This section covers **all five variants**, using the same selected single-attempt players as the main results: "
+        "## Original five games: progress and winning chances {#progress-and-winning}\n\n"
+        "This section covers the **original five variants**, using the same selected single-attempt players as the main results: "
         "the win-focused player for draw one and draw three, and the payout-focused player for Vegas. The primary statistics "
         f"use **{primary_n:,} held-out deals per variant**, with a separate {replication_n:,}-deal replication. "
         "Foundation counts, card observations, and stock cycles are recorded on the same attempts.\n\n"
@@ -59,7 +59,7 @@ def progress_section(results, profiles, table, large=None):
         "drawn packet are not counted until individually exposed. This assumes perfect memory and excludes deductions about "
         "unseen identities and the model's ability to peek. It measures what has been exposed during the attempt, even though "
         "the computer policy itself has access to hidden identities.\n\n"
-        "All these games forbid foundation returns, so foundation counts never decrease. Cumulative observed counts never "
+        "These original five games forbid foundation returns, so foundation counts never decrease. Cumulative observed counts never "
         "decrease either. The maximum reached can therefore be read from the final count. At 52 foundation cards the game "
         "is already won; observing all 52 cards is a different milestone.",
         "### How many cards for a 50% win rate? {#progress-milestones}\n\n"

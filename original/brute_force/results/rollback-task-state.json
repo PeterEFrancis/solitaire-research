@@ -1,0 +1,118 @@
+{
+  "automatic_finish_workflow": {
+    "journal": "rollback-workflow.json",
+    "log": "/private/tmp/solitaire-rollback-workflow.log",
+    "phases": [
+      "waitforcompleteconfirmation",
+      "verifyconfirmation",
+      "collect24mfixedenlargedattempts",
+      "milestones",
+      "progressplots",
+      "cycleplots",
+      "archiveddescriptivefits",
+      "writeguide",
+      "buildPages"
+    ],
+    "script": "/private/tmp/solitaire-rollback-finish-workflow.py",
+    "session_id": 62034
+  },
+  "completed_at_utc": "2026-12-10T19:59:43.245114+00:00",
+  "dependencies": {
+    "Matplotlib": "3.11.2",
+    "NumPy": "2.5.5",
+    "Python": "3.14.2",
+    "SciPy": "1.18.1"
+  },
+  "do_not_finish_early": "Newtraining/confirmation24mcollectionplotsandwriteupmustallcomplete. Do not reportvalidationratesasheldoutresults.",
+  "documentation": [
+    "original/strategy-guide.md",
+    "docs/index.md",
+    "scripts/rollback_guide.py",
+    "scripts/update_strategy_guide.py",
+    "scripts/plot_progress.py",
+    "scripts/plot_cycles.py",
+    "scripts/fit_progress.py"
+  ],
+  "final_presentation_fixes": [
+    "Qualify original-five-only cutoff/seed prose",
+    "Distinguish >99.99% from a true 100% endpoint"
+  ],
+  "final_verification": "rollback-final-verification.json",
+  "frozen_files_do_not_edit": [
+    "native_solver.cpp",
+    "variant_study.py",
+    "progress_native.py",
+    "cycle_native.py",
+    "large_sample_native.py"
+  ],
+  "git_user_state": "All306trackedfileswerealreadystageddeletedandworkingfilesuntrackedbeforethisrequest. Do NOTstage/reset/restorethatuserstate.",
+  "large_study": {
+    "checkpoints": 96,
+    "chunk_size": 250000,
+    "chunks": 96,
+    "complete": true,
+    "maximum_foundation_curve": "peak_foundations, NOTterminalfoundations",
+    "milestones_module": "brute_force.rollback_large_sample_milestones",
+    "module": "brute_force.rollback_large_sample_study",
+    "planned_attempts": 24000000,
+    "primary_deals_per_variant_per_tier": 2500000,
+    "replication_deals_per_variant_per_tier": 500000,
+    "retained_arrays": 480,
+    "streams": {
+      "primary": 2026121093,
+      "replication": 2026121094
+    },
+    "tiers": [
+      "headline",
+      "scorecard"
+    ],
+    "verified_attempts": 24000000
+  },
+  "native_binary": "/private/tmp/solitaire-rollback-native",
+  "native_binary_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+  "native_source_sha256": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+  "request": "Addfoundation-return variants for all4nonVegasprofiles, repeatcompleteexperimentworkflowandincludeinwriteup",
+  "sleep_prevention": {
+    "bound_to": "automatic finish workflow",
+    "command": [
+      "caffeinate",
+      "-i",
+      "-w",
+      "28600"
+    ],
+    "session_id": 77314
+  },
+  "status": "complete",
+  "test_environment": "/private/tmp/solitaire-rollback-test-env/bin/python",
+  "training": {
+    "complete": true,
+    "confirmation_deals": 250000,
+    "finalists": 4,
+    "jobs": 4,
+    "log": "/private/tmp/solitaire-rollback-training.log",
+    "max_steps": 1000,
+    "mutations": 24,
+    "pid": 17139,
+    "policies_frozen": true,
+    "prefix": "rollback-study",
+    "session_id": 22520,
+    "threads": 2,
+    "train_deals": 5000,
+    "validation_deals": 50000
+  },
+  "updated_at_utc": "2026-12-10T19:59:43.245114+00:00",
+  "verified": {
+    "allhistorical30mdata_checks": "passedwithoutrewriting",
+    "current_full_test_log": "/private/tmp/solitaire-rollback-full-native-discovery-final.log",
+    "final_guide_and_pages_checks": "passed",
+    "full_native_tests": 264,
+    "independent_actual_data_audit": "passed",
+    "legacy_paired_attempts": 2048,
+    "new_confirmation_policy_rows": 48,
+    "new_enlarged_attempts": 24000000,
+    "one_color_tests": 12,
+    "passing_unit_tests": 281,
+    "renderer_tests": 5,
+    "source_stability": "passed after collection; 11 frozen and 14 supplemental sources unchanged"
+  }
+}

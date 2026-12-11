@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "cycle_native.py": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+    "large_sample_native.py": "6765730ae177f385ba10210c2c94fd5dcf9ce63fa77cf38cfd4ed7f927183fdc",
+    "native_solver.cpp": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+    "progress_native.py": "380907fb34736f39db69c3f2533b57fe7ad754320731c249e847e4459aaf00cc",
+    "variant_study.py": "55811ce26e7bd8ecf5a3e3398673d156bfd09e5c940a74729371fd39eba6b4a6"
+  },
+  "purpose": "Immutable sources of the historical no-rollback studies, retained to validate their original provenance after adding new rules"
+}

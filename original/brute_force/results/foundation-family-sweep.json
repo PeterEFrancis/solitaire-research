@@ -1,0 +1,389 @@
+{
+  "completed_at_utc": "2026-11-20T22:54:12.964950+00:00",
+  "elapsed_seconds": 2.5783880911767483,
+  "interpretation": "Exact size of a sufficient win family; not the full solvability rate of any deck size. No novelty claim is made for individual small-deck values.",
+  "maximum_n": 13,
+  "method": "exact braid recurrence with singleton elimination; shared cache across deck sizes",
+  "minimum_n": 1,
+  "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+  "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+  "results": [
+    {
+      "all_ordered_deals": "24",
+      "cumulative_braid_cache": {
+        "currsize": 1,
+        "hits": 0,
+        "maxsize": null,
+        "misses": 1
+      },
+      "destination_shapes": 1,
+      "elapsed_seconds": 0.00015591084957122803,
+      "n": 1,
+      "percentage_decimal": "100",
+      "probability_decimal": "1",
+      "probability_denominator": "1",
+      "probability_fraction": "1",
+      "probability_numerator": "1",
+      "stock_cards": 1,
+      "suits": 4,
+      "t": 2,
+      "tableau": [
+        1,
+        2
+      ],
+      "winning_ordered_deals": "24"
+    },
+    {
+      "all_ordered_deals": "40320",
+      "cumulative_braid_cache": {
+        "currsize": 16,
+        "hits": 27,
+        "maxsize": null,
+        "misses": 16
+      },
+      "destination_shapes": 2,
+      "elapsed_seconds": 0.0002777501940727234,
+      "n": 2,
+      "percentage_decimal": "71.428571428571428571428571428571428571428571428571",
+      "probability_decimal": "0.71428571428571428571428571428571428571428571428571",
+      "probability_denominator": "7",
+      "probability_fraction": "5/7",
+      "probability_numerator": "5",
+      "stock_cards": 2,
+      "suits": 4,
+      "t": 3,
+      "tableau": [
+        1,
+        2,
+        3
+      ],
+      "winning_ordered_deals": "28800"
+    },
+    {
+      "all_ordered_deals": "479001600",
+      "cumulative_braid_cache": {
+        "currsize": 20,
+        "hits": 43,
+        "maxsize": null,
+        "misses": 20
+      },
+      "destination_shapes": 4,
+      "elapsed_seconds": 0.00010549649596214294,
+      "n": 3,
+      "percentage_decimal": "65.151515151515151515151515151515151515151515151515",
+      "probability_decimal": "0.65151515151515151515151515151515151515151515151515",
+      "probability_denominator": "66",
+      "probability_fraction": "43/66",
+      "probability_numerator": "43",
+      "stock_cards": 6,
+      "suits": 4,
+      "t": 3,
+      "tableau": [
+        1,
+        2,
+        3
+      ],
+      "winning_ordered_deals": "312076800"
+    },
+    {
+      "all_ordered_deals": "20922789888000",
+      "cumulative_braid_cache": {
+        "currsize": 113,
+        "hits": 861,
+        "maxsize": null,
+        "misses": 113
+      },
+      "destination_shapes": 7,
+      "elapsed_seconds": 0.0014644749462604523,
+      "n": 4,
+      "percentage_decimal": "24.869019869019869019869019869019869019869019869020",
+      "probability_decimal": "0.24869019869019869019869019869019869019869019869020",
+      "probability_denominator": "180180",
+      "probability_fraction": "44809/180180",
+      "probability_numerator": "44809",
+      "stock_cards": 6,
+      "suits": 4,
+      "t": 4,
+      "tableau": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "winning_ordered_deals": "5203292774400"
+    },
+    {
+      "all_ordered_deals": "2432902008176640000",
+      "cumulative_braid_cache": {
+        "currsize": 143,
+        "hits": 1096,
+        "maxsize": null,
+        "misses": 143
+      },
+      "destination_shapes": 11,
+      "elapsed_seconds": 0.0005101747810840607,
+      "n": 5,
+      "percentage_decimal": "23.530096924059772356985979277000948827574214571119",
+      "probability_decimal": "0.23530096924059772356985979277000948827574214571119",
+      "probability_denominator": "4232592",
+      "probability_fraction": "995933/4232592",
+      "probability_numerator": "995933",
+      "stock_cards": 10,
+      "suits": 4,
+      "t": 4,
+      "tableau": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "winning_ordered_deals": "572464200591360000"
+    },
+    {
+      "all_ordered_deals": "620448401733239439360000",
+      "cumulative_braid_cache": {
+        "currsize": 746,
+        "hits": 12699,
+        "maxsize": null,
+        "misses": 746
+      },
+      "destination_shapes": 16,
+      "elapsed_seconds": 0.010802771896123886,
+      "n": 6,
+      "percentage_decimal": "3.3252804119473415650384461624372608529116982300627",
+      "probability_decimal": "0.033252804119473415650384461624372608529116982300627",
+      "probability_denominator": "173589736320",
+      "probability_fraction": "5772345499/173589736320",
+      "probability_numerator": "5772345499",
+      "stock_cards": 9,
+      "suits": 4,
+      "t": 5,
+      "tableau": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "winning_ordered_deals": "20631649169075761152000"
+    },
+    {
+      "all_ordered_deals": "304888344611713860501504000000",
+      "cumulative_braid_cache": {
+        "currsize": 932,
+        "hits": 16022,
+        "maxsize": null,
+        "misses": 932
+      },
+      "destination_shapes": 24,
+      "elapsed_seconds": 0.003043137490749359,
+      "n": 7,
+      "percentage_decimal": "3.1866055903771275961341919075126774682569540558503",
+      "probability_decimal": "0.031866055903771275961341919075126774682569540558503",
+      "probability_denominator": "41721264000",
+      "probability_fraction": "1329492131/41721264000",
+      "probability_numerator": "1329492131",
+      "stock_cards": 13,
+      "suits": 4,
+      "t": 5,
+      "tableau": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "winning_ordered_deals": "9715589033805155758473216000"
+    },
+    {
+      "all_ordered_deals": "263130836933693530167218012160000000",
+      "cumulative_braid_cache": {
+        "currsize": 6184,
+        "hits": 203160,
+        "maxsize": null,
+        "misses": 6184
+      },
+      "destination_shapes": 27,
+      "elapsed_seconds": 0.14426547661423683,
+      "n": 8,
+      "percentage_decimal": "0.12537243617588967048763548248033560837112404034707",
+      "probability_decimal": "0.0012537243617588967048763548248033560837112404034707",
+      "probability_denominator": "67580862754204800000",
+      "probability_fraction": "84727774023631007/67580862754204800000",
+      "probability_numerator": "84727774023631007",
+      "stock_cards": 11,
+      "suits": 4,
+      "t": 6,
+      "tableau": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "winning_ordered_deals": "329893540593779245579067090534400"
+    },
+    {
+      "all_ordered_deals": "371993326789901217467999448150835200000000",
+      "cumulative_braid_cache": {
+        "currsize": 7398,
+        "hits": 245166,
+        "maxsize": null,
+        "misses": 7398
+      },
+      "destination_shapes": 41,
+      "elapsed_seconds": 0.029523342847824097,
+      "n": 9,
+      "percentage_decimal": "0.12096339464034649503759321982556192118150031803171",
+      "probability_decimal": "0.0012096339464034649503759321982556192118150031803171",
+      "probability_denominator": "6257354507179776000",
+      "probability_fraction": "7569108426565381/6257354507179776000",
+      "probability_numerator": "7569108426565381",
+      "stock_cards": 15,
+      "suits": 4,
+      "t": 6,
+      "tableau": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "winning_ordered_deals": "449975755920621991769485725479731200000"
+    },
+    {
+      "all_ordered_deals": "815915283247897734345611269596115894272000000000",
+      "cumulative_braid_cache": {
+        "currsize": 8340,
+        "hits": 276294,
+        "maxsize": null,
+        "misses": 8340
+      },
+      "destination_shapes": 55,
+      "elapsed_seconds": 0.02249506488442421,
+      "n": 10,
+      "percentage_decimal": "0.11763493171740796630694923490289670465493158517253",
+      "probability_decimal": "0.0011763493171740796630694923490289670465493158517253",
+      "probability_denominator": "5251033036001712960000",
+      "probability_fraction": "6177049126359149513/5251033036001712960000",
+      "probability_numerator": "6177049126359149513",
+      "stock_cards": 19,
+      "suits": 4,
+      "t": 6,
+      "tableau": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "winning_ordered_deals": "959801386320560299084350711631772752281600000"
+    },
+    {
+      "all_ordered_deals": "2658271574788448768043625811014615890319638528000000000",
+      "cumulative_braid_cache": {
+        "currsize": 48612,
+        "hits": 2608799,
+        "maxsize": null,
+        "misses": 48612
+      },
+      "destination_shapes": 56,
+      "elapsed_seconds": 1.871313251554966,
+      "n": 11,
+      "percentage_decimal": "0.0010327639601703862598517932424814170568442947341232",
+      "probability_decimal": "0.000010327639601703862598517932424814170568442947341232",
+      "probability_denominator": "61138277391656887604582400000",
+      "probability_fraction": "631414094770031606223293/61138277391656887604582400000",
+      "probability_numerator": "631414094770031606223293",
+      "stock_cards": 16,
+      "suits": 4,
+      "t": 7,
+      "tableau": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "winning_ordered_deals": "27453670787868874632403967114270139936103464960000"
+    },
+    {
+      "all_ordered_deals": "12413915592536072670862289047373375038521486354677760000000000",
+      "cumulative_braid_cache": {
+        "currsize": 55171,
+        "hits": 2985350,
+        "maxsize": null,
+        "misses": 55171
+      },
+      "destination_shapes": 79,
+      "elapsed_seconds": 0.2707352042198181,
+      "n": 12,
+      "percentage_decimal": "0.0010065288519584238604559952222688225887434832995134",
+      "probability_decimal": "0.000010065288519584238604559952222688225887434832995134",
+      "probability_denominator": "4691857669402819509219225600000",
+      "probability_fraction": "47224901135363461169939299/4691857669402819509219225600000",
+      "probability_numerator": "47224901135363461169939299",
+      "stock_cards": 20,
+      "suits": 4,
+      "t": 7,
+      "tableau": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "winning_ordered_deals": "124949642096641103070288171323758412693210472539750400000"
+    },
+    {
+      "all_ordered_deals": "80658175170943878571660636856403766975289505440883277824000000000000",
+      "cumulative_braid_cache": {
+        "currsize": 60542,
+        "hits": 3285789,
+        "maxsize": null,
+        "misses": 60542
+      },
+      "destination_shapes": 102,
+      "elapsed_seconds": 0.22249087318778038,
+      "n": 13,
+      "percentage_decimal": "0.00098524000197270743202036842693362571633399094422026",
+      "probability_decimal": "0.0000098524000197270743202036842693362571633399094422026",
+      "probability_denominator": "72059707512365831404134912000000",
+      "probability_fraction": "709961063716360322914679311/72059707512365831404134912000000",
+      "probability_numerator": "709961063716360322914679311",
+      "stock_cards": 24,
+      "suits": 4,
+      "t": 7,
+      "tableau": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "winning_ordered_deals": "794676606645357285368646657171926845962199167361584463872000000"
+    }
+  ],
+  "rule_scope": "foundation-only moves, unrestricted reserve (draw-one unlimited recycles)",
+  "source_sha256": {
+    "original/brute_force/foundation_counting.py": "58f4852219c96bc2af6c88c297921ff011bb62b21a3e40fe67af54aa853885d6",
+    "original/brute_force/foundation_sweep.py": "3677cfd069f00e60daeb66747be74c5718e65d4c65c95712d1e680ff54cd1909",
+    "original/solitaire/game.py": "fca5f126bd0228804ee282f9bca51038408846480a2e281aae1c31b137b3b3a4"
+  },
+  "started_at_utc": "2026-11-20T22:54:10.386291+00:00",
+  "tableau_rule": "DeckConfig(n=n, k=2).resolved_tableau_columns(); piles have heights 1 through t",
+  "validation": {
+    "n13_matches_standard_count": true,
+    "n1_all_deals_win": true,
+    "n2_28800_of_40320": true
+  }
+}

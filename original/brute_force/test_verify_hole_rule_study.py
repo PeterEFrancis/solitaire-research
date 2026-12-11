@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 from brute_force.hole_rule_native import patched_source
+from brute_force.historical_native import matching_source
 from brute_force.hole_rule_study import comparison
 from brute_force.variant_study import statistics
 from brute_force.verify_hole_rule_study import (
@@ -42,14 +43,20 @@ class SavedHoleStudyTests(unittest.TestCase):
         self.reference = self.root / "reference.bin"
         self.binary.write_bytes(b"experimental fixture binary; never executed")
         self.reference.write_bytes(b"reference fixture binary; never executed")
+        # This fixture models the archived experiment, whose native source is
+        # pinned by the historical variant build rather than whichever engine
+        # happens to be the current implementation after new rules are added.
+        original_hash = json.loads((RESULTS / "variant-study.build.json").read_text())["source_sha256"]
+        native_source = matching_source("native_solver.cpp", original_hash,
+                                        current=SOURCE_DIRECTORY / "native_solver.cpp")
         build = {
             "schema_version": 1, "experiment": "last-empty-tableau-column policy intervention",
             "predicate": "empty_columns(before) == 1 and empty_columns(after) == 0",
             "options": {"hole_penalty_default": 0.0, "preserve_last_hole_default": False},
-            "source": {"path": "native_solver.cpp", "sha256": sha256(SOURCE_DIRECTORY / "native_solver.cpp")},
+            "source": {"path": str(native_source), "sha256": sha256(native_source)},
             "builder": {"path": "hole_rule_native.py", "sha256": sha256(SOURCE_DIRECTORY / "hole_rule_native.py")},
             "generated_source": {"path": "generated.cpp", "sha256": hashlib.sha256(
-                patched_source((SOURCE_DIRECTORY / "native_solver.cpp").read_text()).encode()).hexdigest()},
+                patched_source(native_source.read_text()).encode()).hexdigest()},
             "binary": {"path": str(self.binary), "sha256": sha256(self.binary)},
             "compiler": {"command": ["fixture-cxx"], "version": "fixture compiler",
                          "executable_sha256": "1" * 64,

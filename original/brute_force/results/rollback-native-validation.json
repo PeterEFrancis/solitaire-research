@@ -1,0 +1,92 @@
+{
+  "build_manifest": {
+    "binary": {
+      "path": "/private/tmp/solitaire-rollback-native",
+      "sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b"
+    },
+    "compile_command": [
+      "/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-pthread",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "/private/tmp/solitaire-rollback-native.cpp",
+      "-o",
+      "/private/tmp/solitaire-rollback-native"
+    ],
+    "compiler": {
+      "command": [
+        "/usr/bin/clang++"
+      ],
+      "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+      "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+    },
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-pthread",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+    ],
+    "generated_source": {
+      "path": "/private/tmp/solitaire-rollback-native.cpp",
+      "sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152"
+    },
+    "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+    "schema_version": 1,
+    "source_hashes": {
+      "builder": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+      "cycle_builder": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+      "generated_source": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152",
+      "native_source": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+      "observation_builder": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0"
+    }
+  },
+  "created_at_utc": "2026-12-10T16:27:01.610372+00:00",
+  "exact_search": "rollback-enabled exact searches disable forced-safe-foundation pruning; cycles are handled by the complete physical state key including foundation counts",
+  "existing_feature_semantics": "foundation_move remains+1forpromotions, is-1forreturns; promotion-onlysafety/rank/lag/supportfeatures remain0onreturns; no43rdfeature",
+  "existing_native_regressions": {
+    "log": "rollback-native-existing-tests.log",
+    "passed": 11,
+    "skip_reason": "optional reference-binary env notset; stronger actuallegacyreferencecomparison run separately",
+    "skipped": 1,
+    "tests_run": 12
+  },
+  "frozen_source_changes": "Only native_solver.cpp, progress_native.py and large_sample_native.py changed for production; cycle_native.py and old results/protocols not rewritten.",
+  "legacy_indexed_attempt_pairs": 2048,
+  "legacy_named_policies": 16,
+  "legacy_profiles": 5,
+  "legacy_reference_parity": "rollback-native-legacy-parity.json",
+  "new_aggregate_counters": [
+    "model_foundation_returns",
+    "model_rollback_attempts"
+  ],
+  "new_native_regressions": {
+    "covers": [
+      "ordered successor states and all42one-hot feature values agree with Python along legal rollback paths for all4draw/recycleprofiles",
+      "complete16cardessentialposition loses withoutrollback and winswithrollback; neither exhaustsexactnodebudget",
+      "afterchosenreturn terminalfoundation8 versuspeak9, observation13; peakandper-attemptflags reset onreusedSolver",
+      "97indexed rollback attempts identical across1and3threads, final<=peak<=observed, distinct telemetry paths enforced"
+    ],
+    "log": "rollback-native-validation-tests.log",
+    "passed": 4,
+    "tests": 4
+  },
+  "new_rule_flag": "--allow-foundation-to-tableau",
+  "new_telemetry_flag": "--benchmark-peak-foundations PATH (u8 per indexed deal)",
+  "peak_semantics": "maximum sum of foundation tops over initial and every chosen state; distinct from terminal foundation occupancy; reset for every attempt",
+  "sources_sha256": {
+    "large_sample_native.py": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+    "native_solver.cpp": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+    "progress_native.py": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0",
+    "test_foundation_rollback_native.py": "3804a0098bd8c2e8b76f858a2e6209734b08fb54d22f21397bbae868763be19f"
+  },
+  "status": "native foundation rollback and telemetry validated; final build frozen for new study"
+}

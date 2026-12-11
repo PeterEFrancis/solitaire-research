@@ -1,0 +1,68 @@
+{
+  "chunk_size": 250000,
+  "driver_sha256": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce",
+  "enlarged_streams": {
+    "primary": {
+      "deals": 2500000,
+      "seed": 2026121093
+    },
+    "replication": {
+      "deals": 500000,
+      "seed": 2026121094
+    }
+  },
+  "feature_schema": "42existingfeatures; foundation_move is+1promotion,-1foundationreturn; no43rdparameter",
+  "max_steps": 1000,
+  "outcome_interpretation": "Oneheuristicmodelattemptperpolicy/deal, atmost1000moves; failures/cutoffs are NOT proofs that a deal is unwinnable. Replication isseparate andnotpooled.",
+  "planned_at_utc": "2026-12-10T16:38:06.725247+00:00",
+  "planned_confirmation_deals_per_profile": 250000,
+  "planned_enlarged_attempts": 24000000,
+  "progress": "Maximum foundation occupancy reached, with finalfoundation counts retainedseparately; distinctobservedidentitycounts andstockpassesbegun arealso retained.",
+  "selection": "Train/validation selectfull,visible,eight-term andfull-informationrestartportfolio. No selection from confirmation,primary orreplication outcomes. No addedVegasgame.",
+  "source_edits_after_plan": "Any necessaryfixwillbe recorded explicitly; sizes,seeds, selectionrules willnotbeadaptedtosampledwinrates.",
+  "status": "fixed enlarged-evaluation plan recorded before new confirmation outcomes",
+  "tiers": [
+    "headline",
+    "scorecard"
+  ],
+  "training_protocol": "rollback-study.protocol.json",
+  "training_protocol_sha256": "1a8c6735fd33aef45948d013cab30d3bdf42f9a5cb2793fb5bfc23dd74fc7025",
+  "variants": {
+    "draw1_limited_rollback": {
+      "allow_foundation_to_tableau": true,
+      "allow_tableau_stack_splitting": true,
+      "draw_count": 1,
+      "k": 2,
+      "max_recycles": 3,
+      "n": 13,
+      "t": 7
+    },
+    "draw1_unlimited_rollback": {
+      "allow_foundation_to_tableau": true,
+      "allow_tableau_stack_splitting": true,
+      "draw_count": 1,
+      "k": 2,
+      "max_recycles": null,
+      "n": 13,
+      "t": 7
+    },
+    "draw3_limited_rollback": {
+      "allow_foundation_to_tableau": true,
+      "allow_tableau_stack_splitting": true,
+      "draw_count": 3,
+      "k": 2,
+      "max_recycles": 3,
+      "n": 13,
+      "t": 7
+    },
+    "draw3_unlimited_rollback": {
+      "allow_foundation_to_tableau": true,
+      "allow_tableau_stack_splitting": true,
+      "draw_count": 3,
+      "k": 2,
+      "max_recycles": null,
+      "n": 13,
+      "t": 7
+    }
+  }
+}

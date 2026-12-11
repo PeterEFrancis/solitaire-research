@@ -76,6 +76,8 @@ def save_parameter_record(
         },
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
+    if config.allow_foundation_to_tableau:
+        record["allow_foundation_to_tableau"] = True
     if evaluation is not None:
         record["metrics"] = {
             "wins": int(evaluation.wins),
@@ -117,6 +119,7 @@ def find_record_index(config: DeckConfig, data: dict[str, Any]) -> Optional[int]
             record.get("n"), record.get("k"), record.get("t"),
             record.get("draw_count", 1), record.get("max_recycles", 3),
             record.get("allow_tableau_stack_splitting", True),
+            record.get("allow_foundation_to_tableau", False),
         )
         if record_key == target:
             return index

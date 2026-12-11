@@ -1,0 +1,78 @@
+{
+  "base_seed": 2026121093,
+  "binary_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+  "chunk_seed": 9171490086246286165,
+  "collected_at_utc": "2026-12-10T18:44:13.223858+00:00",
+  "complete": true,
+  "config": {
+    "allow_foundation_to_tableau": true,
+    "allow_tableau_stack_splitting": true,
+    "draw_count": 3,
+    "k": 2,
+    "max_recycles": 3,
+    "n": 13,
+    "t": 7
+  },
+  "elapsed_seconds": 35.4345,
+  "frozen_weights_sha256": "010e373c3eb7089aa35e647666a8bed42f8f62d19a067edd4646309da6821dd2",
+  "max_steps": 1000,
+  "native_counters": {
+    "benchmark_cycles_bytes": 500000,
+    "benchmark_deals": 250000,
+    "benchmark_foundations_bytes": 250000,
+    "benchmark_observed_bytes": 250000,
+    "benchmark_outcomes_bytes": 250000,
+    "benchmark_peak_foundations_bytes": 250000,
+    "exact_fallbacks": 0,
+    "model_attempts": 250000,
+    "model_cutoffs": 1751,
+    "model_foundation_cards": 2841319,
+    "model_foundation_cards_squared": 100550367,
+    "model_foundation_returns": 7235089,
+    "model_rollback_attempts": 214244,
+    "model_steps": 44430017,
+    "model_wins": 33302
+  },
+  "outcomes": {
+    "cycles": {
+      "bytes": 500000,
+      "file": "rollback-large-sample-outcomes/headline.primary.draw3_limited_rollback.0250000.cycles.u16le.gz",
+      "gzip_sha256": "5c2301b176afbd70dcf06027a4a64aa684f2a7fb41a7f62fb96b145bea54df60",
+      "sha256": "80d01681ddaf23336508a8ef074a5d8c29d5b9af1ecc63c36407d5e616654d01"
+    },
+    "foundations": {
+      "bytes": 250000,
+      "file": "rollback-large-sample-outcomes/headline.primary.draw3_limited_rollback.0250000.foundations.u8.gz",
+      "gzip_sha256": "4201d9dcb6f5951f3fa7bf86b8e857d37b5d5dae70a8b0a562b348a9cd1ed70b",
+      "sha256": "499720c0ca50f2530f0c699e23f6ee7c11ca0f10afa782d9be02b364a36d65cb"
+    },
+    "observed": {
+      "bytes": 250000,
+      "file": "rollback-large-sample-outcomes/headline.primary.draw3_limited_rollback.0250000.observed.u8.gz",
+      "gzip_sha256": "15ac7b60332a42082d919b15daad475fafd3113286c1f28b4db094ffc48b7542",
+      "sha256": "757b3f5d69cad87483327ad9d5aa6f1f0eba8fd7e8c210cbb3781fe2732a8f8e"
+    },
+    "peak_foundations": {
+      "bytes": 250000,
+      "file": "rollback-large-sample-outcomes/headline.primary.draw3_limited_rollback.0250000.peak_foundations.u8.gz",
+      "gzip_sha256": "442346a68bbd2698528c9703c3cd133004e7ea515f146da2a8fcefda05261747",
+      "sha256": "cf15b4275e4cb03d9462fed67c7072869f940d7b860ba7f95f550ed30b1ed14c"
+    },
+    "wins": {
+      "bytes": 250000,
+      "file": "rollback-large-sample-outcomes/headline.primary.draw3_limited_rollback.0250000.wins.u8.gz",
+      "gzip_sha256": "4dc4ca7cd7d75c99a5c8f7b476c719ae4dcd573d183e70341a34764f6efd21e2",
+      "sha256": "c4bf76d0465a5827077b05e4b5c5d646cb5a71d71c383cca7c8af253b4885f44"
+    }
+  },
+  "policy": "full",
+  "protocol_sha256": "bcc77dbf1dbc3bd729fff68a36762cba2286f9e6b1f92f9b9773500c0639eb5c",
+  "sample_size": 250000,
+  "schema_version": 1,
+  "selected_policies_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0",
+  "split": "primary",
+  "start_index": 250000,
+  "threads": 8,
+  "tier": "headline",
+  "variant": "draw3_limited_rollback"
+}

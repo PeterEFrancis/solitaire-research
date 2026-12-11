@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Preserve the exact standalone independent audit reader and its successful execution log after temporary-directory cleanup.",
+  "archived_utc": "2026-12-10T19:50:18.445771+00:00",
+  "archive_only": true,
+  "audit_rerun_during_archiving": false,
+  "files": {
+    "reader": {
+      "file": "rollback-independent-audit/reader.py",
+      "sha256": "929e675875dd761f87dbb553c18fea7425add49a14c211571ec5280f14879f5a",
+      "bytes": 21330
+    },
+    "execution_log": {
+      "file": "rollback-independent-audit/execution.log",
+      "sha256": "38ecdbd7252855f30f4b1f01c07d291a21af7994a97c622cd366aea181e4f243",
+      "bytes": 1246
+    }
+  },
+  "scientific_input_sha256": {
+    "rollback-large-sample-study.json": "a781f4cc49f73105017bab72b4a36921623005ef405e72d05d9a83188e73461e",
+    "rollback-large-sample.protocol.json": "bcc77dbf1dbc3bd729fff68a36762cba2286f9e6b1f92f9b9773500c0639eb5c",
+    "rollback-large-sample-milestones.json": "bb99e357c14dd721d03e131be6f0e88bd4291ecf93beb07158d431cd499f15d7",
+    "rollback-study.selected-policies.json": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0"
+  },
+  "pre_archive_audit_sha256": "b6e17bf5c05fc2e5acecdef05d254d27754abaab8fc64d166940f950e80e8ee0",
+  "reader_dependencies": {
+    "python_as_executed": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+    "numpy_version": "2.5.5"
+  },
+  "reader_invocation_from_repository_root": "python3 original/brute_force/results/rollback-independent-audit/reader.py",
+  "reader_note": "The reader is preserved byte for byte as executed. Its ROOT constant records the original repository location; its only output is the audit artifact. NumPy must be available to reproduce the computation."
+}

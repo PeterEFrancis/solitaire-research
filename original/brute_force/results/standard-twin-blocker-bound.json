@@ -1,0 +1,53 @@
+{
+  "elapsed_count_seconds": 16.86267801374197,
+  "event_count": 66,
+  "event_families": {
+    "same_color_equal_rank_pair": true,
+    "single_card": true
+  },
+  "first_sum": "29211535168/1547845551525",
+  "first_sum_decimal": 0.018872383707288894,
+  "independent_monte_carlo_check": {
+    "event_multiplicity_counts": {
+      "0": 98317,
+      "1": 1446,
+      "2": 234,
+      "3": 3
+    },
+    "first_moment": 0.01923,
+    "games": 100000,
+    "method": "independent Python bitset predicate; random.Random.shuffle",
+    "second_binomial_moment": 0.00243,
+    "seed": 20261120,
+    "union_rate": 0.01683,
+    "used_in_deterministic_bound": false
+  },
+  "literature": {
+    "scope": "Known Type I family plus a restricted two-lock subset of known Type II; no claim of a new deadlock family",
+    "source": "Johan de Ruiter (2012), Counting Classes of Klondike Solitaire Configurations, sections 3.1 and 3.6",
+    "url": "https://theses.liacs.nl/pdf/2012-09JohandeRuiter.pdf"
+  },
+  "loss_lower": 0.016749373098124114,
+  "loss_lower_fraction": "6396327108137414005139723/381884567897874705175512000",
+  "method": "exact first two inclusion-exclusion sums; Bonferroni lower bound",
+  "reproduction_command": "python3 -m brute_force.blocker_counting --sample-games 100000 --seed 20261120 --output brute_force/results/standard-twin-blocker-bound.json",
+  "rule_scope": "52-card standard tableau; alternating colors; only kings fill empty columns; foundation ascending by suit; arbitrary stock rules",
+  "second_sum": "17249893385606285418011/8125203572295206493096000",
+  "second_sum_decimal": 0.002123010609164779,
+  "solvability_upper": 0.9832506269018759,
+  "source_sha256": {
+    "blocker_counting.py": "a94bdc473dfc1737c8abd3507cb6a88cf240f638a59dd50a1272c47703f1fb80",
+    "standard_bounds.py": "07970c1592b3167678af7298e0f984aaef69a83b39fc670431ea765071279b77",
+    "test_blocker_counting.py": "a53e767352f15700d7e5412a661c88986389306239e49cd93a625bd5d81bbb22"
+  },
+  "twin_position_restriction": "different tableau columns; each target has at least one initially buried card",
+  "verification": {
+    "command": "python3 -m unittest brute_force.test_blocker_counting -v",
+    "elapsed_seconds": 17.397,
+    "independent_joint_checks": [
+      "single+twin with shared target at restricted positions: 3!/(52)_6",
+      "two twins at four restricted two-deep positions: (4!)^3/(52)_12"
+    ],
+    "tests_passed": 9
+  }
+}

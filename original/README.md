@@ -5,11 +5,19 @@ It implements a Klondike-style game engine plus a stochastic player with 42
 tunable move-scoring parameters.
 
 The [expanded strategy guide](strategy-guide.md) compares saved models for
-draw-one and draw-three with limited or unlimited recycles, plus draw-one Vegas
-with one pass and no splitting of face-up tableau runs. Run a chosen model with
+draw-one and draw-three with limited or unlimited recycles, each with and without
+foundation-to-tableau returns, plus draw-one Vegas with one pass and no splitting
+of face-up tableau runs. Run a chosen model with
 `python3 -m solitaire.play_variant draw3_unlimited --policy full --seed 7`.
 The historical standard remains draw one with three recycles. Rule-specific
 weights are stored separately and loaded by `solitaire.variants`.
+
+The four new foundation-return profiles append `_rollback` to the corresponding
+non-Vegas name, for example `draw3_unlimited_rollback`. Only a foundation's top
+card may return, onto a legal tableau destination; Vegas retains its original
+rules. Each new profile has its own full, visible-only, and eight-feature
+policies, separately trained and confirmed. The new enlarged evaluation and
+progress statistics are retained separately under `rollback-large-sample`.
 
 Game shape is controlled by:
 
@@ -24,9 +32,9 @@ The 42 parameters score these move features:
 1. `safe_foundation`: moving a card to a foundation when the opposite color foundations have caught up enough that the move is unlikely to block tableau play.
 2. `reveal_hidden`: uncovering a face-down tableau card.
 3. `empty_king`: moving a king stack into an empty tableau column.
-4. `tableau_build`: moving cards into tableau structure.
+4. `tableau_build`: moving cards into tableau structure, including an allowed return from a foundation.
 5. `stock_action`: drawing or recycling the stock.
-6. `foundation_move`: moving any legal card to a foundation.
+6. `foundation_move`: signed foundation progress, +1 for a promotion and −1 for an allowed foundation return; returns are unavailable in the original profiles.
 7. `reveal_depth`: the number of hidden cards in a column being uncovered.
 8. `empty_source`: clearing a tableau column.
 9. `waste_to_tableau`: placing the waste card onto the tableau.
@@ -76,9 +84,18 @@ selectively freezing parameters while strategic features are tuned.
 
 ## Run tests
 
+The core engine and playback do not require third-party packages. The complete
+research suite includes confidence-interval checks that use optional SciPy.
+
 ```bash
+python3 -m pip install 'scipy>=1.14,<2'
 python3 -m unittest discover
 ```
+
+Set `ROLLBACK_NATIVE_TESTS=1` to include native foundation-return move and
+feature parity, legal rollback wins, and peak-versus-final progress tests.
+Plot generation needs Matplotlib separately; evidence `--check` commands do
+not require it.
 
 ## Play or train
 

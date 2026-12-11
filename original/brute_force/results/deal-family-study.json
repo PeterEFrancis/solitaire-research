@@ -1,0 +1,1239 @@
+{
+  "blocker_bound": {
+    "baseline_loss_lower": {
+      "denominator": "381884567897874705175512000",
+      "numerator": "6396327108137414005139723",
+      "value": 0.016749373098124114
+    },
+    "elapsed_seconds": 23.72266497462988,
+    "event_count": 88,
+    "first_sum": {
+      "denominator": "1547845551525",
+      "numerator": "31907860316",
+      "value": 0.020614369621415447
+    },
+    "loss_lower": {
+      "denominator": "127294855965958235058504000",
+      "numerator": "2350979924255652855817237",
+      "value": 0.018468773984742656
+    },
+    "pair_intersections": 3828,
+    "resource_extension": {
+      "first_sum": {
+        "denominator": "877961175",
+        "numerator": "1529396",
+        "value": 0.0017419859141265558
+      },
+      "new_new_intersection_sum": {
+        "denominator": "39005707898430000",
+        "numerator": "25818289531",
+        "value": 6.619105490465717e-07
+      },
+      "old_new_intersection_sum": {
+        "denominator": "154784400367944847500",
+        "numerator": "3393356512690063",
+        "value": 2.1923116958967217e-05
+      }
+    },
+    "scope": "one-card, two-column twin, and same-column shared-resource locks; any stock rules",
+    "second_sum": {
+      "denominator": "127294855965958235058504000",
+      "numerator": "273123287531451624575723",
+      "value": 0.0021455956366727928
+    },
+    "solvability_upper": {
+      "denominator": "127294855965958235058504000",
+      "numerator": "124943876041702582202686763",
+      "value": 0.9815312260152573
+    }
+  },
+  "finite_pass_draw_one_lower_bound": {
+    "denominator": "34660971087010492979175136878919680000000000",
+    "historical_lower": {
+      "denominator": "77811258016843059832113070080000000",
+      "numerator": "1",
+      "value": 1.2851610749996352e-35
+    },
+    "improvement_factor": 1.593808880082095e+18,
+    "numerator": "709961063716360322914679311",
+    "one_pass_emission_orders": "1289904147324",
+    "scope": "draw-one Klondike, even with zero stock recycles",
+    "stock_cards": 24,
+    "value": 2.0483011336702697e-17
+  },
+  "foundation_only": {
+    "all_ordered_deals": "80658175170943878571660636856403766975289505440883277824000000000000",
+    "braid_cache": {
+      "currsize": 60542,
+      "hits": 3285466,
+      "maxsize": null,
+      "misses": 60542
+    },
+    "destination_shapes": 102,
+    "elapsed_seconds": 4.456509277224541,
+    "n": 13,
+    "probability": 9.852400019727075e-06,
+    "probability_denominator": "72059707512365831404134912000000",
+    "probability_numerator": "709961063716360322914679311",
+    "rule_scope": "foundation-only moves, unrestricted reserve (draw-one unlimited recycles)",
+    "stock_cards": 24,
+    "suits": 4,
+    "tableau": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "winning_ordered_deals": "794676606645357285368646657171926845962199167361584463872000000"
+  },
+  "independent_positive_standard_count": {
+    "all_coefficients_agree": true,
+    "build": {
+      "binary_sha256": "fefea15e550bf657eae7c49274cf02c77e513da8ab020e991f8559ba58268d83",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-pthread",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/foundation_reference_native.cpp",
+        "-o",
+        "/var/folders/qr/5nz9_zgs2213mpl7z6xwyk6h0000gn/T/solitaire-family-audit-36domwhn/foundation-reference"
+      ],
+      "compiler_version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+    },
+    "coefficients": [
+      {
+        "count": "449900860933474030080",
+        "destination": [
+          0,
+          1,
+          13,
+          13
+        ],
+        "weight": "156"
+      },
+      {
+        "count": "1059218031165953218560",
+        "destination": [
+          0,
+          2,
+          12,
+          13
+        ],
+        "weight": "24336"
+      },
+      {
+        "count": "1946442650981034286080",
+        "destination": [
+          0,
+          3,
+          11,
+          13
+        ],
+        "weight": "535392"
+      },
+      {
+        "count": "2006436798297482664960",
+        "destination": [
+          0,
+          3,
+          12,
+          12
+        ],
+        "weight": "580008"
+      },
+      {
+        "count": "3000446976996906877440",
+        "destination": [
+          0,
+          4,
+          10,
+          13
+        ],
+        "weight": "4907760"
+      },
+      {
+        "count": "3197732279782042759680",
+        "destination": [
+          0,
+          4,
+          11,
+          12
+        ],
+        "weight": "17400240"
+      },
+      {
+        "count": "4016807853890301550080",
+        "destination": [
+          0,
+          5,
+          9,
+          13
+        ],
+        "weight": "22084920"
+      },
+      {
+        "count": "4442380377410677363200",
+        "destination": [
+          0,
+          5,
+          10,
+          12
+        ],
+        "weight": "114841584"
+      },
+      {
+        "count": "4592962310091437399040",
+        "destination": [
+          0,
+          5,
+          11,
+          11
+        ],
+        "weight": "93961296"
+      },
+      {
+        "count": "4756324092683942338560",
+        "destination": [
+          0,
+          6,
+          8,
+          13
+        ],
+        "weight": "53003808"
+      },
+      {
+        "count": "5484055320484307804160",
+        "destination": [
+          0,
+          6,
+          9,
+          12
+        ],
+        "weight": "382805280"
+      },
+      {
+        "count": "5883863999493498036480",
+        "destination": [
+          0,
+          6,
+          10,
+          11
+        ],
+        "weight": "918732672"
+      },
+      {
+        "count": "5027243045176610818560",
+        "destination": [
+          0,
+          7,
+          7,
+          13
+        ],
+        "weight": "35335872"
+      },
+      {
+        "count": "6079036853387304576000",
+        "destination": [
+          0,
+          7,
+          8,
+          12
+        ],
+        "weight": "689049504"
+      },
+      {
+        "count": "6799779541546789754880",
+        "destination": [
+          0,
+          7,
+          9,
+          11
+        ],
+        "weight": "2296831680"
+      },
+      {
+        "count": "7056344475701454286080",
+        "destination": [
+          0,
+          7,
+          10,
+          10
+        ],
+        "weight": "1684343232"
+      },
+      {
+        "count": "7131330945896460145920",
+        "destination": [
+          0,
+          8,
+          8,
+          11
+        ],
+        "weight": "1550361384"
+      },
+      {
+        "count": "7715352075558169109760",
+        "destination": [
+          0,
+          8,
+          9,
+          10
+        ],
+        "weight": "6316287120"
+      },
+      {
+        "count": "8043703967090190405888",
+        "destination": [
+          0,
+          9,
+          9,
+          9
+        ],
+        "weight": "1462103500"
+      },
+      {
+        "count": "1572019271788159434240",
+        "destination": [
+          1,
+          1,
+          12,
+          13
+        ],
+        "weight": "26364"
+      },
+      {
+        "count": "3543202194377172687360",
+        "destination": [
+          1,
+          2,
+          11,
+          13
+        ],
+        "weight": "1898208"
+      },
+      {
+        "count": "3651534661470041364480",
+        "destination": [
+          1,
+          2,
+          12,
+          12
+        ],
+        "weight": "2056392"
+      },
+      {
+        "count": "6242253654579506403840",
+        "destination": [
+          1,
+          3,
+          10,
+          13
+        ],
+        "weight": "25520352"
+      },
+      {
+        "count": "6648756173119043343360",
+        "destination": [
+          1,
+          3,
+          11,
+          12
+        ],
+        "weight": "90481248"
+      },
+      {
+        "count": "9218007353301797546496",
+        "destination": [
+          1,
+          4,
+          9,
+          13
+        ],
+        "weight": "159502200"
+      },
+      {
+        "count": "10184118262806310986240",
+        "destination": [
+          1,
+          4,
+          10,
+          12
+        ],
+        "weight": "829411440"
+      },
+      {
+        "count": "10525736016622742952960",
+        "destination": [
+          1,
+          4,
+          11,
+          11
+        ],
+        "weight": "678609360"
+      },
+      {
+        "count": "11793452134231316989440",
+        "destination": [
+          1,
+          5,
+          8,
+          13
+        ],
+        "weight": "516787128"
+      },
+      {
+        "count": "13576630386934508382720",
+        "destination": [
+          1,
+          5,
+          9,
+          12
+        ],
+        "weight": "3732351480"
+      },
+      {
+        "count": "14555202478342661076480",
+        "destination": [
+          1,
+          5,
+          10,
+          11
+        ],
+        "weight": "8957643552"
+      },
+      {
+        "count": "13291994087492278878720",
+        "destination": [
+          1,
+          6,
+          7,
+          13
+        ],
+        "weight": "918732672"
+      },
+      {
+        "count": "16037508933226305423360",
+        "destination": [
+          1,
+          6,
+          8,
+          12
+        ],
+        "weight": "8957643552"
+      },
+      {
+        "count": "17915756466003497418240",
+        "destination": [
+          1,
+          6,
+          9,
+          11
+        ],
+        "weight": "29858811840"
+      },
+      {
+        "count": "18583816669962919038720",
+        "destination": [
+          1,
+          6,
+          10,
+          10
+        ],
+        "weight": "21896462016"
+      },
+      {
+        "count": "16937707330291738636800",
+        "destination": [
+          1,
+          7,
+          7,
+          12
+        ],
+        "weight": "5971762368"
+      },
+      {
+        "count": "19831356199937689989120",
+        "destination": [
+          1,
+          7,
+          8,
+          11
+        ],
+        "weight": "53745861312"
+      },
+      {
+        "count": "21435146060474570780160",
+        "destination": [
+          1,
+          7,
+          9,
+          10
+        ],
+        "weight": "109482310080"
+      },
+      {
+        "count": "22466057624811705058560",
+        "destination": [
+          1,
+          8,
+          8,
+          10
+        ],
+        "weight": "73900559304"
+      },
+      {
+        "count": "23410007847872637255936",
+        "destination": [
+          1,
+          8,
+          9,
+          9
+        ],
+        "weight": "102639665700"
+      },
+      {
+        "count": "7668564739367086114560",
+        "destination": [
+          2,
+          2,
+          10,
+          13
+        ],
+        "weight": "20880288"
+      },
+      {
+        "count": "8166774362053210041600",
+        "destination": [
+          2,
+          2,
+          11,
+          12
+        ],
+        "weight": "74030112"
+      },
+      {
+        "count": "12962166283388196306432",
+        "destination": [
+          2,
+          3,
+          9,
+          13
+        ],
+        "weight": "382805280"
+      },
+      {
+        "count": "14315574317014919773440",
+        "destination": [
+          2,
+          3,
+          10,
+          12
+        ],
+        "weight": "1990587456"
+      },
+      {
+        "count": "14794035103392670540800",
+        "destination": [
+          2,
+          3,
+          11,
+          11
+        ],
+        "weight": "1628662464"
+      },
+      {
+        "count": "18314242483357567498752",
+        "destination": [
+          2,
+          4,
+          8,
+          13
+        ],
+        "weight": "1722623760"
+      },
+      {
+        "count": "21070099230946779492864",
+        "destination": [
+          2,
+          4,
+          9,
+          12
+        ],
+        "weight": "12441171600"
+      },
+      {
+        "count": "22581804745160906192640",
+        "destination": [
+          2,
+          4,
+          10,
+          11
+        ],
+        "weight": "29858811840"
+      },
+      {
+        "count": "22318373326038644574720",
+        "destination": [
+          2,
+          5,
+          7,
+          13
+        ],
+        "weight": "4134297024"
+      },
+      {
+        "count": "26902267844717175482880",
+        "destination": [
+          2,
+          5,
+          8,
+          12
+        ],
+        "weight": "40309395984"
+      },
+      {
+        "count": "30035985442068726489600",
+        "destination": [
+          2,
+          5,
+          9,
+          11
+        ],
+        "weight": "134364653280"
+      },
+      {
+        "count": "31150213057132124417280",
+        "destination": [
+          2,
+          5,
+          10,
+          10
+        ],
+        "weight": "98534079072"
+      },
+      {
+        "count": "23804422828557292247040",
+        "destination": [
+          2,
+          6,
+          6,
+          13
+        ],
+        "weight": "2756198016"
+      },
+      {
+        "count": "30291271108659678458880",
+        "destination": [
+          2,
+          6,
+          7,
+          12
+        ],
+        "weight": "71661148416"
+      },
+      {
+        "count": "35434637766278392561920",
+        "destination": [
+          2,
+          6,
+          8,
+          11
+        ],
+        "weight": "322475167872"
+      },
+      {
+        "count": "38283607331540174257920",
+        "destination": [
+          2,
+          6,
+          9,
+          10
+        ],
+        "weight": "656893860480"
+      },
+      {
+        "count": "37407993403822098140160",
+        "destination": [
+          2,
+          7,
+          7,
+          11
+        ],
+        "weight": "214983445248"
+      },
+      {
+        "count": "42345719085247351522560",
+        "destination": [
+          2,
+          7,
+          8,
+          10
+        ],
+        "weight": "1182408948864"
+      },
+      {
+        "count": "44113984988033846075904",
+        "destination": [
+          2,
+          7,
+          9,
+          9
+        ],
+        "weight": "821117325600"
+      },
+      {
+        "count": "46220755283927113220352",
+        "destination": [
+          2,
+          8,
+          8,
+          9
+        ],
+        "weight": "1108508389560"
+      },
+      {
+        "count": "20968493963123893874688",
+        "destination": [
+          3,
+          3,
+          8,
+          13
+        ],
+        "weight": "1263257424"
+      },
+      {
+        "count": "24119381452949284626432",
+        "destination": [
+          3,
+          3,
+          9,
+          12
+        ],
+        "weight": "9123525840"
+      },
+      {
+        "count": "25847566358734635863040",
+        "destination": [
+          3,
+          3,
+          10,
+          11
+        ],
+        "weight": "21896462016"
+      },
+      {
+        "count": "28226018991584166584832",
+        "destination": [
+          3,
+          4,
+          7,
+          13
+        ],
+        "weight": "8421716160"
+      },
+      {
+        "count": "34009512335271401144832",
+        "destination": [
+          3,
+          4,
+          8,
+          12
+        ],
+        "weight": "82111732560"
+      },
+      {
+        "count": "37962184489912026279936",
+        "destination": [
+          3,
+          4,
+          9,
+          11
+        ],
+        "weight": "273705775200"
+      },
+      {
+        "count": "39367403211556712113920",
+        "destination": [
+          3,
+          4,
+          10,
+          10
+        ],
+        "weight": "200717568480"
+      },
+      {
+        "count": "32555579064375940784640",
+        "destination": [
+          3,
+          5,
+          6,
+          13
+        ],
+        "weight": "15159089088"
+      },
+      {
+        "count": "41398889027118723555840",
+        "destination": [
+          3,
+          5,
+          7,
+          12
+        ],
+        "weight": "197068158144"
+      },
+      {
+        "count": "48407187279165058713600",
+        "destination": [
+          3,
+          5,
+          8,
+          11
+        ],
+        "weight": "886806711648"
+      },
+      {
+        "count": "52288044925157845332480",
+        "destination": [
+          3,
+          5,
+          9,
+          10
+        ],
+        "weight": "1806458116320"
+      },
+      {
+        "count": "44139572231777445012480",
+        "destination": [
+          3,
+          6,
+          6,
+          12
+        ],
+        "weight": "131378772096"
+      },
+      {
+        "count": "54471673208491372753920",
+        "destination": [
+          3,
+          6,
+          7,
+          11
+        ],
+        "weight": "1576545265152"
+      },
+      {
+        "count": "61636801121876605282560",
+        "destination": [
+          3,
+          6,
+          8,
+          10
+        ],
+        "weight": "4335499479168"
+      },
+      {
+        "count": "64202122332176445743616",
+        "destination": [
+          3,
+          6,
+          9,
+          9
+        ],
+        "weight": "3010763527200"
+      },
+      {
+        "count": "65052464636853030435840",
+        "destination": [
+          3,
+          7,
+          7,
+          10
+        ],
+        "weight": "2890332986112"
+      },
+      {
+        "count": "70982543419926653555712",
+        "destination": [
+          3,
+          7,
+          8,
+          9
+        ],
+        "weight": "10838748697920"
+      },
+      {
+        "count": "74358438531258645082368",
+        "destination": [
+          3,
+          8,
+          8,
+          8
+        ],
+        "weight": "2438718457032"
+      },
+      {
+        "count": "35962682543182087520256",
+        "destination": [
+          4,
+          4,
+          6,
+          13
+        ],
+        "weight": "10527145200"
+      },
+      {
+        "count": "45721946526231065739264",
+        "destination": [
+          4,
+          4,
+          7,
+          12
+        ],
+        "weight": "136852887600"
+      },
+      {
+        "count": "53454970748540012230656",
+        "destination": [
+          4,
+          4,
+          8,
+          11
+        ],
+        "weight": "615837994200"
+      },
+      {
+        "count": "57736773330376034700288",
+        "destination": [
+          4,
+          4,
+          9,
+          10
+        ],
+        "weight": "1254484803000"
+      },
+      {
+        "count": "38890263720799753067520",
+        "destination": [
+          4,
+          5,
+          5,
+          13
+        ],
+        "weight": "14211646020"
+      },
+      {
+        "count": "52703673490913187409920",
+        "destination": [
+          4,
+          5,
+          6,
+          12
+        ],
+        "weight": "492670395360"
+      },
+      {
+        "count": "65020068024144148016640",
+        "destination": [
+          4,
+          5,
+          7,
+          11
+        ],
+        "weight": "2956022372160"
+      },
+      {
+        "count": "73559429493082116756480",
+        "destination": [
+          4,
+          5,
+          8,
+          10
+        ],
+        "weight": "8129061523440"
+      },
+      {
+        "count": "76616446391581906349568",
+        "destination": [
+          4,
+          5,
+          9,
+          9
+        ],
+        "weight": "5645181613500"
+      },
+      {
+        "count": "69307711343874641341440",
+        "destination": [
+          4,
+          6,
+          6,
+          11
+        ],
+        "weight": "1970681581440"
+      },
+      {
+        "count": "82741360564764927728640",
+        "destination": [
+          4,
+          6,
+          7,
+          10
+        ],
+        "weight": "14451664930560"
+      },
+      {
+        "count": "90268656496820173564416",
+        "destination": [
+          4,
+          6,
+          8,
+          9
+        ],
+        "weight": "27096871744800"
+      },
+      {
+        "count": "95255200239810831005184",
+        "destination": [
+          4,
+          7,
+          7,
+          9
+        ],
+        "weight": "18064581163200"
+      },
+      {
+        "count": "99774625322896318996992",
+        "destination": [
+          4,
+          7,
+          8,
+          8
+        ],
+        "weight": "24387184570320"
+      },
+      {
+        "count": "56979601792595210234880",
+        "destination": [
+          5,
+          5,
+          5,
+          12
+        ],
+        "weight": "110850838956"
+      },
+      {
+        "count": "74917661171715559042560",
+        "destination": [
+          5,
+          5,
+          6,
+          11
+        ],
+        "weight": "2660420134944"
+      },
+      {
+        "count": "89428841740700112913920",
+        "destination": [
+          5,
+          5,
+          7,
+          10
+        ],
+        "weight": "9754873828128"
+      },
+      {
+        "count": "97559344138649929320960",
+        "destination": [
+          5,
+          5,
+          8,
+          9
+        ],
+        "weight": "18290388427740"
+      },
+      {
+        "count": "95310646837837918894080",
+        "destination": [
+          5,
+          6,
+          6,
+          10
+        ],
+        "weight": "13006498437504"
+      },
+      {
+        "count": "109708488709390381708800",
+        "destination": [
+          5,
+          6,
+          7,
+          9
+        ],
+        "weight": "65032492187520"
+      },
+      {
+        "count": "114907876431346770024960",
+        "destination": [
+          5,
+          6,
+          8,
+          8
+        ],
+        "weight": "43896932226576"
+      },
+      {
+        "count": "121243442404814938897920",
+        "destination": [
+          5,
+          7,
+          7,
+          8
+        ],
+        "weight": "58529242968768"
+      },
+      {
+        "count": "116912414745021271818240",
+        "destination": [
+          6,
+          6,
+          6,
+          9
+        ],
+        "weight": "14451664930560"
+      },
+      {
+        "count": "129198624356947080821760",
+        "destination": [
+          6,
+          6,
+          7,
+          8
+        ],
+        "weight": "78038990625024"
+      },
+      {
+        "count": "136315721432957827461120",
+        "destination": [
+          6,
+          7,
+          7,
+          7
+        ],
+        "weight": "34683995833344"
+      }
+    ],
+    "completed_shapes": 102,
+    "max_memory_mb": 8192,
+    "max_states": 20000000,
+    "method": "native positive forbidden matching",
+    "source": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "stats": {
+      "cache_hits": 88684466,
+      "cached_states": 8299617,
+      "elapsed_seconds": 26.5045,
+      "maximum_rss_bytes": 697753600,
+      "states_started": 8299617
+    },
+    "status": "complete",
+    "weighted_total": "51232405752059744520224075893207339008",
+    "winning_ordered_deals": "794676606645357285368646657171926845962199167361584463872000000"
+  },
+  "native_exhaustive_audits": [
+    {
+      "columns": 3,
+      "elapsed_seconds": 0.004503084,
+      "exhaustive": true,
+      "games": 40320,
+      "n": 2,
+      "rate": 0.7142857142857143,
+      "recurrence_wins": 28800,
+      "seed": 2026112007,
+      "shuffle": "SplitMix64-derived worker seeds plus rejection-sampled Fisher-Yates",
+      "suits": 4,
+      "threads": 8,
+      "wins": 28800
+    },
+    {
+      "columns": 3,
+      "elapsed_seconds": 0.030293156,
+      "exhaustive": true,
+      "games": 362880,
+      "n": 3,
+      "rate": 0.5333333333333333,
+      "recurrence_wins": 193536,
+      "seed": 2026112007,
+      "shuffle": "SplitMix64-derived worker seeds plus rejection-sampled Fisher-Yates",
+      "suits": 3,
+      "threads": 8,
+      "wins": 193536
+    }
+  ],
+  "native_standard_sample_audit": {
+    "columns": 7,
+    "elapsed_seconds": 17.442316273,
+    "exhaustive": false,
+    "expected_wins_from_exact_count": 985.2400019727074,
+    "games": 100000000,
+    "interpretation": "Independent consistency check; the exact result does not depend on sampling or PRNG quality.",
+    "n": 13,
+    "rate": 9.5e-06,
+    "seed": 2026112007,
+    "shuffle": "SplitMix64-derived worker seeds plus rejection-sampled Fisher-Yates",
+    "standard_deviations_from_exact_expectation": -1.1227085893951978,
+    "suits": 4,
+    "threads": 8,
+    "wins": 950
+  },
+  "provenance": {
+    "build": {
+      "binary_sha256": "8198f12b2f11422ebeda5437997349d440b4e44e19befc92ffb7e57ac70a2257",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "-pthread",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/foundation_audit.cpp",
+        "-o",
+        "/var/folders/qr/5nz9_zgs2213mpl7z6xwyk6h0000gn/T/solitaire-family-audit-36domwhn/foundation-audit"
+      ],
+      "compiler_version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+    },
+    "elapsed_seconds": 79.0349737405777,
+    "git_head": "0f5a06d995322d0c5d615056abfda6431fa04fd0",
+    "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+    "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+    "source_sha256": {
+      "blocker_counting.py": "a94bdc473dfc1737c8abd3507cb6a88cf240f638a59dd50a1272c47703f1fb80",
+      "deal_family_study.py": "91321f61eb6afbfcd9c07b02fa017a53dbba451d4275363ae81d09f3c8e1c586",
+      "foundation_audit.cpp": "951b7fd61fe99fde06b071588ef7e22d2a826fdf12000f004a639f696bc70e88",
+      "foundation_counting.py": "58f4852219c96bc2af6c88c297921ff011bb62b21a3e40fe67af54aa853885d6",
+      "foundation_reference_native.cpp": "0ff88c56b5e20b5212e00942b3980d4dec41e547758a4bbb4af6423831c34b10",
+      "resource_blockers.py": "83e809ca8d7dbfcc2efd32f5224f728fc9a96e3e0ac9df11d514ab267f86b0e4",
+      "standard_bounds.py": "07970c1592b3167678af7298e0f984aaef69a83b39fc670431ea765071279b77",
+      "test_blocker_counting.py": "a53e767352f15700d7e5412a661c88986389306239e49cd93a625bd5d81bbb22",
+      "test_foundation_counting.py": "5a253904ce48a6e4734eaa09848f7c76308ada5bedb9d7947d770f5dce31dd89",
+      "test_resource_blockers.py": "7276a4df4359e674a83e7c85636d91ffd2f9467991f038daea0c46ee7d6ce6fc"
+    }
+  },
+  "schema_version": 1,
+  "status": "exact combinatorial results with independently simulated audits"
+}

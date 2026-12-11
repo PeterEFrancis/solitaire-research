@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ DEFAULT_VARIANT_POLICY_PATH = (
     Path(__file__).resolve().parent.parent
     / "brute_force/results/variant-study.selected-policies.json"
 )
+DEFAULT_ROLLBACK_POLICY_PATH = DEFAULT_VARIANT_POLICY_PATH.with_name("rollback-study.selected-policies.json")
 VARIANT_CONFIGS = {
     "draw1_limited": DeckConfig(n=13, k=2, t=7),
     "draw1_unlimited": DeckConfig(n=13, k=2, t=7, max_recycles=None),
@@ -22,6 +24,11 @@ VARIANT_CONFIGS = {
     "draw3_unlimited": DeckConfig(n=13, k=2, t=7, draw_count=3, max_recycles=None),
     "vegas": DeckConfig(n=13, k=2, t=7, max_recycles=0, allow_tableau_stack_splitting=False),
 }
+ROLLBACK_BASE_VARIANTS = tuple(name for name in VARIANT_CONFIGS if name != "vegas")
+for _base in ROLLBACK_BASE_VARIANTS:
+    VARIANT_CONFIGS[f"{_base}_rollback"] = replace(
+        VARIANT_CONFIGS[_base], allow_foundation_to_tableau=True,
+    )
 POLICY_NAMES = ("full", "simple_eight", "visible", "profit")
 
 
@@ -32,12 +39,23 @@ def variant_config(variant_id: str) -> DeckConfig:
         raise ValueError(f"unknown variant {variant_id!r}; choose from {tuple(VARIANT_CONFIGS)}") from error
 
 
+def default_variant_policy_path(variant_id: str) -> Path:
+    """Select the separate completed study for the requested rule family."""
+    config = variant_config(variant_id)
+    return DEFAULT_ROLLBACK_POLICY_PATH if config.allow_foundation_to_tableau else DEFAULT_VARIANT_POLICY_PATH
+
+
 def config_record(config: DeckConfig) -> dict[str, Any]:
-    return {
+    record = {
         "n": config.n, "k": config.k, "t": config.resolved_tableau_columns(),
         "draw_count": config.draw_count, "max_recycles": config.max_recycles,
         "allow_tableau_stack_splitting": config.allow_tableau_stack_splitting,
     }
+    # Historical frozen records predate this optional rule. Keep their byte
+    # representation intact, while making every enabled rule explicit.
+    if config.allow_foundation_to_tableau:
+        record["allow_foundation_to_tableau"] = True
+    return record
 
 
 def parse_policy_parameters(value: object) -> list[float]:
@@ -66,7 +84,7 @@ def load_variant_policy(
     variant_id: str,
     *,
     policy: str = "full",
-    path: Path = DEFAULT_VARIANT_POLICY_PATH,
+    path: Path | None = None,
 ) -> tuple[DeckConfig, list[float]]:
     """Load an explicit named profile, refusing mismatched rules or missing profiles.
 
@@ -77,6 +95,7 @@ def load_variant_policy(
     must agree. This loader never falls back to another variant's weights.
     """
     config = variant_config(variant_id)
+    path = default_variant_policy_path(variant_id) if path is None else path
     if policy not in POLICY_NAMES:
         raise ValueError(f"unknown policy {policy!r}; choose from {POLICY_NAMES}")
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -95,6 +114,9 @@ def load_variant_policy(
         or type(recorded_config[name]) is not type(expected)
         for name, expected in expected_config.items()
     ):
+        raise ValueError(f"stored rules do not match variant {variant_id!r}")
+    recorded_rollback = recorded_config.get("allow_foundation_to_tableau", False)
+    if type(recorded_rollback) is not bool or recorded_rollback != config.allow_foundation_to_tableau:
         raise ValueError(f"stored rules do not match variant {variant_id!r}")
     named = record.get("policies", {})
     if not isinstance(named, dict):

@@ -18,6 +18,7 @@ from typing import Any
 import zlib
 
 from solitaire.player import PARAMETER_NAMES
+from .historical_native import matching_source
 
 
 SOURCE_DIRECTORY = Path(__file__).resolve().parent
@@ -29,6 +30,8 @@ PROFILES = {
     "draw3_unlimited": (3, None, True),
     "vegas": (1, 0, False),
 }
+ROLLBACK_PROFILES = {name + "_rollback": rules for name, rules in PROFILES.items() if name != "vegas"}
+ALL_PROFILES = {**PROFILES, **ROLLBACK_PROFILES}
 SIMPLE_FEATURES = {
     "safe_foundation", "reveal_hidden", "tableau_build", "stock_action",
     "waste_to_tableau", "reveal_depth", "recycle", "productive_stack_length",
@@ -115,22 +118,25 @@ def verify_weights(weights: dict[str, Any], profile: str, label: str,
                 and math.isfinite(value), f"{label}.{name}: invalid weight")
         if allowed is not None and name not in allowed:
             require(value == 0, f"{label}.{name}: feature outside allowed information mask")
-    if PROFILES[profile][1] is None:
+    if ALL_PROFILES[profile][1] is None:
         for name in ("recycle_pressure", "waste_play_recycle_pressure"):
             require(weights[name] == 0, f"{label}.{name}: unlimited pressure must be disabled")
 
 
 def normalized(weights: dict[str, Any], profile: str) -> dict[str, Any]:
     result = dict(weights)
-    if PROFILES[profile][1] is None:
+    if ALL_PROFILES[profile][1] is None:
         result.update(recycle_pressure=0.0, waste_play_recycle_pressure=0.0)
     return result
 
 
 def config_for(profile: str) -> dict[str, Any]:
-    draw, recycles, splitting = PROFILES[profile]
-    return dict(n=13, k=2, t=7, draw_count=draw, max_recycles=recycles,
-                allow_tableau_stack_splitting=splitting)
+    draw, recycles, splitting = ALL_PROFILES[profile]
+    result = dict(n=13, k=2, t=7, draw_count=draw, max_recycles=recycles,
+                  allow_tableau_stack_splitting=splitting)
+    if profile in ROLLBACK_PROFILES:
+        result["allow_foundation_to_tableau"] = True
+    return result
 
 
 def expected_statistics(wins: int, cards: bytes) -> dict[str, Any]:
@@ -208,7 +214,7 @@ def verify_study(prefix: Path = DEFAULT_PREFIX, *, binary: Path | None = None) -
     options = protocol["options"]
     profiles = options["profiles"]
     require(isinstance(profiles, list) and profiles and len(set(profiles)) == len(profiles)
-            and set(profiles) <= set(PROFILES), "protocol: invalid profiles")
+            and set(profiles) <= set(ALL_PROFILES), "protocol: invalid profiles")
     for name in ("frozen", "training", "confirmation"):
         require(set(documents[name]["variants"]) == set(profiles), f"{name}: profile set differs from protocol")
     for name in ("train_deals", "validation_deals", "test_deals", "max_steps", "threads"):
@@ -229,9 +235,9 @@ def verify_study(prefix: Path = DEFAULT_PREFIX, *, binary: Path | None = None) -
         (SOURCE_DIRECTORY / "native_solver.cpp", protocol["native_source_sha256"], "native source"),
         (SOURCE_DIRECTORY / "variant_study.py", protocol["experiment_source_sha256"], "experiment source"),
     ):
-        if path.is_file():
-            compare(sha256(path), expected, label + " SHA-256")
-            available_hashes += 1
+        selected_source = matching_source(path.name, expected, current=path)
+        compare(sha256(selected_source), expected, label + " SHA-256")
+        available_hashes += 1
     build_path = Path(str(prefix) + ".build.json")
     if build_path.is_file():
         build = read_json(build_path)
@@ -263,6 +269,9 @@ def verify_study(prefix: Path = DEFAULT_PREFIX, *, binary: Path | None = None) -
         selected, trained, confirmed = (doc["variants"][profile] for doc in (frozen, training, report))
         for name, row in (("frozen", selected), ("training", trained), ("confirmation", confirmed)):
             compare(row["config"], config_for(profile), f"{profile}.{name}.config")
+            rollback = row["config"].get("allow_foundation_to_tableau", False)
+            require(type(rollback) is bool and rollback == (profile in ROLLBACK_PROFILES),
+                    f"{profile}.{name}.config: foundation rollback differs from named rules")
         families = {"full", "visible", "simple_eight"} | ({"profit"} if profile == "vegas" else set())
         require(set(selected["policies"]) == families, f"{profile}: wrong policy families")
         require(set(trained["validation"]) == families, f"{profile}: wrong validation families")

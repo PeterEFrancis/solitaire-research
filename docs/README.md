@@ -19,6 +19,15 @@ shows one selected single-attempt computer player per variant, with the Vegas
 player selected for earnings; compact playable scorecards have their own section.
 Older results remain in the research data and Git history.
 
+The four non-Vegas foundation-return variants are an additive study. The report
+generator auto-detects `rollback-study.protocol.json` and requires all training,
+selection, confirmation, enlarged primary/replication, and milestone evidence to
+be complete before including them. It also accepts `--rollback-prefix` and
+`--rollback-large-report` for an explicitly selected extension. New progress
+graphs use recorded maximum foundation counts, because terminal counts can fall
+after returns, and keep separate image names. The original five-rule evidence
+and Vegas payout data are retained.
+
 The page-building script preserves the guide's content, gives section headings stable IDs,
 and resolves repository-relative evidence links to GitHub. It validates local
 link targets and requires no third-party Python packages. `docs/index.md` is

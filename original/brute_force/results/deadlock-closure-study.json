@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-20",
+  "prior_work": [
+    {
+      "title": "Bjarnason, Tadepalli and Fern (2007), Searching Solitaire in Real Time, section 4.1",
+      "url": "https://web.engr.oregonstate.edu/~tadepall/papers/solitaire.pdf"
+    },
+    {
+      "title": "de Ruiter (2012), Counting Classes of Klondike Solitaire Configurations",
+      "url": "https://theses.liacs.nl/pdf/2012-09JohandeRuiter.pdf"
+    },
+    {
+      "title": "Waller (2023), Klondike Solitaire with Quantum Safety",
+      "url": "https://jack.waller.systems/Dissertation.pdf"
+    }
+  ],
+  "provenance": {
+    "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+    "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+    "qualification": "hashes identify final source and tests; timings are actual earlier runs as qualified above; this record transcribes observed results, not a new execution",
+    "source_sha256": {
+      "deadlock_closure.py": "39a7a1acae003418aefebe3d0b9c30939bd164711703d35b6d048c9e19f3828a",
+      "test_deadlock_closure.py": "800cfa08350ae8a9a0ae5d5d1a5c41b22a14e35d7bece7eb727d9a6e5a60ad72"
+    }
+  },
+  "reproduction": {
+    "basic_sample": "python3 -m brute_force.deadlock_closure --games 1000000 --seed 2026112001 --free-stock-supports --free-king-spaces",
+    "n3_validation_python": "from itertools import permutations\nfrom pathlib import Path\nimport random\nfrom brute_force.deadlock_closure import DeadlockClosure\nfrom brute_force.solvability import SolvabilityDataset, iter_canonical_suit_patterns\nfrom solitaire.game import DeckConfig\nD=SolvabilityDataset.load(Path(\"brute_force/results/k2_n3_t3.json\"))\nP=list(iter_canonical_suit_patterns(3)); O=list(permutations(range(3)))\nC=DeadlockClosure(DeckConfig(n=3,k=2)); R=random.Random(2026112003)\nfound=exact_losses=false_positives=0\nfor _ in range(100000):\n    index=R.randrange(D.deal_count); pattern,rank_index=divmod(index,6**4)\n    orders=[None]*4\n    for suit in range(3,-1,-1):\n        rank_index,choice=divmod(rank_index,6); orders[suit]=O[choice]\n    counts=[0]*4; deal=[]\n    for suit in P[pattern]:\n        deal.append(suit*3+orders[suit][counts[suit]]); counts[suit]+=1\n    result=C.analyze(deal,validate=False); win=D.is_solvable(index)\n    found+=result.certifies_loss; exact_losses+=not win\n    false_positives+=result.certifies_loss and win\n    if result.certifies_loss: assert C.verify_certificate(deal,result)\nassert (found,exact_losses,false_positives)==(790,800,0)\nprint(found,exact_losses,false_positives)\n",
+    "refined_sample": "python3 -m brute_force.deadlock_closure --games 1000000 --seed 2026112001",
+    "working_directory": "original"
+  },
+  "saved_label_validation": {
+    "dataset_metadata_sha256": {
+      "k2_n2_t3.json": "3402dad61affeeb3ca0e527b2662874120ccd5308f8e53b8c64d71a86d0016ae",
+      "k2_n3_t3.json": "053ffd0f25097431389875e95ce368595f4c7ef98dfefb2f3935a3132bde9cb5"
+    },
+    "n2": {
+      "canonical_deals": 5040,
+      "certified_losses": 36,
+      "exact_losses": 36,
+      "false_positives": 0,
+      "scope": "complete saved dataset"
+    },
+    "n3": {
+      "certified_losses": 790,
+      "elapsed_seconds": 9.04001522064209,
+      "exact_losses": 800,
+      "false_positives": 0,
+      "independent_certificates_verified": 790,
+      "sampled_deals": 100000,
+      "sampling": "uniform random indices with replacement in suit-pattern-rank-product-v1 dataset",
+      "seed": 2026112003
+    }
+  },
+  "schema_version": 1,
+  "scope": {
+    "certificate": "nonempty closed never-exposed set; independently checked",
+    "deck_cards": 52,
+    "negative_result": "failure to certify loss does not establish winnability",
+    "sound_for": "ordinary alternating-color Klondike; King-only spaces; any stock permutation, draw count or recycle allowance; partial built groups and foundation rollback allowed",
+    "stock": "all stock cards immediately accessible for foundation purposes; support reachability tracked separately",
+    "suits": 4,
+    "tableau": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "standard_sample": {
+    "additional_refined_losses_over_single_pile": 29436,
+    "basic_closure_losses": 21707,
+    "basic_closure_rate": 0.021707,
+    "exploratory_pilot": {
+      "basic_closure_losses": 217,
+      "both_refinements_losses": 408,
+      "games": 10000,
+      "single_pile_losses": 121,
+      "stock_support_refinement_only_losses": 350,
+      "use": "refinements were selected after inspecting this pilot; do not treat it as independent confirmation"
+    },
+    "games": 1000000,
+    "refined_closure_losses": 41258,
+    "refined_closure_rate": 0.041258,
+    "seed": 2026112001,
+    "shuffle": "Python random.Random.shuffle; repeated shuffles of the same list; numerical inference interprets pseudorandom shuffles as IID uniform deals",
+    "single_pile_losses": 11822,
+    "single_pile_rate": 0.011822,
+    "untouched_tail": {
+      "basic_closure_losses": 21490,
+      "basic_closure_rate": 0.021707070707070706,
+      "games": 990000,
+      "qualification": "continuation after pilot with fixed refined classifier; no confidence interval computed here",
+      "refined_closure_losses": 40850,
+      "refined_closure_rate": 0.041262626262626265,
+      "single_pile_losses": 11701,
+      "single_pile_rate": 0.011819191919191918
+    }
+  },
+  "status": "reproduction of established optimistic reachability ideas; no novelty or exact full-deal probability claim",
+  "tests": {
+    "command": "python3 -m unittest brute_force.test_deadlock_closure -v",
+    "elapsed_seconds": 15.947,
+    "independent_checks": [
+      "saved exact n2 labels",
+      "exact state-graph solver for all positive certificates in 10000 generated n3/t4 deals, seed 2026112002",
+      "explicit single-pile and cross-pile deadlocks",
+      "explicit King-space lock and stock-support lock",
+      "independent closed-set certificate verifier",
+      "stock-order invariance on a small witness"
+    ],
+    "tests_passed": 10
+  },
+  "timings": {
+    "basic_deals_per_second": 10087.98209762165,
+    "basic_elapsed_seconds": 99.12785236164927,
+    "includes": "Python shuffling, selected closure, and single-pile predicate",
+    "qualification": "exploratory runs with concurrent agent workloads; not a controlled performance comparison. The basic run used the earlier basic-only source; current flags reproduce its classification rules.",
+    "refined_deals_per_second": 4447.884915116791,
+    "refined_elapsed_seconds": 224.82596089690924
+  }
+}

@@ -1,0 +1,17 @@
+test_default_matches_historical_binary (brute_force.test_native_variants.NativeVariantBenchmarkTests.test_default_matches_historical_binary) ... skipped 'set NATIVE_SOLVER_REFERENCE_BINARY for historical parity'
+test_default_options_preserve_outcomes (brute_force.test_native_variants.NativeVariantBenchmarkTests.test_default_options_preserve_outcomes) ... ok
+test_indexed_foundations_match_totals_and_thread_order (brute_force.test_native_variants.NativeVariantBenchmarkTests.test_indexed_foundations_match_totals_and_thread_order) ... ok
+test_variants_reject_exact_checkpoints_and_invalid_rules (brute_force.test_native_variants.NativeVariantBenchmarkTests.test_variants_reject_exact_checkpoints_and_invalid_rules) ... ok
+test_all_variant_features_match_python_on_reachable_states (brute_force.test_native_variants.NativeVariantRulesTests.test_all_variant_features_match_python_on_reachable_states) ... ok
+test_draw_three_short_packet_and_recycle_order (brute_force.test_native_variants.NativeVariantRulesTests.test_draw_three_short_packet_and_recycle_order) ... ok
+test_foundation_totals_and_cutoffs_cover_each_stop_reason (brute_force.test_native_variants.NativeVariantRulesTests.test_foundation_totals_and_cutoffs_cover_each_stop_reason) ... ok
+test_no_splitting_moves_complete_exposed_run (brute_force.test_native_variants.NativeVariantRulesTests.test_no_splitting_moves_complete_exposed_run) ... ok
+test_unlimited_keys_pressure_and_more_than_255_recycles (brute_force.test_native_variants.NativeVariantRulesTests.test_unlimited_keys_pressure_and_more_than_255_recycles) ... ok
+test_outcomes_are_in_deal_order_across_threads (brute_force.test_benchmark_outcomes.BenchmarkOutcomesTests.test_outcomes_are_in_deal_order_across_threads) ... ok
+test_outcomes_match_aggregate_and_do_not_change_search (brute_force.test_benchmark_outcomes.BenchmarkOutcomesTests.test_outcomes_match_aggregate_and_do_not_change_search) ... ok
+test_outcomes_reject_nonbenchmark_and_overriding_modes (brute_force.test_benchmark_outcomes.BenchmarkOutcomesTests.test_outcomes_reject_nonbenchmark_and_overriding_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 10.852s
+
+OK (skipped=1)

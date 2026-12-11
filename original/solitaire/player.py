@@ -5,6 +5,7 @@ import math
 import random
 from typing import Optional, Sequence
 
+from .cards import Card
 from .game import DeckConfig, GameState, Move, MoveKind
 
 
@@ -215,7 +216,12 @@ def move_features(state: GameState, move: Move) -> tuple[float, ...]:
     empty_king = 1.0 if fills_empty_with_king else 0.0
     tableau_build = float(move.count) if move.kind.endswith("_to_tableau") else 0.0
     stock_action = 1.0 if move.kind in (MoveKind.DRAW, MoveKind.RECYCLE) else 0.0
-    foundation_move = 1.0 if foundation_card_for_move(state, move) else 0.0
+    # Signed one-card foundation change gives rollback policies a dedicated
+    # return penalty without altering the 42-feature historical score vector.
+    foundation_move = (
+        -1.0 if move.kind == MoveKind.FOUNDATION_TO_TABLEAU
+        else 1.0 if foundation_card_for_move(state, move) else 0.0
+    )
     reveal_depth = float(hidden_cards_revealed_from_column(state, move))
     empty_source = 1.0 if empties_source else 0.0
     waste_to_tableau = 1.0 if move.kind == MoveKind.WASTE_TO_TABLEAU else 0.0
@@ -556,6 +562,10 @@ def moving_card_for_move(state: GameState, move: Move):
         source = state.tableau[move.source_index]
         if move.count <= len(source):
             return source[-move.count]
+    if move.kind == MoveKind.FOUNDATION_TO_TABLEAU and move.source_index is not None:
+        suit = move.source_index
+        if 0 <= suit < len(state.foundations) and state.foundations[suit] > 0:
+            return Card(suit, state.foundations[suit], True)
     return None
 
 

@@ -1,0 +1,17 @@
+Verified headline primary draw1_limited_rollback 2500000 1424794
+Verified scorecard primary draw1_limited_rollback 2500000 1222660
+Verified headline primary draw1_unlimited_rollback 2500000 1480340
+Verified scorecard primary draw1_unlimited_rollback 2500000 1239022
+Verified headline primary draw3_limited_rollback 2500000 335826
+Verified scorecard primary draw3_limited_rollback 2500000 288670
+Verified headline primary draw3_unlimited_rollback 2500000 488779
+Verified scorecard primary draw3_unlimited_rollback 2500000 398189
+Verified headline replication draw1_limited_rollback 500000 285282
+Verified scorecard replication draw1_limited_rollback 500000 244736
+Verified headline replication draw1_unlimited_rollback 500000 296616
+Verified scorecard replication draw1_unlimited_rollback 500000 248215
+Verified headline replication draw3_limited_rollback 500000 67011
+Verified scorecard replication draw3_limited_rollback 500000 57758
+Verified headline replication draw3_unlimited_rollback 500000 98079
+Verified scorecard replication draw3_unlimited_rollback 500000 79754
+Audit saved: /Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/rollback-large-sample-independent-audit.json

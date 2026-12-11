@@ -16,11 +16,12 @@ import json
 from pathlib import Path
 from typing import Any, Sequence
 
+from .cards import Card
 from .game import GameState, Move, MoveKind, new_game
 from .player import FiveParameterPlayer, PARAMETER_NAMES
 from .variants import (
-    DEFAULT_VARIANT_POLICY_PATH, POLICY_NAMES, VARIANT_CONFIGS, config_record,
-    load_variant_policy, parse_policy_parameters,
+    POLICY_NAMES, VARIANT_CONFIGS, config_record,
+    default_variant_policy_path, load_variant_policy, parse_policy_parameters,
 )
 
 
@@ -36,7 +37,8 @@ def native_policy_moves(state: GameState) -> tuple[Move, ...]:
     result = []
     used_empty = set()
     for move in state.legal_moves():
-        if move.kind in (MoveKind.WASTE_TO_TABLEAU, MoveKind.TABLEAU_TO_TABLEAU):
+        if move.kind in (MoveKind.WASTE_TO_TABLEAU, MoveKind.TABLEAU_TO_TABLEAU,
+                         MoveKind.FOUNDATION_TO_TABLEAU):
             if not state.tableau[move.dest_index]:
                 if (
                     move.kind == MoveKind.TABLEAU_TO_TABLEAU
@@ -63,6 +65,9 @@ def describe_move(state: GameState, move: Move, next_state: GameState) -> str:
         return f"Move {state.tableau[move.source_index][-1]} from T{move.source_index + 1} to foundation"
     if move.kind == MoveKind.WASTE_TO_TABLEAU:
         return f"Move {state.waste[-1]} from waste to T{move.dest_index + 1}"
+    if move.kind == MoveKind.FOUNDATION_TO_TABLEAU:
+        card = Card(move.source_index, state.foundations[move.source_index], True)
+        return f"Move {card} from foundation to T{move.dest_index + 1}"
     card = state.tableau[move.source_index][-move.count]
     return f"Move {move.count}-card run headed by {card} from T{move.source_index + 1} to T{move.dest_index + 1}"
 
@@ -191,12 +196,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("variant", choices=tuple(VARIANT_CONFIGS))
     parser.add_argument("--policy", choices=(*POLICY_NAMES, "portfolio"), default="full")
-    parser.add_argument("--policy-file", type=Path, default=DEFAULT_VARIANT_POLICY_PATH)
+    parser.add_argument("--policy-file", type=Path, default=None,
+                        help="selected policies; defaults to the matching base or rollback study")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--max-steps", type=int, default=1000)
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
+    args.policy_file = args.policy_file or default_variant_policy_path(args.variant)
     if args.max_steps < 1:
         parser.error("max-steps must be positive")
     if args.output is not None and args.output.resolve() == args.policy_file.resolve():

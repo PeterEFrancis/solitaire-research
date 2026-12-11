@@ -22,6 +22,7 @@ import tempfile
 from solitaire.player import PARAMETER_NAMES
 from .compare_policies import write_report
 from . import progress_native
+from .historical_native import archived_builders, builder_hashes, matching_builder, matching_source
 from .progress_study import LABELS, digest, policy, threshold_curve, validate_observed
 from .variant_study import PROFILES, configuration
 from .vegas_earnings import RESULTS
@@ -54,8 +55,7 @@ def frozen_inputs(results_dir):
         raise ValueError("frozen policies changed after original confirmation")
     if original["options"]["max_steps"] != MAX_STEPS or SEED in original["seeds"].values():
         raise ValueError("validation must preserve the move budget and use a fresh seed")
-    if original["native_source_sha256"] != digest(progress_native.SOURCE.read_bytes()):
-        raise ValueError("native playing source changed since the original study")
+    matching_source("native_solver.cpp", original["native_source_sha256"], current=progress_native.SOURCE)
     policies = {}
     for profile in PROFILES:
         selected = frozen["variants"][profile]
@@ -69,15 +69,23 @@ def frozen_inputs(results_dir):
     return hashes, policies
 
 
-def source_hashes():
-    return {"native_source_sha256": digest(progress_native.SOURCE.read_bytes()),
-            "observed_source_sha256": digest(progress_native.generate_source(
-                progress_native.SOURCE.read_text()).encode()),
-            "builder_sha256": digest(Path(progress_native.__file__).read_bytes())}
+def source_hashes(expected=None):
+    builder = progress_native
+    if expected is not None:
+        requested = {"source": expected["native_source_sha256"],
+                     "generated_source": expected["observed_source_sha256"],
+                     "builder": expected["builder_sha256"]}
+        builder = matching_builder("progress", progress_native, requested)
+    hashes = builder_hashes("progress", builder)
+    return {"native_source_sha256": hashes["source"],
+            "observed_source_sha256": hashes["generated_source"],
+            "builder_sha256": hashes["builder"]}
 
 
 def verify_manifest(manifest, binary=None):
-    expected = source_hashes()
+    expected = source_hashes({"native_source_sha256": manifest["source"]["sha256"],
+                              "observed_source_sha256": manifest["generated_source"]["sha256"],
+                              "builder_sha256": manifest["builder"]["sha256"]})
     if (manifest.get("schema_version") != 1
             or manifest["source"]["sha256"] != expected["native_source_sha256"]
             or manifest["generated_source"]["sha256"] != expected["observed_source_sha256"]
@@ -94,6 +102,22 @@ def verify_manifest(manifest, binary=None):
 
 def protocol_body(results_dir):
     hashes, _ = frozen_inputs(results_dir)
+    original = json.loads((results_dir / "variant-study.protocol.json").read_bytes())
+    protocol_path = results_dir / PROTOCOL_FILE
+    if protocol_path.exists():
+        # Recorded hashes select the version, then exact source and generated
+        # text are independently recomputed; copied hashes cannot pass alone.
+        sources = source_hashes(json.loads(protocol_path.read_bytes())["sources"])
+    else:
+        sources = source_hashes()
+        if sources["native_source_sha256"] != original["native_source_sha256"]:
+            historical = archived_builders().progress
+            actual = builder_hashes("progress", historical)
+            sources = {"native_source_sha256": actual["source"],
+                       "observed_source_sha256": actual["generated_source"],
+                       "builder_sha256": actual["builder"]}
+    if sources["native_source_sha256"] != original["native_source_sha256"]:
+        raise ValueError("validation telemetry must use the original playing source")
     return {
         "schema_version": 1,
         "purpose": "Fresh-deal validation of curve fits trained on the original 250000-deal "
@@ -102,7 +126,7 @@ def protocol_body(results_dir):
         "profiles": list(PROFILES), "candidate_families": CANDIDATES,
         "policies": {profile: policy(profile) for profile in PROFILES},
         "configs": {profile: configuration(profile) for profile in PROFILES},
-        "original_study": hashes, "sources": source_hashes(),
+        "original_study": hashes, "sources": sources,
         "deal_generation": "Native benchmark shuffles: seed + index * 0x9e3779b97f4a7c15 "
                            "modulo 2^64, index 0 through 49999; identical indexed deals across profiles.",
         "curve_fit_restriction": "Candidate coefficients and any baseline win-rate parameter "
@@ -212,7 +236,8 @@ def collect(binary, threads, manifest_path, results_dir):
     _, policies = frozen_inputs(results_dir)
     binary = binary.resolve()
     manifest = json.loads(manifest_path.read_bytes())
-    verify_manifest(manifest, binary)
+    if verify_manifest(manifest, binary) != protocol["sources"]:
+        raise ValueError("collection build differs from the frozen validation protocol")
     records = {profile: collect_profile(profile, policies[profile], binary, threads, results_dir)
                for profile in PROFILES}
     report = {
@@ -240,7 +265,8 @@ def check(results_dir):
                 "observation_definition": OBSERVATION_DEFINITION}
     if any(report.get(key) != value for key, value in expected.items()) or set(report["variants"]) != set(PROFILES):
         raise ValueError("validation report differs from its frozen protocol")
-    verify_manifest(report["build_manifest"])
+    if verify_manifest(report["build_manifest"]) != protocol["sources"]:
+        raise ValueError("report build differs from the frozen validation protocol")
     if report["binary_sha256"] != report["build_manifest"]["binary"]["sha256"]:
         raise ValueError("binary provenance mismatch")
     for profile, record in report["variants"].items():

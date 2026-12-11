@@ -1,0 +1,89 @@
+{
+  "captured_at_utc": "2026-12-10T19:45:41.511370+00:00",
+  "files": [
+    {
+      "bytes": 46037,
+      "file": "solitaire-rollback-full-native-discovery-final.log",
+      "sha256": "ecef5713d4699d0a517c78511efeefda3001bd6411f0f795b8e4c69001f628aa"
+    },
+    {
+      "bytes": 1937,
+      "file": "solitaire-rollback-full-native-discovery-final.json",
+      "sha256": "00bcf430465fada1c94d6113ddf20bda2aeaf3b245402c9f79219ff57c130d39"
+    },
+    {
+      "bytes": 47514,
+      "file": "solitaire-rollback-full-native-discovery.log",
+      "sha256": "719bbfeb4ceccd981ca47c06b7f87171769952ef0979a4f2b4291e4ea8ec3c69"
+    },
+    {
+      "bytes": 972,
+      "file": "solitaire-rollback-full-native-discovery.json",
+      "sha256": "37b92ae021856a49a6b44c771e7c63d5fb75f3f8083f8040cfeace0c427319a2"
+    },
+    {
+      "bytes": 111,
+      "file": "solitaire-rollback-one-color-tests.log",
+      "sha256": "c70a9229b754b99b3849af7a483c2328b0912387be89a1709c6c066364431fe8"
+    }
+  ],
+  "final_checks": [
+    {
+      "command": "python scripts/update_strategy_guide.py --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-guide-check.log",
+      "name": "guide-check",
+      "returncode": 0,
+      "sha256": "129ab11c2882a13e8ad7ffe6f51589e14efdf39aee136451de68181fc0a0ffbe"
+    },
+    {
+      "command": "python scripts/build_pages.py --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-pages-check.log",
+      "name": "pages-check",
+      "returncode": 0,
+      "sha256": "c95e7aeb22059e82ddc9f148294693e4fe0c84c19161283006c2535afa06e0d8"
+    },
+    {
+      "command": "python -m unittest discover -s scripts -p 'test_*.py'",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-renderer-tests.log",
+      "name": "renderer-tests",
+      "returncode": 0,
+      "sha256": "9f6e1522c9be113e2bf61db826162f6b6729cf73b773e873c44ddf23f1a4a856"
+    },
+    {
+      "command": "python scripts/plot_progress.py --report original/brute_force/results/rollback-large-sample-study.json --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-progress-check.log",
+      "name": "progress-check",
+      "returncode": 0,
+      "sha256": "a1743d7aa7c524cd6013c3d579abf0643abc8a7118219058f3e8bb05d0ea6d9b"
+    },
+    {
+      "command": "python scripts/plot_cycles.py --report original/brute_force/results/rollback-large-sample-study.json --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-cycle-check.log",
+      "name": "cycle-check",
+      "returncode": 0,
+      "sha256": "a8f47206fa314e8a228f4e74724078d15edb57e79dad0f782c350747000e53b5"
+    },
+    {
+      "command": "python scripts/fit_progress.py --report original/brute_force/results/rollback-large-sample-study.json --check",
+      "log": "original/brute_force/results/rollback-test-evidence/solitaire-rollback-final-fit-check.log",
+      "name": "fit-check",
+      "returncode": 0,
+      "sha256": "ca01093c0216a3b69a138e02db05146201ed460643e0e98b64b71ba756a563c5"
+    }
+  ],
+  "final_native_suite": {
+    "passed": 264,
+    "skipped": 0,
+    "tests": 264
+  },
+  "final_reporting_suite": {
+    "passed": 5,
+    "tests": 5
+  },
+  "initial_attempt": "The first full suite exposed an imported-process RSS issue in the existing 256 MiB reference counter test. The counter and limit stayed unchanged; its test now executes in a fresh subprocess. The complete suite was rerun and passed. Both attempt logs are retained.",
+  "one_color_suite": {
+    "passed": 12,
+    "tests": 12
+  },
+  "total_passing_unit_tests": 281
+}

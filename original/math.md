@@ -15,7 +15,46 @@ foundation-to-tableau moves. Solvability means that the complete deal is known
 and some legal sequence of moves wins; it is not the win rate of a particular
 human or learned policy.
 
-## Result
+## Stronger deterministic family bounds
+
+The [exact deal-family study](research/exact-deal-families.md) gives the
+following stronger unconditional bounds for the rules above:
+
+$$
+\frac{709961063716360322914679311}
+{34660971087010492979175136878919680000000000}
+\le p \le
+1-\frac{2350979924255652855817237}
+{127294855965958235058504000}.
+$$
+
+Numerically, these are
+
+$$
+2.0483011336702697\times10^{-17}
+\le p \le 0.9815312260152573.
+$$
+
+The lower bound counts a constructive one-pass family and needs no recycles.
+The upper bound counts single-card, cross-column twin, and same-column
+shared-support deadlocks, including all pairwise overlaps. It holds for any
+stock draw or recycle rules under the same tableau rules. These are exact
+combinatorial bounds, not sampled win rates. Proofs, source, independent checks,
+and reproduction commands are in the linked research note and its
+[recorded results](brute_force/results/deal-family-study.json).
+
+Combining the new deterministic upper bound with the existing constructive
+confidence bound below gives
+
+$$
+0.6596641225626343\le p\le0.9815312260152573
+$$
+
+with the same 99.9999% confidence and sampling assumptions as that lower
+endpoint. The earlier bounds and their original reproduction records are
+preserved below.
+
+## Earlier result
 
 The unconditional, deterministic bounds are
 

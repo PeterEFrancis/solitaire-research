@@ -1,0 +1,336 @@
+{
+  "analysis_source_hashes": {
+    "compare_policies.py": "46f8e58ce70504c2c06f22e0393dcbbead7e14fa631ca3f77015e6a44fdfc59b",
+    "cycle_study.py": "188cf40c285ab9e57964766e979d2e880b18a386b876136e33b31fdf255111c1",
+    "progress_study.py": "e3fca5ecd1d319d31cd0159b067c47674334ea7532bbf119831b52ebeaacc0f5",
+    "rollback_large_sample_study.py": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce"
+  },
+  "build_manifest": {
+    "binary": {
+      "path": "/private/tmp/solitaire-rollback-native",
+      "sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b"
+    },
+    "compile_command": [
+      "/usr/bin/clang++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-pthread",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "/private/tmp/solitaire-rollback-native.cpp",
+      "-o",
+      "/private/tmp/solitaire-rollback-native"
+    ],
+    "compiler": {
+      "command": [
+        "/usr/bin/clang++"
+      ],
+      "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+      "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+    },
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-pthread",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+    ],
+    "generated_source": {
+      "path": "/private/tmp/solitaire-rollback-native.cpp",
+      "sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152"
+    },
+    "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+    "schema_version": 1,
+    "source_hashes": {
+      "builder": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+      "cycle_builder": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+      "generated_source": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152",
+      "native_source": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+      "observation_builder": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0"
+    }
+  },
+  "chunk_size": 250000,
+  "created_at_utc": "2026-12-10T18:20:09.582471+00:00",
+  "cycle_definition": "Passes begun: initial pass is one; each actual selected recycle adds one.",
+  "earnings_definition": "Not applicable: this study contains no Vegas game.",
+  "execution": "One model-only attempt per policy/deal, 1000 selected moves maximum, no exact fallback or policy restarts. Headline players run before scorecards.",
+  "foundation_progress_definition": "Maximum simultaneous foundation occupancy during the attempt; terminal foundation occupancy is retained separately because rollback can lower it.",
+  "foundation_progress_measure": "maximum_during_attempt",
+  "indexed_seed_multiplier": 11400714819323198485,
+  "max_steps": 1000,
+  "observation_definition": "Distinct identities exposed in face-up tableau, foundations, or waste top; packet interiors count only when exposed, with perfect memory.",
+  "original_study": {
+    "confirmation_sha256": "7e771517ee1799d51465a8d2daa4a13db51ef5e68b072e8d46221b00a6711fcf",
+    "protocol_sha256": "1a8c6735fd33aef45948d013cab30d3bdf42f9a5cb2793fb5bfc23dd74fc7025",
+    "selected-policies_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0"
+  },
+  "pairing": "Every current policy and rule profile shares the same indexed deals within a stream. Primary and replication and recorded past streams have disjoint RNG seed indices.",
+  "past_streams": {
+    "earlier_progress_validation": {
+      "deals": 50000,
+      "seed": 2026112091
+    },
+    "original_confirmation": {
+      "deals": 250000,
+      "seed": 2026092699
+    },
+    "original_large_primary": {
+      "deals": 2500000,
+      "seed": 2026112093
+    },
+    "original_large_replication": {
+      "deals": 500000,
+      "seed": 2026112094
+    },
+    "original_training": {
+      "deals": 5000,
+      "seed": 2026092601
+    },
+    "original_validation": {
+      "deals": 50000,
+      "seed": 2026092602
+    },
+    "rollback_native_smoke": {
+      "deals": 1000,
+      "seed": 2026121000
+    },
+    "test": {
+      "deals": 250000,
+      "seed": 2026121099
+    },
+    "train": {
+      "deals": 5000,
+      "seed": 2026121001
+    },
+    "validation": {
+      "deals": 50000,
+      "seed": 2026121002
+    }
+  },
+  "policies": {
+    "headline": {
+      "draw1_limited_rollback": {
+        "config": {
+          "allow_foundation_to_tableau": true,
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": 3,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "full",
+        "weights_sha256": "9d6df330e5d5a0119c8a8bf779b070207a891aadf92ea9070e642cf5717fcaf6"
+      },
+      "draw1_unlimited_rollback": {
+        "config": {
+          "allow_foundation_to_tableau": true,
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": null,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "full",
+        "weights_sha256": "d02a0577e08ae554730afbe8f96c48e9fc21cc3518f800ad05efafaecc8d3307"
+      },
+      "draw3_limited_rollback": {
+        "config": {
+          "allow_foundation_to_tableau": true,
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 3,
+          "k": 2,
+          "max_recycles": 3,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "full",
+        "weights_sha256": "010e373c3eb7089aa35e647666a8bed42f8f62d19a067edd4646309da6821dd2"
+      },
+      "draw3_unlimited_rollback": {
+        "config": {
+          "allow_foundation_to_tableau": true,
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 3,
+          "k": 2,
+          "max_recycles": null,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "full",
+        "weights_sha256": "e2fc2d476a411f914ad5fcfb28d0df9cea67981ffd8ebf8e0db2b968b0bc5f10"
+      }
+    },
+    "scorecard": {
+      "draw1_limited_rollback": {
+        "config": {
+          "allow_foundation_to_tableau": true,
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": 3,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "90a741d764108feb43cf7265b5c344643d3d5b88b542ea6b82c9dca1dcb1fe37"
+      },
+      "draw1_unlimited_rollback": {
+        "config": {
+          "allow_foundation_to_tableau": true,
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 1,
+          "k": 2,
+          "max_recycles": null,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "4402fba9db74541c24f7613e6f987e0c3df47e67ef32e7dd31c521148045b118"
+      },
+      "draw3_limited_rollback": {
+        "config": {
+          "allow_foundation_to_tableau": true,
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 3,
+          "k": 2,
+          "max_recycles": 3,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "abf7a9756bd8ddea01ef2ce942ccc463e113fc2f94bef90cb0501720fb665cc7"
+      },
+      "draw3_unlimited_rollback": {
+        "config": {
+          "allow_foundation_to_tableau": true,
+          "allow_tableau_stack_splitting": true,
+          "draw_count": 3,
+          "k": 2,
+          "max_recycles": null,
+          "n": 13,
+          "t": 7
+        },
+        "policy": "simple_eight",
+        "weights_sha256": "1cb6ff0a37d68f6125127c51913627c3f4e7274758ea0c30c7d7337dc2c3c834"
+      }
+    }
+  },
+  "profiles": [
+    "draw1_limited_rollback",
+    "draw1_unlimited_rollback",
+    "draw3_limited_rollback",
+    "draw3_unlimited_rollback"
+  ],
+  "purpose": "Enlarged empirical evaluation of all four frozen rollback headline players and all four frozen eight-feature scorecards; no training, curve fitting, or policy selection.",
+  "retention": "Per indexed deal: uint8 win, uint8 final foundation count, uint8 maximum foundation count, uint8 distinct observed identities, uint16 little-endian stock passes begun. Gzip mtime is zero.",
+  "schema_version": 1,
+  "seed_formula": "(base_seed + index * indexed_seed_multiplier) modulo 2^64; chunks use base_seed + start_index * multiplier, preserving one contiguous indexed stream.",
+  "streams": {
+    "primary": {
+      "deals": 2500000,
+      "seed": 2026121093
+    },
+    "replication": {
+      "deals": 500000,
+      "seed": 2026121094
+    }
+  },
+  "tiers": [
+    "headline",
+    "scorecard"
+  ],
+  "verified_nonoverlap_pairs": [
+    [
+      "primary",
+      "train"
+    ],
+    [
+      "primary",
+      "validation"
+    ],
+    [
+      "primary",
+      "test"
+    ],
+    [
+      "primary",
+      "earlier_progress_validation"
+    ],
+    [
+      "primary",
+      "original_training"
+    ],
+    [
+      "primary",
+      "original_validation"
+    ],
+    [
+      "primary",
+      "original_confirmation"
+    ],
+    [
+      "primary",
+      "original_large_primary"
+    ],
+    [
+      "primary",
+      "original_large_replication"
+    ],
+    [
+      "primary",
+      "rollback_native_smoke"
+    ],
+    [
+      "replication",
+      "train"
+    ],
+    [
+      "replication",
+      "validation"
+    ],
+    [
+      "replication",
+      "test"
+    ],
+    [
+      "replication",
+      "earlier_progress_validation"
+    ],
+    [
+      "replication",
+      "original_training"
+    ],
+    [
+      "replication",
+      "original_validation"
+    ],
+    [
+      "replication",
+      "original_confirmation"
+    ],
+    [
+      "replication",
+      "original_large_primary"
+    ],
+    [
+      "replication",
+      "original_large_replication"
+    ],
+    [
+      "replication",
+      "rollback_native_smoke"
+    ],
+    [
+      "replication",
+      "primary"
+    ]
+  ]
+}

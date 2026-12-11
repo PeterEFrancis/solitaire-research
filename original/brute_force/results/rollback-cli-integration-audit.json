@@ -1,0 +1,1266 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "generated_utc": "2026-12-10T17:31:18.121033+00:00",
+  "purpose": "End-user CLI integration QA against the actual frozen selected policies.",
+  "inference_status": "Excluded QA. No observations are appended to training, validation, confirmation, primary or replication streams. Python random.Random shuffle differs from native benchmark shuffle.",
+  "matrix_qa_seed": 97120261210,
+  "matrix_max_steps_per_attempt": 24,
+  "profile_count": 9,
+  "profile_policy_combinations": 37,
+  "matrix_default_source_comparisons": 9,
+  "successful_playback_cli_invocations": 55,
+  "qa_policy_attempts_including_explicit_source_rechecks_and_docs": 104,
+  "matrix_and_json_documentation_attempt_steps": 3804,
+  "all_matrix_selected_traces_legally_replayed": true,
+  "all_matrix_selected_states_preserve_all_52_cards": true,
+  "all_matrix_named_and_portfolio_parameters_match_frozen_files": true,
+  "return_fixture": {
+    "description": "Standard 52-card deck: C1-C3 on foundation, D4 face-up in T1, remaining cards in stock; return C3 onto D4.",
+    "checked_all_nine_profiles": true,
+    "enabled_in_exactly_four_return_variants": true,
+    "foundation_decrements_and_card_conservation_checked": true
+  },
+  "vegas_unchanged": {
+    "draw_count": 1,
+    "max_recycles": 0,
+    "allow_tableau_stack_splitting": false,
+    "allow_foundation_to_tableau": false,
+    "net_dollars_checked": true,
+    "vegas_rollback_rejected": true
+  },
+  "invalid_zero_move_budget_rejected": true,
+  "profiles": [
+    {
+      "variant": "draw1_limited",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 1,
+        "max_recycles": 3,
+        "allow_tableau_stack_splitting": true
+      },
+      "policy_source": "original/brute_force/results/variant-study.selected-policies.json",
+      "policy_source_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": false,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_limited",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "16762634c1c424360509c99408a0d4c3854ac22a6047f002685d559d9514111c"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_limited",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "0354ab73b65e57b5d3d9bd984f1003d3bccd381a359590289d40cb1b03ed998a"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_limited",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "c8df920b3eae59c6e84769551b62e201cf1dc476ba2e4c85adaafc2780ab7cfa"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_limited",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 5,
+          "selected_steps": 24,
+          "total_attempt_steps": 120,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "d5176b257f838dac8b8cd077373f27b996ef81ef93fdef10b64e0233c173ffbc"
+        }
+      ]
+    },
+    {
+      "variant": "draw1_unlimited",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 1,
+        "max_recycles": null,
+        "allow_tableau_stack_splitting": true
+      },
+      "policy_source": "original/brute_force/results/variant-study.selected-policies.json",
+      "policy_source_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": false,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_unlimited",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "5ff8a6cf212711af041ef41527e08d9bc767d9e2f2b64bf46819c10cabd988dc"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_unlimited",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "b0837e66e299fa0b83dbab20fbd2846d715c33e5e4cb18ef0ad9a23d76c53e89"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_unlimited",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "763a3bac8051993d7755d0c94aea955a7917900c848ffd6213cbb94d0f360412"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_unlimited",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 6,
+          "selected_steps": 24,
+          "total_attempt_steps": 144,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "9aa68877de64a3576a3f3a91b554b9ad48849db88afebe5bdf75194b6f8b4d89"
+        }
+      ]
+    },
+    {
+      "variant": "draw3_limited",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 3,
+        "max_recycles": 3,
+        "allow_tableau_stack_splitting": true
+      },
+      "policy_source": "original/brute_force/results/variant-study.selected-policies.json",
+      "policy_source_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": false,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_limited",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "721a68fd6d41a8f4ab7e916e765f1881cfe6f70caa078150263934712fbcff13"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_limited",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "0f0cff673c360eda0db6a6a2e531756a259d2ab739915f80e8098c5964402abe"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_limited",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "9edd83de8cfb8b855df6ca218967936950856b3800e26f29714457cb3338a006"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_limited",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 6,
+          "selected_steps": 24,
+          "total_attempt_steps": 144,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "1fdccac425593cd7d7b951134f184f47f9d4d340c8d560f927a98173cae40c1f"
+        }
+      ]
+    },
+    {
+      "variant": "draw3_unlimited",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 3,
+        "max_recycles": null,
+        "allow_tableau_stack_splitting": true
+      },
+      "policy_source": "original/brute_force/results/variant-study.selected-policies.json",
+      "policy_source_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": false,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_unlimited",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "dc1a90cc19c931033d7ca5f935a3179b2e6036f512952dbc194dce02f46dc7bc"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_unlimited",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "375e97fc910449600a355686b19d71c6ddf2ce17c1aca723794637f7db37d456"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_unlimited",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "bebc37544a0905ad994b4cd00d5a6eec749f4b300776cfb6429f334f16b5fdbf"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_unlimited",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 6,
+          "selected_steps": 24,
+          "total_attempt_steps": 144,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "2e43be12d768896e9dcf551b96a2407fdb3442cdd9b5e831766f5f8946811933"
+        }
+      ]
+    },
+    {
+      "variant": "vegas",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 1,
+        "max_recycles": 0,
+        "allow_tableau_stack_splitting": false
+      },
+      "policy_source": "original/brute_force/results/variant-study.selected-policies.json",
+      "policy_source_sha256": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": false,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "vegas",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "0bf04c0b7f1753cc060072a3e5a8a9aa8ad6520bb12a9ae1503bb5339436ae77"
+        },
+        {
+          "policy": "profit",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "vegas",
+            "--policy",
+            "profit",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "0b623a9bba7f3f0a4ae3b620a6386a4c913ce109ff9713f3e74a2a2ea32a1180"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "vegas",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "8cdf103d9a618ff053274e7df6b4978f26bdd4da6f291220aa61570a8ac80805"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "vegas",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "ae5cafff8c42286dfceeb285b697194f6ec5d8995ae46d6ee1650a486a40a03c"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "vegas",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 6,
+          "selected_steps": 24,
+          "total_attempt_steps": 144,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "d1b5c7d88c65fb1df5c11af09f919fb201a9801cbd67069b368acdd719a3779b"
+        }
+      ]
+    },
+    {
+      "variant": "draw1_limited_rollback",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 1,
+        "max_recycles": 3,
+        "allow_tableau_stack_splitting": true,
+        "allow_foundation_to_tableau": true
+      },
+      "policy_source": "original/brute_force/results/rollback-study.selected-policies.json",
+      "policy_source_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": true,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_limited_rollback",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "68a590e2ccf17d94c3e234c0c9578d5192594350d015eeb5a97e35d7b2570515"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_limited_rollback",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "4f67d1f2acbb2645cb8bf79f8f72a775025b1818b899ad42a986090a34a22a1c"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_limited_rollback",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "da5e2df12701c419674de386a031fe3fa25c711f88f9016e9647be5caec24ee7"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_limited_rollback",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 6,
+          "selected_steps": 24,
+          "total_attempt_steps": 144,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "a4fbcad7ce3436b49aeffb22470ab60064f27702515463f91f4398ec063b4949"
+        }
+      ]
+    },
+    {
+      "variant": "draw1_unlimited_rollback",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 1,
+        "max_recycles": null,
+        "allow_tableau_stack_splitting": true,
+        "allow_foundation_to_tableau": true
+      },
+      "policy_source": "original/brute_force/results/rollback-study.selected-policies.json",
+      "policy_source_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": true,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_unlimited_rollback",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "14866f5ee6a3846230da536b9f935f83040072f402b995a37aa40ecef3d5fd13"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_unlimited_rollback",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "c86aa52e70fdcdc2e47c4edcb88caa53859a26425157108a32923fa1d15068dd"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_unlimited_rollback",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "721e203bd78852e5a018164bb03b7491e54e700cc35a3ff9ced52a69fb8cb031"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw1_unlimited_rollback",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 6,
+          "selected_steps": 24,
+          "total_attempt_steps": 144,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "f176320b4f16a0948fc62c3c5d5d57c49480eccc2096697f9f0fffeff8105d2d"
+        }
+      ]
+    },
+    {
+      "variant": "draw3_limited_rollback",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 3,
+        "max_recycles": 3,
+        "allow_tableau_stack_splitting": true,
+        "allow_foundation_to_tableau": true
+      },
+      "policy_source": "original/brute_force/results/rollback-study.selected-policies.json",
+      "policy_source_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": true,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_limited_rollback",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "fe3df1021f7a910b3803a27714495e003c36ac277ac7f6007a9bef612f2a21ec"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_limited_rollback",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "f7b00c55555efbd86140da3c357f650c9e31d4ce6f13f2e2dbaf7cf325485e58"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_limited_rollback",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "635fb4fa1985dbf4f33925109ddddcf24a5a9f83b218434ac38065c0355b088a"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_limited_rollback",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 6,
+          "selected_steps": 24,
+          "total_attempt_steps": 144,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "89194c9104f12ca5c0015ecbb7153b01d67c67aad1e66a796ce90613bf8bee25"
+        }
+      ]
+    },
+    {
+      "variant": "draw3_unlimited_rollback",
+      "config": {
+        "n": 13,
+        "k": 2,
+        "t": 7,
+        "draw_count": 3,
+        "max_recycles": null,
+        "allow_tableau_stack_splitting": true,
+        "allow_foundation_to_tableau": true
+      },
+      "policy_source": "original/brute_force/results/rollback-study.selected-policies.json",
+      "policy_source_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0",
+      "default_matches_explicit_policy_source": true,
+      "return_fixture_legal": true,
+      "policies": [
+        {
+          "policy": "full",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_unlimited_rollback",
+            "--policy",
+            "full",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "33fe7f45204a9f8a60f5a351416e6114a54eebaf7425ebe798b0d296ebd8b45a"
+        },
+        {
+          "policy": "simple_eight",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_unlimited_rollback",
+            "--policy",
+            "simple_eight",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "5d6524e04cfcf56ffed1d556a2d11deabc09e259afe92953c6b81578e8c812f2"
+        },
+        {
+          "policy": "visible",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_unlimited_rollback",
+            "--policy",
+            "visible",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 1,
+          "selected_steps": 24,
+          "total_attempt_steps": 24,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "4a620b10b28bb1c30bd7ce26fba1896bec47140814582f5262cbe909091217ac"
+        },
+        {
+          "policy": "portfolio",
+          "command": [
+            "python3",
+            "-m",
+            "solitaire.play_variant",
+            "draw3_unlimited_rollback",
+            "--policy",
+            "portfolio",
+            "--seed",
+            "97120261210",
+            "--max-steps",
+            "24",
+            "--format",
+            "json"
+          ],
+          "attempts": 6,
+          "selected_steps": 24,
+          "total_attempt_steps": 144,
+          "selected_trace_foundation_returns": 0,
+          "termination": "move_budget",
+          "stdout_sha256": "a2516ff822f9a2e68966fdc25e9acec338d4155e1cf12a1ce3fd924ff06fe708"
+        }
+      ]
+    }
+  ],
+  "help_invocations": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "--help"
+      ],
+      "cwd": "original",
+      "returncode": 0,
+      "stdout_sha256": "4b5a5d3e44021fda62ea029498666b445ee18d0eda7dcf0cf7ea9c79dc3dc3f6"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.train",
+        "--help"
+      ],
+      "cwd": "original",
+      "returncode": 0,
+      "stdout_sha256": "4a3c7f447c04621823d54b59779aaea25d6a262b3c5842d79b118b6d468432f4"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build_native.py",
+        "--help"
+      ],
+      "cwd": ".",
+      "returncode": 0,
+      "stdout_sha256": "c982d14bdfadbb1596ef5524bc62db9ad7aa0423f91d19e6476136c364cbee84"
+    }
+  ],
+  "selected_policy_overwrite_rejected_for_both_families": true,
+  "extended_foundation_return_trace_checks": [
+    {
+      "variant": "draw1_limited_rollback",
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "draw1_limited_rollback",
+        "--policy",
+        "full",
+        "--seed",
+        "97120261210",
+        "--max-steps",
+        "1000",
+        "--format",
+        "json"
+      ],
+      "steps": 203,
+      "foundation_returns": 29,
+      "termination": "no_unseen_moves",
+      "all_moves_legally_replayed": true
+    },
+    {
+      "variant": "draw1_unlimited_rollback",
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "draw1_unlimited_rollback",
+        "--policy",
+        "full",
+        "--seed",
+        "97120261210",
+        "--max-steps",
+        "1000",
+        "--format",
+        "json"
+      ],
+      "steps": 389,
+      "foundation_returns": 21,
+      "termination": "no_unseen_moves",
+      "all_moves_legally_replayed": true
+    },
+    {
+      "variant": "draw3_limited_rollback",
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "draw3_limited_rollback",
+        "--policy",
+        "full",
+        "--seed",
+        "97120261210",
+        "--max-steps",
+        "1000",
+        "--format",
+        "json"
+      ],
+      "steps": 187,
+      "foundation_returns": 23,
+      "termination": "won",
+      "all_moves_legally_replayed": true
+    },
+    {
+      "variant": "draw3_unlimited_rollback",
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "draw3_unlimited_rollback",
+        "--policy",
+        "full",
+        "--seed",
+        "97120261210",
+        "--max-steps",
+        "1000",
+        "--format",
+        "json"
+      ],
+      "steps": 156,
+      "foundation_returns": 0,
+      "termination": "no_unseen_moves",
+      "all_moves_legally_replayed": true
+    }
+  ],
+  "documentation_invocations": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "draw3_unlimited",
+        "--policy",
+        "simple_eight",
+        "--seed",
+        "7"
+      ],
+      "cwd": "original",
+      "returncode": 0,
+      "first_line": "draw3_unlimited / simple_eight: Stopped; 10/52 foundation cards in 102 moves.",
+      "stdout_sha256": "388f891e8418e49055cb3f6ee2981f90443a6793541491e82561912098da38ce"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "draw3_unlimited_rollback",
+        "--policy",
+        "simple_eight",
+        "--seed",
+        "7"
+      ],
+      "cwd": "original",
+      "returncode": 0,
+      "first_line": "draw3_unlimited_rollback / simple_eight: Stopped; 10/52 foundation cards in 238 moves.",
+      "stdout_sha256": "ddf9cc211c823eb434f1cbcea0a5a79afc199269347b57e5432dabce899f5321"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "vegas",
+        "--policy",
+        "profit",
+        "--seed",
+        "7"
+      ],
+      "cwd": "original",
+      "returncode": 0,
+      "first_line": "vegas / profit: Stopped; 5/52 foundation cards in 47 moves.",
+      "stdout_sha256": "9dea1073513130f7cb00aeaf58868a6404cbdd58c266cec8d03c3a218cb855fa"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "draw3_unlimited",
+        "--policy",
+        "full",
+        "--seed",
+        "7"
+      ],
+      "cwd": "original",
+      "returncode": 0,
+      "first_line": "draw3_unlimited / full: Stopped; 3/52 foundation cards in 57 moves.",
+      "stdout_sha256": "23fcf8af38e28700c8626aff87372316ee6e2468dd73f55ae9d10f94e733ca04"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "solitaire.play_variant",
+        "draw1_unlimited",
+        "--policy",
+        "portfolio",
+        "--seed",
+        "7",
+        "--format",
+        "json",
+        "--output",
+        "/tmp/solitaire-trace.json"
+      ],
+      "cwd": "original",
+      "actual_output": "isolated temporary directory, removed after validation",
+      "returncode": 0,
+      "attempts": 6,
+      "selected_steps": 86,
+      "total_attempt_steps": 709,
+      "json_written_atomically": true
+    }
+  ],
+  "frozen_inputs_sha256": {
+    "original/brute_force/native_solver.cpp": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+    "original/brute_force/progress_native.py": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0",
+    "original/brute_force/cycle_native.py": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+    "original/brute_force/large_sample_native.py": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+    "original/brute_force/variant_study.py": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746",
+    "original/brute_force/results/variant-study.selected-policies.json": "724294a5c7ff732f148af23836ad1ee60f470384e3224e3b560784dccbbc6a7d",
+    "original/brute_force/results/rollback-study.selected-policies.json": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0"
+  },
+  "frozen_inputs_unchanged": true,
+  "audit_script_sha256": "e6e3d64fc03f8c1743317a94fe2947f819fc310b5899bffef8130608a77777b4",
+  "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+  "elapsed_seconds": 20.0317661203444
+}

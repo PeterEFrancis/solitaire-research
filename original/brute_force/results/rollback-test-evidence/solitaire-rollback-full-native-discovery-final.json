@@ -1,0 +1,28 @@
+{
+  "elapsed_seconds": 198.785899464041,
+  "flags": {
+    "CYCLE_NATIVE_TESTS": "1",
+    "CYCLE_NATIVE_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "HOLE_RULE_NATIVE_TESTS": "1",
+    "LARGE_NATIVE_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "NATIVE_SOLVER_REFERENCE_BINARY": "/private/tmp/solitaire-python-check-legacy-reference",
+    "NATIVE_SOLVER_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "NATIVE_SOLVER_TEST_CXXFLAGS": "-std=c++17 -O3 -DNDEBUG -pthread -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "OBSERVED_NATIVE_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "PROGRESS_NATIVE_TESTS": "1",
+    "ROLLBACK_COLLECTION_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "ROLLBACK_NATIVE_TESTS": "1"
+  },
+  "frozen_engine_builder_binary_hashes": {
+    "/private/tmp/solitaire-rollback-native": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+    "brute_force/cycle_native.py": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+    "brute_force/large_sample_native.py": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+    "brute_force/native_solver.cpp": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+    "brute_force/progress_native.py": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0",
+    "brute_force/variant_study.py": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746"
+  },
+  "hashes_unchanged_during_test": true,
+  "log": "/private/tmp/solitaire-rollback-full-native-discovery-final.log",
+  "prior_failure": "First264-test run had only verify_small256MiB whole-processRSSguard after353.6MiB imports. Approvedtest-onlyfreshsubprocessisolation leavescountingcode andguardunchanged; originaltestpreservedinlegacy_sources.",
+  "returncode": 0
+}

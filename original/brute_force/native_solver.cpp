@@ -68,6 +68,7 @@ enum class MoveType {
     TableauToFoundation,
     WasteToTableau,
     TableauToTableau,
+    FoundationToTableau,
 };
 
 struct Candidate {
@@ -94,7 +95,8 @@ public:
         uint64_t exact_node_limit = 0,
         bool stock_as_reserve = false,
         int draw_count = 1,
-        bool allow_tableau_stack_splitting = true
+        bool allow_tableau_stack_splitting = true,
+        bool allow_foundation_to_tableau = false
     )
         : n_(n),
           tableau_count_(tableau_count),
@@ -106,7 +108,8 @@ public:
           exact_node_limit_(exact_node_limit),
           stock_as_reserve_(stock_as_reserve),
           draw_count_(draw_count),
-          allow_tableau_stack_splitting_(allow_tableau_stack_splitting) {
+          allow_tableau_stack_splitting_(allow_tableau_stack_splitting),
+          allow_foundation_to_tableau_(allow_foundation_to_tableau) {
         if (stock_as_reserve_) {
             model_enabled_ = false;
         }
@@ -128,6 +131,8 @@ public:
     }
 
     uint64_t expanded_positions = 0;
+    uint64_t model_foundation_returns = 0;
+    uint64_t model_rollback_attempts = 0;
     uint64_t model_attempts = 0;
     uint64_t model_wins = 0;
     uint64_t model_steps = 0;
@@ -150,6 +155,8 @@ private:
     bool stock_as_reserve_;
     int draw_count_;
     bool allow_tableau_stack_splitting_;
+    bool allow_foundation_to_tableau_;
+    bool current_attempt_foundation_return_ = false;
     std::unordered_set<Key, KeyHash> known_unsolvable_;
 
     bool exact_solvable(const State& initial) {
@@ -209,6 +216,7 @@ private:
             state.foundations.begin(), state.foundations.end(), uint64_t{0}
         );
         last_model_foundation_cards = static_cast<uint8_t>(cards);
+        model_rollback_attempts += current_attempt_foundation_return_;
         model_foundation_cards += cards;
         model_foundation_cards_squared += cards * cards;
         model_cutoffs += cutoff;
@@ -219,6 +227,7 @@ private:
         if (max_recycles_ < 0) {
             state.recycles = 0;
         }
+        current_attempt_foundation_return_ = false;
         std::unordered_set<Key, KeyHash> seen;
         seen.reserve(512);
         seen.insert(position_key(state, false));
@@ -244,6 +253,15 @@ private:
             if (choice == nullptr) {
                 record_model_result(state, false);
                 return false;
+            }
+            if (allow_foundation_to_tableau_) {
+                for (int foundation_suit = 0; foundation_suit < kSuits; ++foundation_suit) {
+                    if (choice->state.foundations[foundation_suit] < state.foundations[foundation_suit]) {
+                        ++model_foundation_returns;
+                        current_attempt_foundation_return_ = true;
+                        break;
+                    }
+                }
             }
             state = choice->state;
             seen.insert(choice_key);
@@ -331,6 +349,11 @@ private:
             return false;
         }
         if (state.waste_size > 0 && rank(state.waste[state.waste_size - 1]) == n_) {
+            return true;
+        }
+        if (allow_foundation_to_tableau_ && std::any_of(
+                state.foundations.begin(), state.foundations.end(),
+                [this](uint8_t value) { return value == n_; })) {
             return true;
         }
         for (int source = 0; source < tableau_count_; ++source) {
@@ -442,6 +465,17 @@ private:
                     can_build(pile.cards[start], state.tableau[destination]);
             }
         }
+        if (allow_foundation_to_tableau_) {
+            for (int foundation_suit = 0; foundation_suit < kSuits; ++foundation_suit) {
+                if (state.foundations[foundation_suit] != n_ - 1) {
+                    continue;
+                }
+                uint8_t card = make_face_up(
+                    static_cast<uint8_t>(foundation_suit * n_ + n_ - 2)
+                );
+                result += can_build(card, state.tableau[destination]);
+            }
+        }
         return result;
     }
 
@@ -495,7 +529,8 @@ private:
             return 0.0;
         }
         bool to_tableau = kind == MoveType::WasteToTableau ||
-            kind == MoveType::TableauToTableau;
+            kind == MoveType::TableauToTableau ||
+            kind == MoveType::FoundationToTableau;
         bool foundation_move = kind == MoveType::WasteToFoundation ||
             kind == MoveType::TableauToFoundation;
         bool tableau_source = kind == MoveType::TableauToFoundation ||
@@ -520,7 +555,9 @@ private:
         if (to_tableau && state.tableau[destination].size == 0) {
             uint8_t moving_card = kind == MoveType::WasteToTableau
                 ? state.waste[state.waste_size - 1]
-                : state.tableau[source].cards[state.tableau[source].size - count];
+                : kind == MoveType::FoundationToTableau
+                    ? make_face_up(static_cast<uint8_t>(source * n_ + state.foundations[source] - 1))
+                    : state.tableau[source].cards[state.tableau[source].size - count];
             fills_empty_with_king = rank(moving_card) == n_;
         }
 
@@ -625,7 +662,7 @@ private:
             fills_empty_with_king ? 1.0 : 0.0,
             to_tableau ? static_cast<double>(count) : 0.0,
             stock_action ? 1.0 : 0.0,
-            foundation_move ? 1.0 : 0.0,
+            foundation_move ? 1.0 : kind == MoveType::FoundationToTableau ? -1.0 : 0.0,
             reveals_hidden ? static_cast<double>(source_hidden) : 0.0,
             empties_source ? 1.0 : 0.0,
             kind == MoveType::WasteToTableau ? 1.0 : 0.0,
@@ -740,6 +777,9 @@ private:
         std::vector<Candidate>& result,
         bool force_safe_foundation
     ) const {
+        // The rollback variant searches the complete reversible move graph.
+        // Do not force a promotion and thereby suppress its possible rollback.
+        force_safe_foundation = force_safe_foundation && !allow_foundation_to_tableau_;
         bool has_forced_foundation = false;
         if (force_safe_foundation && stock_as_reserve_) {
             for (int stock_index = 0; stock_index < state.stock_size; ++stock_index) {
@@ -954,6 +994,39 @@ private:
                 }
             }
         }
+        // Append these moves after the historical generator order. Model tie
+        // breaking therefore agrees with the Python variant player, while the
+        // default (no-rollback) move list remains identical.
+        if (allow_foundation_to_tableau_) {
+            for (int foundation_suit = 0; foundation_suit < kSuits; ++foundation_suit) {
+                if (state.foundations[foundation_suit] == 0) {
+                    continue;
+                }
+                uint8_t card = make_face_up(static_cast<uint8_t>(
+                    foundation_suit * n_ + state.foundations[foundation_suit] - 1
+                ));
+                bool used_empty_destination = false;
+                for (int destination = 0; destination < tableau_count_; ++destination) {
+                    if (!can_build(card, state.tableau[destination])) {
+                        continue;
+                    }
+                    if (state.tableau[destination].size == 0) {
+                        if (used_empty_destination) {
+                            continue;
+                        }
+                        used_empty_destination = true;
+                    }
+                    State next = state;
+                    --next.foundations[foundation_suit];
+                    next.tableau[destination].cards[next.tableau[destination].size++] = card;
+                    double model_score = model_move_score(
+                        state, next, MoveType::FoundationToTableau,
+                        foundation_suit, destination, 1
+                    );
+                    result.push_back({20, model_score, std::move(next)});
+                }
+            }
+        }
     }
 };
 
@@ -974,6 +1047,7 @@ struct Options {
     int max_recycles = 3;
     int draw_count = 1;
     bool allow_tableau_stack_splitting = true;
+    bool allow_foundation_to_tableau = false;
     std::array<double, kModelFeatureCount> model_weights{
         8.042521340737478,
         5.079509858778847,
@@ -1273,6 +1347,10 @@ Options parse_options(int argc, char** argv) {
             options.allow_tableau_stack_splitting = false;
             continue;
         }
+        if (argument == "--allow-foundation-to-tableau") {
+            options.allow_foundation_to_tableau = true;
+            continue;
+        }
         if (i + 1 >= argc) {
             throw std::runtime_error("missing value for " + argument);
         }
@@ -1339,7 +1417,7 @@ Options parse_options(int argc, char** argv) {
         throw std::runtime_error("--max-recycles must be -1 (unlimited) or 0 through 255");
     }
     bool variant = options.draw_count != 1 || options.max_recycles != 3 ||
-        !options.allow_tableau_stack_splitting;
+        !options.allow_tableau_stack_splitting || options.allow_foundation_to_tableau;
     if (variant &&
         (options.benchmark_deals == 0 || !options.model_only ||
          !options.model_enabled || options.stock_order_tableaus != 0 ||
@@ -1425,6 +1503,8 @@ int run_benchmark(const Options& options) {
     std::atomic<uint64_t> model_attempts{0};
     std::atomic<uint64_t> model_wins{0};
     std::atomic<uint64_t> model_steps{0};
+    std::atomic<uint64_t> model_foundation_returns{0};
+    std::atomic<uint64_t> model_rollback_attempts{0};
     std::atomic<uint64_t> model_foundation_cards{0};
     std::atomic<uint64_t> model_foundation_cards_squared{0};
     std::atomic<uint64_t> model_cutoffs{0};
@@ -1446,7 +1526,8 @@ int run_benchmark(const Options& options) {
             options.exact_node_limit,
             false,
             options.draw_count,
-            options.allow_tableau_stack_splitting
+            options.allow_tableau_stack_splitting,
+            options.allow_foundation_to_tableau
         );
         std::vector<uint8_t> deal(4 * options.n);
         while (true) {
@@ -1476,6 +1557,8 @@ int run_benchmark(const Options& options) {
         model_attempts.fetch_add(solver.model_attempts);
         model_wins.fetch_add(solver.model_wins);
         model_steps.fetch_add(solver.model_steps);
+        model_foundation_returns.fetch_add(solver.model_foundation_returns);
+        model_rollback_attempts.fetch_add(solver.model_rollback_attempts);
         model_foundation_cards.fetch_add(solver.model_foundation_cards);
         model_foundation_cards_squared.fetch_add(solver.model_foundation_cards_squared);
         model_cutoffs.fetch_add(solver.model_cutoffs);
@@ -1533,6 +1616,11 @@ int run_benchmark(const Options& options) {
     std::cout << "max_recycles " << options.max_recycles << "\n";
     std::cout << "allow_tableau_stack_splitting "
               << options.allow_tableau_stack_splitting << "\n";
+    if (options.allow_foundation_to_tableau) {
+        std::cout << "allow_foundation_to_tableau 1\n";
+        std::cout << "model_foundation_returns " << model_foundation_returns.load() << "\n";
+        std::cout << "model_rollback_attempts " << model_rollback_attempts.load() << "\n";
+    }
     std::cout << "solvable_deals " << solvable.load() << "\n";
     std::cout << "model_attempts " << model_attempts.load() << "\n";
     std::cout << "model_wins " << model_wins.load() << "\n";
@@ -1640,7 +1728,8 @@ int check_stock_orders(const Options& options) {
             options.exact_node_limit,
             false,
             options.draw_count,
-            options.allow_tableau_stack_splitting
+            options.allow_tableau_stack_splitting,
+            options.allow_foundation_to_tableau
         );
         std::vector<uint8_t> shuffled(4 * options.n);
         std::vector<uint8_t> deal(4 * options.n);
@@ -1870,7 +1959,8 @@ int run_stock_collapsed(const Options& options) {
             options.exact_node_limit,
             options.stock_as_reserve,
             options.draw_count,
-            options.allow_tableau_stack_splitting
+            options.allow_tableau_stack_splitting,
+            options.allow_foundation_to_tableau
         );
         std::vector<uint8_t> deal(4 * n);
         while (true) {
@@ -2059,7 +2149,8 @@ int main(int argc, char** argv) {
                 options.exact_node_limit,
                 false,
                 options.draw_count,
-                options.allow_tableau_stack_splitting
+                options.allow_tableau_stack_splitting,
+            options.allow_foundation_to_tableau
             );
             std::vector<uint8_t> deal(4 * n);
             while (true) {

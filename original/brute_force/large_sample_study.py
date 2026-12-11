@@ -23,6 +23,7 @@ import tempfile
 
 from solitaire.player import PARAMETER_NAMES
 from . import large_sample_native
+from .historical_native import matching_builder, matching_source
 from .compare_policies import wilson_interval, write_report
 from .cycle_study import cycle_curve, decode_cycles
 from .progress_study import LABELS, digest, policy, threshold_curve, validate_observed
@@ -75,8 +76,8 @@ def frozen_inputs(results_dir):
         raise ValueError("original study and frozen policy selection must be complete")
     if confirmation["frozen_policies_sha256"] != hashes["selected-policies_sha256"]:
         raise ValueError("frozen policy file changed after original confirmation")
-    if (old["native_source_sha256"] != digest(large_sample_native.SOURCE.read_bytes())
-            or old["options"]["max_steps"] != MAX_STEPS):
+    matching_source("native_solver.cpp", old["native_source_sha256"], current=large_sample_native.SOURCE)
+    if old["options"]["max_steps"] != MAX_STEPS:
         raise ValueError("playing engine or move budget changed since original study")
     policies = {}
     for tier in TIERS:
@@ -94,7 +95,8 @@ def frozen_inputs(results_dir):
 
 
 def verify_build(manifest, binary=None):
-    hashes = large_sample_native.source_hashes()
+    builder = matching_builder("large", large_sample_native, manifest["source_hashes"])
+    hashes = builder.source_hashes()
     if (manifest.get("schema_version") != 1 or manifest["source_hashes"] != hashes
             or manifest["generated_source"]["sha256"] != hashes["generated_source"]):
         raise ValueError("combined telemetry source/build provenance changed")

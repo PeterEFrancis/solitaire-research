@@ -1,0 +1,17 @@
+{
+  "captured_at_utc": "2026-12-10T17:16:22.689516+00:00",
+  "files_sha256": {
+    "compare_policies.py": "46f8e58ce70504c2c06f22e0393dcbbead7e14fa631ca3f77015e6a44fdfc59b",
+    "cycle_native.py": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+    "cycle_study.py": "188cf40c285ab9e57964766e979d2e880b18a386b876136e33b31fdf255111c1",
+    "large_sample_native.py": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+    "native_solver.cpp": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+    "progress_native.py": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0",
+    "progress_study.py": "e3fca5ecd1d319d31cd0159b067c47674334ea7532bbf119831b52ebeaacc0f5",
+    "rollback_large_sample_milestones.py": "ea96b75b2b2928a549b2633bd286a3101b7973182608b9c44167e0ed6ea159a5",
+    "rollback_large_sample_study.py": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce",
+    "rollback_study.py": "e575d918107d6c89d91c84776817318cb38ed2038842d5b4e7c7410836e28594",
+    "variant_study.py": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746"
+  },
+  "purpose": "Retain the actual frozen return-variant engine, builders, study and analysis sources for future reproduction; no sampled outcomes or weights are changed."
+}

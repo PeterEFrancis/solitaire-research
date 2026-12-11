@@ -1,0 +1,208 @@
+{
+  "attempts": [
+    {
+      "destination": [
+        6,
+        7,
+        7,
+        7
+      ],
+      "destination_symmetry": false,
+      "experiment": "initial_balanced_512mib",
+      "limits": {
+        "max_memory_mb": 512,
+        "max_states": 2000000
+      },
+      "method": "positive forbidden matching",
+      "reason": "process memory guard reached: 526.7 MiB",
+      "source": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "stats": {
+        "cache_hits": 9819879,
+        "cached_states": 1398772,
+        "elapsed_seconds": 31.598100684583187,
+        "maximum_rss_bytes": 552263680,
+        "states_started": 1398784
+      },
+      "status": "resource_limit"
+    },
+    {
+      "destination": [
+        6,
+        7,
+        7,
+        7
+      ],
+      "destination_symmetry": true,
+      "experiment": "canonical_balanced_512mib",
+      "limits": {
+        "max_memory_mb": 512,
+        "max_states": 2000000
+      },
+      "method": "positive forbidden matching",
+      "reason": "process memory guard reached: 547.3 MiB",
+      "source": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "stats": {
+        "cache_hits": 13771402,
+        "cached_states": 1398775,
+        "elapsed_seconds": 104.42926077917218,
+        "maximum_rss_bytes": 573861888,
+        "states_started": 1398784
+      },
+      "status": "resource_limit"
+    },
+    {
+      "agrees_with_alternating_recurrence": true,
+      "alternating_recurrence_count": "449900860933474030080",
+      "count": "449900860933474030080",
+      "destination": [
+        1,
+        13,
+        13
+      ],
+      "destination_symmetry": true,
+      "experiment": "extreme_27",
+      "limits": {
+        "max_memory_mb": 256,
+        "max_states": 600000
+      },
+      "method": "positive forbidden matching",
+      "source": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "stats": {
+        "cache_hits": 1140312,
+        "cached_states": 169161,
+        "elapsed_seconds": 11.04783371463418,
+        "maximum_rss_bytes": 76795904,
+        "states_started": 169161
+      },
+      "status": "complete"
+    },
+    {
+      "agrees_with_alternating_recurrence": true,
+      "alternating_recurrence_count": "1059218031165953218560",
+      "count": "1059218031165953218560",
+      "destination": [
+        2,
+        12,
+        13
+      ],
+      "destination_symmetry": true,
+      "experiment": "extreme2_27",
+      "limits": {
+        "max_memory_mb": 256,
+        "max_states": 600000
+      },
+      "method": "positive forbidden matching",
+      "source": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "stats": {
+        "cache_hits": 3120544,
+        "cached_states": 411357,
+        "elapsed_seconds": 27.089541766792536,
+        "maximum_rss_bytes": 175796224,
+        "states_started": 411357
+      },
+      "status": "complete"
+    },
+    {
+      "agrees_with_alternating_recurrence": true,
+      "alternating_recurrence_count": "136315721432957827461120",
+      "count": "136315721432957827461120",
+      "destination": [
+        6,
+        7,
+        7,
+        7
+      ],
+      "destination_symmetry": true,
+      "experiment": "canonical_balanced_3gib",
+      "limits": {
+        "max_memory_mb": 3072,
+        "max_states": 8000000
+      },
+      "method": "positive forbidden matching",
+      "source": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "stats": {
+        "cache_hits": 15507343,
+        "cached_states": 1546081,
+        "elapsed_seconds": 102.16765275225043,
+        "maximum_rss_bytes": 616345600,
+        "states_started": 1546081
+      },
+      "status": "complete"
+    }
+  ],
+  "checked_on": "2026-11-20",
+  "comparison_source": {
+    "path": "original/brute_force/foundation_counting.py",
+    "sha256": "58f4852219c96bc2af6c88c297921ff011bb62b21a3e40fe67af54aa853885d6"
+  },
+  "final_cross_check_repeated_after_comparison_hot_loop_optimization": true,
+  "interpretation": {
+    "full_weighted_standard_deck_count_independently_recomputed": false,
+    "memory_guard": "Process peak RSS is checked every 1024 new states. Python dictionary resizing can overshoot the requested threshold before the next check. The state cap is also enforced.",
+    "no_incomplete_attempt_classified_as_a_complete_count": true,
+    "selected_27_card_coefficients_independently_verified": 3
+  },
+  "method": {
+    "description": "Branch on matching a currently available source-card/destination-slot pair, then exclude that exact pair from later branches. Reset restrictions when either endpoint changes. Canonicalize source row shapes, optionally destination permutations with forbidden-mask remapping.",
+    "name": "positive forbidden matching",
+    "prior_work": "Johan de Ruiter, Counting Classes of Klondike Solitaire Configurations, 2012, section 5.4",
+    "prior_work_url": "https://theses.liacs.nl/pdf/2012-09JohandeRuiter.pdf",
+    "uses_alternating_trace_recurrence": false
+  },
+  "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+  "reference_source": {
+    "path": "original/brute_force/foundation_reference.py",
+    "sha256": "160177fc3218575e35b13c40ba71c60b56f70e473062edf4a62db94813f73679"
+  },
+  "scope": "Independent positive counting checks of selected braid coefficients; not a second evaluation of the full weighted standard-deck count.",
+  "self_test": {
+    "comparisons": 420,
+    "destination_symmetry_modes": 2,
+    "maximum_size": 6,
+    "published_terms": [
+      2,
+      16,
+      128,
+      1156,
+      10952,
+      107584
+    ],
+    "state_guard_verified": true
+  },
+  "source_hash_scope": "Hashes describe the final sources used for the recorded self-test and final cross-check. Guarded development attempts did not retain per-attempt source hashes; their production counting algorithm is represented by the final source."
+}

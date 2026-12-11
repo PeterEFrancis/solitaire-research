@@ -1,0 +1,446 @@
+{
+  "all_stability_checks_passed": true,
+  "changed_or_failed_checks": [],
+  "checked_at_utc": "2026-12-10T19:44:30.835598+00:00",
+  "collection_finish": {
+    "collector_log_file": "/private/tmp/solitaire-rollback-workflow-collect_enlarged.log",
+    "collector_log_sha256": "787fd14a5a3615597a3af69a989e2146ceb7a70943d31939bd3280c7f20a52dd",
+    "collector_phase": {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "-m",
+        "brute_force.rollback_large_sample_study",
+        "--collect",
+        "--binary",
+        "/private/tmp/solitaire-rollback-native",
+        "--threads",
+        "8"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original",
+      "finished_at_utc": "2026-12-10T19:43:37.823310+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-collect_enlarged.log",
+      "name": "collect_enlarged",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T18:20:09.457802+00:00",
+      "status": "complete"
+    },
+    "complete": true,
+    "report_complete": true,
+    "report_file": "rollback-large-sample-study.json",
+    "report_sha256": "a781f4cc49f73105017bab72b4a36921623005ef405e72d05d9a83188e73461e",
+    "report_total_attempts": 24000000,
+    "verified_final_progress_line_present": true,
+    "workflow_status_at_audit": "write_guide",
+    "workflow_updated_at_utc": "2026-12-10T19:44:27.795809+00:00"
+  },
+  "counts": {
+    "checkpoint_attempts": 24000000,
+    "executed_build_files": 3,
+    "frozen_numeric_sources": 11,
+    "planned_attempts": 24000000,
+    "retained_checkpoint_files": 96,
+    "retained_compressed_outcome_files": 480,
+    "supplemental_runtime_sources": 14
+  },
+  "cross_manifest_and_frozen_input_links": {
+    "enlarged_protocol": {
+      "expected_sha256": "bcc77dbf1dbc3bd729fff68a36762cba2286f9e6b1f92f9b9773500c0639eb5c",
+      "matches": true,
+      "sha256": "bcc77dbf1dbc3bd729fff68a36762cba2286f9e6b1f92f9b9773500c0639eb5c"
+    },
+    "numeric_manifest_from_build": {
+      "expected_sha256": "ded0811a9743ed456cd3b3f30a22319538bfecfc2b542c3101497e7337a7effa",
+      "matches": true,
+      "sha256": "ded0811a9743ed456cd3b3f30a22319538bfecfc2b542c3101497e7337a7effa"
+    },
+    "numeric_manifest_from_runtime": {
+      "expected_sha256": "ded0811a9743ed456cd3b3f30a22319538bfecfc2b542c3101497e7337a7effa",
+      "matches": true,
+      "sha256": "ded0811a9743ed456cd3b3f30a22319538bfecfc2b542c3101497e7337a7effa"
+    },
+    "selected_policies": {
+      "expected_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0",
+      "matches": true,
+      "sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0"
+    },
+    "training_protocol": {
+      "expected_sha256": "1a8c6735fd33aef45948d013cab30d3bdf42f9a5cb2793fb5bfc23dd74fc7025",
+      "matches": true,
+      "sha256": "1a8c6735fd33aef45948d013cab30d3bdf42f9a5cb2793fb5bfc23dd74fc7025"
+    }
+  },
+  "executed_build_files": {
+    "solitaire-rollback-native": {
+      "archive": {
+        "expected_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+        "matches": true,
+        "sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b"
+      },
+      "archive_bytes": 142792,
+      "archive_mode_octal": "0o755",
+      "live": {
+        "expected_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+        "matches": true,
+        "sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b"
+      },
+      "live_bytes": 142792,
+      "live_mode_octal": "0o755"
+    },
+    "solitaire-rollback-native.build.json": {
+      "archive": {
+        "expected_sha256": "67d3b1b1ba9174033201403ac59d173cef5b5d97c226a4eaa5eda1617ddb721c",
+        "matches": true,
+        "sha256": "67d3b1b1ba9174033201403ac59d173cef5b5d97c226a4eaa5eda1617ddb721c"
+      },
+      "archive_bytes": 1852,
+      "archive_mode_octal": "0o644",
+      "live": {
+        "expected_sha256": "67d3b1b1ba9174033201403ac59d173cef5b5d97c226a4eaa5eda1617ddb721c",
+        "matches": true,
+        "sha256": "67d3b1b1ba9174033201403ac59d173cef5b5d97c226a4eaa5eda1617ddb721c"
+      },
+      "live_bytes": 1852,
+      "live_mode_octal": "0o644"
+    },
+    "solitaire-rollback-native.cpp": {
+      "archive": {
+        "expected_sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152",
+        "matches": true,
+        "sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152"
+      },
+      "archive_bytes": 98362,
+      "archive_mode_octal": "0o644",
+      "live": {
+        "expected_sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152",
+        "matches": true,
+        "sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152"
+      },
+      "live_bytes": 98362,
+      "live_mode_octal": "0o644"
+    }
+  },
+  "frozen_numeric_sources": {
+    "compare_policies.py": {
+      "archive": {
+        "expected_sha256": "46f8e58ce70504c2c06f22e0393dcbbead7e14fa631ca3f77015e6a44fdfc59b",
+        "matches": true,
+        "sha256": "46f8e58ce70504c2c06f22e0393dcbbead7e14fa631ca3f77015e6a44fdfc59b"
+      },
+      "live": {
+        "expected_sha256": "46f8e58ce70504c2c06f22e0393dcbbead7e14fa631ca3f77015e6a44fdfc59b",
+        "matches": true,
+        "sha256": "46f8e58ce70504c2c06f22e0393dcbbead7e14fa631ca3f77015e6a44fdfc59b"
+      }
+    },
+    "cycle_native.py": {
+      "archive": {
+        "expected_sha256": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+        "matches": true,
+        "sha256": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322"
+      },
+      "live": {
+        "expected_sha256": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+        "matches": true,
+        "sha256": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322"
+      }
+    },
+    "cycle_study.py": {
+      "archive": {
+        "expected_sha256": "188cf40c285ab9e57964766e979d2e880b18a386b876136e33b31fdf255111c1",
+        "matches": true,
+        "sha256": "188cf40c285ab9e57964766e979d2e880b18a386b876136e33b31fdf255111c1"
+      },
+      "live": {
+        "expected_sha256": "188cf40c285ab9e57964766e979d2e880b18a386b876136e33b31fdf255111c1",
+        "matches": true,
+        "sha256": "188cf40c285ab9e57964766e979d2e880b18a386b876136e33b31fdf255111c1"
+      }
+    },
+    "large_sample_native.py": {
+      "archive": {
+        "expected_sha256": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+        "matches": true,
+        "sha256": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4"
+      },
+      "live": {
+        "expected_sha256": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+        "matches": true,
+        "sha256": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4"
+      }
+    },
+    "native_solver.cpp": {
+      "archive": {
+        "expected_sha256": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+        "matches": true,
+        "sha256": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e"
+      },
+      "live": {
+        "expected_sha256": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+        "matches": true,
+        "sha256": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e"
+      }
+    },
+    "progress_native.py": {
+      "archive": {
+        "expected_sha256": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0",
+        "matches": true,
+        "sha256": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0"
+      },
+      "live": {
+        "expected_sha256": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0",
+        "matches": true,
+        "sha256": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0"
+      }
+    },
+    "progress_study.py": {
+      "archive": {
+        "expected_sha256": "e3fca5ecd1d319d31cd0159b067c47674334ea7532bbf119831b52ebeaacc0f5",
+        "matches": true,
+        "sha256": "e3fca5ecd1d319d31cd0159b067c47674334ea7532bbf119831b52ebeaacc0f5"
+      },
+      "live": {
+        "expected_sha256": "e3fca5ecd1d319d31cd0159b067c47674334ea7532bbf119831b52ebeaacc0f5",
+        "matches": true,
+        "sha256": "e3fca5ecd1d319d31cd0159b067c47674334ea7532bbf119831b52ebeaacc0f5"
+      }
+    },
+    "rollback_large_sample_milestones.py": {
+      "archive": {
+        "expected_sha256": "ea96b75b2b2928a549b2633bd286a3101b7973182608b9c44167e0ed6ea159a5",
+        "matches": true,
+        "sha256": "ea96b75b2b2928a549b2633bd286a3101b7973182608b9c44167e0ed6ea159a5"
+      },
+      "live": {
+        "expected_sha256": "ea96b75b2b2928a549b2633bd286a3101b7973182608b9c44167e0ed6ea159a5",
+        "matches": true,
+        "sha256": "ea96b75b2b2928a549b2633bd286a3101b7973182608b9c44167e0ed6ea159a5"
+      }
+    },
+    "rollback_large_sample_study.py": {
+      "archive": {
+        "expected_sha256": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce",
+        "matches": true,
+        "sha256": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce"
+      },
+      "live": {
+        "expected_sha256": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce",
+        "matches": true,
+        "sha256": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce"
+      }
+    },
+    "rollback_study.py": {
+      "archive": {
+        "expected_sha256": "e575d918107d6c89d91c84776817318cb38ed2038842d5b4e7c7410836e28594",
+        "matches": true,
+        "sha256": "e575d918107d6c89d91c84776817318cb38ed2038842d5b4e7c7410836e28594"
+      },
+      "live": {
+        "expected_sha256": "e575d918107d6c89d91c84776817318cb38ed2038842d5b4e7c7410836e28594",
+        "matches": true,
+        "sha256": "e575d918107d6c89d91c84776817318cb38ed2038842d5b4e7c7410836e28594"
+      }
+    },
+    "variant_study.py": {
+      "archive": {
+        "expected_sha256": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746",
+        "matches": true,
+        "sha256": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746"
+      },
+      "live": {
+        "expected_sha256": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746",
+        "matches": true,
+        "sha256": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746"
+      }
+    }
+  },
+  "interpretation": "All expected source copies, live runtime definitions, pinned executable, generated source, unchanged build sidecar, protocols and policy hashes remain byte-identical to their recorded capture hashes. Collection finished successfully and its report was assembled before this audit. Later plotting and guide phases may still be running.",
+  "manifest_checks": {
+    "executed_build": {
+      "expected_sha256": "1bcd3b8bc7dd6cf6f526b35fcf7f26655fe3e6492a7971a0e2e0be28a1db2335",
+      "matches": true,
+      "sha256": "1bcd3b8bc7dd6cf6f526b35fcf7f26655fe3e6492a7971a0e2e0be28a1db2335"
+    },
+    "frozen_numeric": {
+      "expected_sha256": "ded0811a9743ed456cd3b3f30a22319538bfecfc2b542c3101497e7337a7effa",
+      "matches": true,
+      "sha256": "ded0811a9743ed456cd3b3f30a22319538bfecfc2b542c3101497e7337a7effa"
+    },
+    "supplemental_runtime": {
+      "expected_sha256": "f78166dcfbdbac84c487baa0289b30dcb72c9ee3bb823982819e7e924ff111bc",
+      "matches": true,
+      "sha256": "f78166dcfbdbac84c487baa0289b30dcb72c9ee3bb823982819e7e924ff111bc"
+    }
+  },
+  "purpose": "Collection-finish audit of frozen source stability and exact executed-build retention. Only source, build, protocol, report and checkpoint metadata were read; scientific sources, selected policies and raw outcomes were not changed or re-evaluated.",
+  "schema_version": 1,
+  "supplemental_runtime_sources": {
+    "original/brute_force/__init__.py": {
+      "archive": {
+        "expected_sha256": "66f10c68ac174144a9371c47df5c04e8164e6c1ce669ad5f1647eb28ff4a4707",
+        "matches": true,
+        "sha256": "66f10c68ac174144a9371c47df5c04e8164e6c1ce669ad5f1647eb28ff4a4707"
+      },
+      "live": {
+        "expected_sha256": "66f10c68ac174144a9371c47df5c04e8164e6c1ce669ad5f1647eb28ff4a4707",
+        "matches": true,
+        "sha256": "66f10c68ac174144a9371c47df5c04e8164e6c1ce669ad5f1647eb28ff4a4707"
+      }
+    },
+    "original/brute_force/historical_native.py": {
+      "archive": {
+        "expected_sha256": "ecd03fe1e4a11bf11af4ea6f237586629bf2d33dbe92d7da88b00906b1ddbc10",
+        "matches": true,
+        "sha256": "ecd03fe1e4a11bf11af4ea6f237586629bf2d33dbe92d7da88b00906b1ddbc10"
+      },
+      "live": {
+        "expected_sha256": "ecd03fe1e4a11bf11af4ea6f237586629bf2d33dbe92d7da88b00906b1ddbc10",
+        "matches": true,
+        "sha256": "ecd03fe1e4a11bf11af4ea6f237586629bf2d33dbe92d7da88b00906b1ddbc10"
+      }
+    },
+    "original/brute_force/progress_milestones.py": {
+      "archive": {
+        "expected_sha256": "b1b4b09aecd739fbbe1d3b60e3e46d2cd7475485cb5b1b5c67636764bf4c265c",
+        "matches": true,
+        "sha256": "b1b4b09aecd739fbbe1d3b60e3e46d2cd7475485cb5b1b5c67636764bf4c265c"
+      },
+      "live": {
+        "expected_sha256": "b1b4b09aecd739fbbe1d3b60e3e46d2cd7475485cb5b1b5c67636764bf4c265c",
+        "matches": true,
+        "sha256": "b1b4b09aecd739fbbe1d3b60e3e46d2cd7475485cb5b1b5c67636764bf4c265c"
+      }
+    },
+    "original/brute_force/tune_model.py": {
+      "archive": {
+        "expected_sha256": "be537994f75396b3c78e8e12fedadc41b1f0e7c87c5d720e693e6a70772b1861",
+        "matches": true,
+        "sha256": "be537994f75396b3c78e8e12fedadc41b1f0e7c87c5d720e693e6a70772b1861"
+      },
+      "live": {
+        "expected_sha256": "be537994f75396b3c78e8e12fedadc41b1f0e7c87c5d720e693e6a70772b1861",
+        "matches": true,
+        "sha256": "be537994f75396b3c78e8e12fedadc41b1f0e7c87c5d720e693e6a70772b1861"
+      }
+    },
+    "original/brute_force/vegas_earnings.py": {
+      "archive": {
+        "expected_sha256": "e63890b3bcda82537b466c75c62bb159b828db025acb5a169b558c17591f14a6",
+        "matches": true,
+        "sha256": "e63890b3bcda82537b466c75c62bb159b828db025acb5a169b558c17591f14a6"
+      },
+      "live": {
+        "expected_sha256": "e63890b3bcda82537b466c75c62bb159b828db025acb5a169b558c17591f14a6",
+        "matches": true,
+        "sha256": "e63890b3bcda82537b466c75c62bb159b828db025acb5a169b558c17591f14a6"
+      }
+    },
+    "original/brute_force/verify_variant_study.py": {
+      "archive": {
+        "expected_sha256": "06af7497eb93ea6d9377cc71ccfb657b7fbbce4046cdfd65a3393371b3318e2c",
+        "matches": true,
+        "sha256": "06af7497eb93ea6d9377cc71ccfb657b7fbbce4046cdfd65a3393371b3318e2c"
+      },
+      "live": {
+        "expected_sha256": "06af7497eb93ea6d9377cc71ccfb657b7fbbce4046cdfd65a3393371b3318e2c",
+        "matches": true,
+        "sha256": "06af7497eb93ea6d9377cc71ccfb657b7fbbce4046cdfd65a3393371b3318e2c"
+      }
+    },
+    "original/solitaire/__init__.py": {
+      "archive": {
+        "expected_sha256": "02591fdca31c95d946ce60d6d5d0570511ecfa464c4d19f04c5f97507235896d",
+        "matches": true,
+        "sha256": "02591fdca31c95d946ce60d6d5d0570511ecfa464c4d19f04c5f97507235896d"
+      },
+      "live": {
+        "expected_sha256": "02591fdca31c95d946ce60d6d5d0570511ecfa464c4d19f04c5f97507235896d",
+        "matches": true,
+        "sha256": "02591fdca31c95d946ce60d6d5d0570511ecfa464c4d19f04c5f97507235896d"
+      }
+    },
+    "original/solitaire/cards.py": {
+      "archive": {
+        "expected_sha256": "290aeef7eb2871fdd33c0c721bc034257b2e73ff33d18b65bb8247bd45586878",
+        "matches": true,
+        "sha256": "290aeef7eb2871fdd33c0c721bc034257b2e73ff33d18b65bb8247bd45586878"
+      },
+      "live": {
+        "expected_sha256": "290aeef7eb2871fdd33c0c721bc034257b2e73ff33d18b65bb8247bd45586878",
+        "matches": true,
+        "sha256": "290aeef7eb2871fdd33c0c721bc034257b2e73ff33d18b65bb8247bd45586878"
+      }
+    },
+    "original/solitaire/game.py": {
+      "archive": {
+        "expected_sha256": "7b7742b4d0daa2b5409aa8a58fd3c1474308fe508acbda67cc554cf4edfa12b2",
+        "matches": true,
+        "sha256": "7b7742b4d0daa2b5409aa8a58fd3c1474308fe508acbda67cc554cf4edfa12b2"
+      },
+      "live": {
+        "expected_sha256": "7b7742b4d0daa2b5409aa8a58fd3c1474308fe508acbda67cc554cf4edfa12b2",
+        "matches": true,
+        "sha256": "7b7742b4d0daa2b5409aa8a58fd3c1474308fe508acbda67cc554cf4edfa12b2"
+      }
+    },
+    "original/solitaire/parameter_store.py": {
+      "archive": {
+        "expected_sha256": "a629985a6bc5770f7c8e8a5944f4eb122e821ba1194bd698e468aa9a54feab80",
+        "matches": true,
+        "sha256": "a629985a6bc5770f7c8e8a5944f4eb122e821ba1194bd698e468aa9a54feab80"
+      },
+      "live": {
+        "expected_sha256": "a629985a6bc5770f7c8e8a5944f4eb122e821ba1194bd698e468aa9a54feab80",
+        "matches": true,
+        "sha256": "a629985a6bc5770f7c8e8a5944f4eb122e821ba1194bd698e468aa9a54feab80"
+      }
+    },
+    "original/solitaire/play_variant.py": {
+      "archive": {
+        "expected_sha256": "6b4dd551c13a26d9ef6bdd85900c0aefc11e9ec5eee452bdf753af7d0812a0c4",
+        "matches": true,
+        "sha256": "6b4dd551c13a26d9ef6bdd85900c0aefc11e9ec5eee452bdf753af7d0812a0c4"
+      },
+      "live": {
+        "expected_sha256": "6b4dd551c13a26d9ef6bdd85900c0aefc11e9ec5eee452bdf753af7d0812a0c4",
+        "matches": true,
+        "sha256": "6b4dd551c13a26d9ef6bdd85900c0aefc11e9ec5eee452bdf753af7d0812a0c4"
+      }
+    },
+    "original/solitaire/player.py": {
+      "archive": {
+        "expected_sha256": "d80f46263449789350bd0e8563bba4e56b1e5d46cd8f828235180ab83c1c9c0a",
+        "matches": true,
+        "sha256": "d80f46263449789350bd0e8563bba4e56b1e5d46cd8f828235180ab83c1c9c0a"
+      },
+      "live": {
+        "expected_sha256": "d80f46263449789350bd0e8563bba4e56b1e5d46cd8f828235180ab83c1c9c0a",
+        "matches": true,
+        "sha256": "d80f46263449789350bd0e8563bba4e56b1e5d46cd8f828235180ab83c1c9c0a"
+      }
+    },
+    "original/solitaire/train.py": {
+      "archive": {
+        "expected_sha256": "f52a08c111cc41e971a11e399e7f268530e95e075cf7f4a326548723f4430916",
+        "matches": true,
+        "sha256": "f52a08c111cc41e971a11e399e7f268530e95e075cf7f4a326548723f4430916"
+      },
+      "live": {
+        "expected_sha256": "f52a08c111cc41e971a11e399e7f268530e95e075cf7f4a326548723f4430916",
+        "matches": true,
+        "sha256": "f52a08c111cc41e971a11e399e7f268530e95e075cf7f4a326548723f4430916"
+      }
+    },
+    "original/solitaire/variants.py": {
+      "archive": {
+        "expected_sha256": "89d426ed43b8ad53db32d30ec271cfd312cdae7d795d6e3a76317c60df66ad04",
+        "matches": true,
+        "sha256": "89d426ed43b8ad53db32d30ec271cfd312cdae7d795d6e3a76317c60df66ad04"
+      },
+      "live": {
+        "expected_sha256": "89d426ed43b8ad53db32d30ec271cfd312cdae7d795d6e3a76317c60df66ad04",
+        "matches": true,
+        "sha256": "89d426ed43b8ad53db32d30ec271cfd312cdae7d795d6e3a76317c60df66ad04"
+      }
+    }
+  }
+}

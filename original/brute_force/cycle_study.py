@@ -23,6 +23,7 @@ import tempfile
 
 from solitaire.player import PARAMETER_NAMES
 from . import cycle_native, progress_native
+from .historical_native import builder_hashes, matching_builder
 from .compare_policies import wilson_interval, write_report
 from .progress_study import LABELS, digest, load_inputs
 from .vegas_earnings import RESULTS
@@ -73,10 +74,10 @@ def cycle_file(profile):
 
 
 def verify_build(manifest, binary=None):
-    hashes = {"source": digest(cycle_native.SOURCE.read_bytes()),
-              "generated_source": digest(cycle_native.generate_source(cycle_native.SOURCE.read_text()).encode()),
-              "builder": digest(Path(cycle_native.__file__).read_bytes()),
-              "compiler_helper": digest(Path(progress_native.__file__).read_bytes())}
+    expected_hashes = {name: manifest[name]["sha256"]
+                       for name in ("source", "generated_source", "builder", "compiler_helper")}
+    builder = matching_builder("cycle", cycle_native, expected_hashes)
+    hashes = builder_hashes("cycle", builder)
     if manifest.get("schema_version") != 1 or any(manifest[key]["sha256"] != value
                                                   for key, value in hashes.items()):
         raise ValueError("cycle build provenance differs from the frozen source or telemetry builder")

@@ -99,19 +99,11 @@ def generate_source(source: str) -> str:
             state.recycles = 0;
         }
 ''')
-    source = replace_once(source, r'''                return false;
-            }
-            state = choice->state;
+    source = replace_once(source, r'''            state = choice->state;
             seen.insert(choice_key);
-            ++model_steps;
-        }
-''', r'''                return false;
-            }
-            state = choice->state;
+''', r'''            state = choice->state;
             observe_exposed_cards(state);
             seen.insert(choice_key);
-            ++model_steps;
-        }
 ''')
     source = replace_once(source, r'''    std::string verify_stock_order;
     std::string benchmark_outcomes;
@@ -150,7 +142,7 @@ uint64_t factorial(int value) {
         throw std::runtime_error("--max-recycles must be -1 (unlimited) or 0 through 255");
     }
     bool variant = options.draw_count != 1 || options.max_recycles != 3 ||
-        !options.allow_tableau_stack_splitting;
+        !options.allow_tableau_stack_splitting || options.allow_foundation_to_tableau;
 ''', r'''    }
     if (options.max_recycles < -1 || options.max_recycles > UINT8_MAX) {
         throw std::runtime_error("--max-recycles must be -1 (unlimited) or 0 through 255");
@@ -170,7 +162,7 @@ uint64_t factorial(int value) {
         throw std::runtime_error("benchmark observed, foundations, and outcomes need different paths");
     }
     bool variant = options.draw_count != 1 || options.max_recycles != 3 ||
-        !options.allow_tableau_stack_splitting;
+        !options.allow_tableau_stack_splitting || options.allow_foundation_to_tableau;
 ''')
     source = replace_once(source, r'''    if (!options.benchmark_foundations.empty()) {
         foundations.resize(options.benchmark_deals);

@@ -18,15 +18,15 @@ The numbers below are the features' positions in the saved parameter list, numbe
 
 #### 1. Foundation support test {#feature-safe-foundation}
 
-**Visible · binary.** `safe_foundation` is 1 for a foundation move if the card is an ace, or if both opposite-color foundations have reached at least one rank below it.
+**Visible · binary.** `safe_foundation` applies only to promotions from the waste or tableau to a foundation. It is 1 if the card is an ace, or if both opposite-color foundations have reached at least one rank below it. It is 0 for foundation returns and other moves.
 
 *Example:* Moving the 5 of clubs to its foundation gives 1 when both red foundations have reached at least 4. This is a tableau-support test, not a theorem that immediately playing the card is always best. Removing a waste card can also change draw-three packet timing; the benchmarks do not force this move.
 
-#### 6. Any foundation move {#feature-foundation-move}
+#### 6. Signed foundation progress {#feature-foundation-move}
 
-**Visible · binary.** `foundation_move` is 1 for any legal move from the waste or tableau to a foundation, whether or not it passes the support test.
+**Visible · signed numeric.** `foundation_move` is +1 for a legal move from the waste or tableau to a foundation, whether or not it passes the support test. It is −1 for an allowed foundation-to-tableau return and 0 for other moves. In the original five games, returns are forbidden, so this remains a 0/1 indicator.
 
-*Example:* Playing an exposed 3 onto its suit's 2 gives 1. A move between tableau columns gives 0.
+*Example:* Playing an exposed 3 onto its suit's 2 gives +1. Returning that 3 to an opposite-colour 4 gives −1. A move between tableau columns gives 0. This term is available to the full and visible-only models; the eight-feature scorecard does not use it.
 
 #### 13. Covering a foundation-ready card {#feature-blocks-foundation}
 
@@ -48,13 +48,13 @@ The numbers below are the features' positions in the saved parameter list, numbe
 
 #### 41. Lag of the receiving foundation {#feature-foundation-lag}
 
-**Visible · numeric.** `foundation_lag` applies to foundation moves. It is the highest foundation height minus the current height of the receiving foundation, measured before the move.
+**Visible · numeric.** `foundation_lag` applies only to promotions from the waste or tableau to a foundation. It is the highest foundation height minus the current height of the receiving foundation, measured before the move. It is 0 for foundation returns and other moves.
 
 *Example:* If the highest foundation is at 9 and clubs are at 3, playing the 4 of clubs gives 9 − 3 = 6.
 
 #### 42. Gap in foundation support {#feature-unsafe-foundation-distance}
 
-**Visible · numeric.** `unsafe_foundation_distance` applies to foundation moves. For a card of rank r, it is r − 1 minus the lower of the two opposite-color foundation heights, with negative values replaced by 0. It grades the shortfall in feature 1's support test.
+**Visible · numeric.** `unsafe_foundation_distance` applies only to promotions from the waste or tableau to a foundation. For a card of rank r, it is r − 1 minus the lower of the two opposite-color foundation heights, with negative values replaced by 0. It grades the shortfall in feature 1's support test. It is 0 for foundation returns and other moves.
 
 *Example:* Promoting a black 5 when the lower red foundation is at 2 gives 4 − 2 = 2. If both red foundations have reached 4, the value is 0.
 
@@ -68,9 +68,9 @@ The numbers below are the features' positions in the saved parameter list, numbe
 
 #### 4. Cards placed onto the tableau {#feature-tableau-build}
 
-**Visible · numeric.** `tableau_build` is the number of cards placed onto a tableau column, from either another column or the waste.
+**Visible · numeric.** `tableau_build` is the number of cards placed onto a tableau column, from another column, the waste, or an allowed foundation return.
 
-*Example:* A three-card transfer gives 3; a waste-to-tableau move gives 1. A foundation move gives 0.
+*Example:* A three-card transfer gives 3; a waste-to-tableau move or a foundation return gives 1. A promotion into a foundation gives 0.
 
 #### 7. Depth of a revealing move {#feature-reveal-depth}
 

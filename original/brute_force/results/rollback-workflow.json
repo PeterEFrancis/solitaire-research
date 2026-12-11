@@ -1,0 +1,141 @@
+{
+  "finished_at_utc": "2026-12-10T19:45:52.332946+00:00",
+  "phases": [
+    {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "-m",
+        "brute_force.verify_variant_study",
+        "--prefix",
+        "brute_force/results/rollback-study",
+        "--binary",
+        "/private/tmp/solitaire-rollback-native"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original",
+      "finished_at_utc": "2026-12-10T18:20:09.455111+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-verify_confirmation.log",
+      "name": "verify_confirmation",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T18:20:02.360064+00:00",
+      "status": "complete"
+    },
+    {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "-m",
+        "brute_force.rollback_large_sample_study",
+        "--collect",
+        "--binary",
+        "/private/tmp/solitaire-rollback-native",
+        "--threads",
+        "8"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original",
+      "finished_at_utc": "2026-12-10T19:43:37.823310+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-collect_enlarged.log",
+      "name": "collect_enlarged",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T18:20:09.457802+00:00",
+      "status": "complete"
+    },
+    {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "-m",
+        "brute_force.rollback_large_sample_milestones"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original",
+      "finished_at_utc": "2026-12-10T19:44:20.271048+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-milestones.log",
+      "name": "milestones",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T19:43:37.826044+00:00",
+      "status": "complete"
+    },
+    {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/scripts/plot_progress.py",
+        "--report",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/rollback-large-sample-study.json",
+        "--split",
+        "primary"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire",
+      "finished_at_utc": "2026-12-10T19:44:23.253342+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-plot_progress.log",
+      "name": "plot_progress",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T19:44:20.273286+00:00",
+      "status": "complete"
+    },
+    {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/scripts/plot_cycles.py",
+        "--report",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/rollback-large-sample-study.json",
+        "--split",
+        "primary"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire",
+      "finished_at_utc": "2026-12-10T19:44:24.575382+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-plot_cycles.log",
+      "name": "plot_cycles",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T19:44:23.255623+00:00",
+      "status": "complete"
+    },
+    {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/scripts/fit_progress.py",
+        "--report",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/rollback-large-sample-study.json",
+        "--output",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/rollback-progress-logistic.json"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire",
+      "finished_at_utc": "2026-12-10T19:44:27.793336+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-descriptive_fits.log",
+      "name": "descriptive_fits",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T19:44:24.577731+00:00",
+      "status": "complete"
+    },
+    {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/scripts/update_strategy_guide.py",
+        "--rollback-prefix",
+        "rollback-study",
+        "--rollback-large-report",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/original/brute_force/results/rollback-large-sample-study.json"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire",
+      "finished_at_utc": "2026-12-10T19:45:52.248282+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-write_guide.log",
+      "name": "write_guide",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T19:44:27.795800+00:00",
+      "status": "complete"
+    },
+    {
+      "command": [
+        "/private/tmp/solitaire-rollback-test-env/bin/python",
+        "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire/scripts/build_pages.py"
+      ],
+      "cwd": "/Users/peterfrancis/Library/Mobile Documents/com~apple~CloudDocs/Programming/solitaire",
+      "finished_at_utc": "2026-12-10T19:45:52.331378+00:00",
+      "log": "/private/tmp/solitaire-rollback-workflow-build_pages.log",
+      "name": "build_pages",
+      "returncode": 0,
+      "started_at_utc": "2026-12-10T19:45:52.250603+00:00",
+      "status": "complete"
+    }
+  ],
+  "planned_enlarged_attempts": 24000000,
+  "started_at_utc": "2026-12-10T16:53:01.350332+00:00",
+  "status": "complete",
+  "updated_at_utc": "2026-12-10T19:45:52.332954+00:00"
+}

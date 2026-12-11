@@ -1,0 +1,8 @@
+test_all_four_profiles_reuse_workers_without_changing_indexed_results (brute_force.test_rollback_large_sample_independent.RealRollbackChunkParityTests.test_all_four_profiles_reuse_workers_without_changing_indexed_results) ... ok
+test_checkpoint_identity_and_content_are_both_verified (brute_force.test_rollback_large_sample_independent.RetainedRollbackReportTests.test_checkpoint_identity_and_content_are_both_verified) ... ok
+test_reconstructs_outcomes_and_curves_independently_across_uneven_chunks (brute_force.test_rollback_large_sample_independent.RetainedRollbackReportTests.test_reconstructs_outcomes_and_curves_independently_across_uneven_chunks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.200s
+
+OK

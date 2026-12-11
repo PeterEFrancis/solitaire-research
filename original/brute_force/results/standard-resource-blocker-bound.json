@@ -1,0 +1,27 @@
+{
+  "added_loss_lower": 0.0017194008866185419,
+  "baseline_code_sha256": {
+    "blocker_counting.py": "a94bdc473dfc1737c8abd3507cb6a88cf240f638a59dd50a1272c47703f1fb80",
+    "standard_bounds.py": "07970c1592b3167678af7298e0f984aaef69a83b39fc670431ea765071279b77"
+  },
+  "baseline_sha256": "55eda5ab298ed284b372ccf0c18d3aef73e7827dd64f75925180b25956243b43",
+  "combined_event_count": 88,
+  "combined_pair_count": 3828,
+  "elapsed_seconds": 45.20368233323097,
+  "literature": {
+    "scope": "Known secondary resource deadlock; restricted event family counted with exact global pairwise overlaps",
+    "source": "Bjarnason, Tadepalli and Fern (2007), Searching Solitaire in Real Time, section 4.1, Figure 8(b), pages 137\u2013138",
+    "url": "https://web.engr.oregonstate.edu/~tadepall/papers/solitaire.pdf"
+  },
+  "loss_lower": 0.018468773984742656,
+  "loss_lower_fraction": "2350979924255652855817237/127294855965958235058504000",
+  "method": "exact second-order Bonferroni count after adding same-pile resource locks",
+  "resource_event_count": 22,
+  "resource_first_sum": "1529396/877961175",
+  "resource_old_intersection_sum": "3393356512690063/154784400367944847500",
+  "resource_pair_sum": "25818289531/39005707898430000",
+  "rule_scope": "52-card standard tableau; alternating colors; only kings fill empty columns; foundation ascending by suit; arbitrary stock rules; rollback does not defeat the lock",
+  "solvability_upper": 0.9815312260152573,
+  "source_sha256": "83e809ca8d7dbfcc2efd32f5224f728fc9a96e3e0ac9df11d514ab267f86b0e4",
+  "test_source_sha256": "7276a4df4359e674a83e7c85636d91ffd2f9467991f038daea0c46ee7d6ce6fc"
+}

@@ -23,6 +23,7 @@ SECTIONS = ROOT / "original/guide-sections"
 sys.path.insert(0, str(ROOT / "original"))
 from solitaire.player import PARAMETER_NAMES  # noqa: E402
 from progress_guide import progress_section  # noqa: E402
+from rollback_guide import ROLLBACK_PROFILES, rollback_section  # noqa: E402
 
 START = "<!-- BEGIN GENERATED VARIANT STUDY -->"
 END = "<!-- END GENERATED VARIANT STUDY -->"
@@ -128,7 +129,8 @@ def check_evaluation(row, deals, results_dir):
         require(re.fullmatch(r"[0-9a-f]{64}", row[kind + "_sha256"]), f"Invalid {kind} digest")
 
 
-def load_study(prefix):
+def load_study(prefix, profiles=None):
+    profiles = PROFILES if profiles is None else profiles
     records, paths = {}, {}
     for kind in ("protocol", "training", "confirmation", "selected-policies"):
         path = RESULTS / f"{prefix}.{kind}.json"
@@ -139,7 +141,7 @@ def load_study(prefix):
             require(records[kind].get("complete") is True, f"{kind} is incomplete")
     protocol, training, confirmation, frozen = (records[k] for k in records)
     options = protocol["options"]
-    require(set(options["profiles"]) == set(PROFILES), "Expected all five rule variants")
+    require(set(options["profiles"]) == set(profiles), "Expected every rule variant in this study")
     for key in ("train_deals", "validation_deals", "test_deals", "max_steps", "finalists"):
         count(options[key], key, 1)
     count(options["mutations"], "mutations")
@@ -154,10 +156,12 @@ def load_study(prefix):
         require(protocol["seeds"]["test"] == 2026092699, "Wrong final confirmation seed")
     visible = set(json.loads((RESULTS / "human-strategy-candidates.json").read_text())["audit"]["current_visible_features"])
     for record in (training, confirmation, frozen):
-        require(set(record["variants"]) == set(PROFILES), "Missing variant records")
-    for profile, (_, draw, recycles, split) in PROFILES.items():
+        require(set(record["variants"]) == set(profiles), "Missing variant records")
+    for profile, (_, draw, recycles, split) in profiles.items():
         expected = dict(n=13, k=2, t=7, draw_count=draw, max_recycles=recycles,
                         allow_tableau_stack_splitting=split)
+        if profile.endswith("_rollback"):
+            expected["allow_foundation_to_tableau"] = True
         train, result, selected = (record["variants"][profile] for record in (training, confirmation, frozen))
         for record in (train, result, selected):
             require(record["config"] == expected, f"Wrong rules for {profile}")
@@ -400,9 +404,9 @@ def expanded_report(records, prefix, earnings=None, large=None):
         for family in ((headline[profile], "simple_eight") if large is not None else (headline[profile],))
     )
     cutoff_summary = (
-        f"**Some primary-sample runs reached the {options['max_steps']:,}-move limit without winning.**"
+        f"**Some primary-sample runs in the original five games reached the {options['max_steps']:,}-move limit without winning.**"
         if any_cutoffs else
-        f"**No primary-sample run was stopped by the {options['max_steps']:,}-move limit.**"
+        f"**No primary-sample run in the original five games was stopped by the {options['max_steps']:,}-move limit.**"
     )
     rule_rows, result_rows, cutoff_rows, coefficient_rows, scorecard_results = [], [], [], [], []
     for profile, (label, draw, recycles, split) in PROFILES.items():
@@ -499,8 +503,8 @@ def expanded_report(records, prefix, earnings=None, large=None):
         ),
         explanation("players-and-training.md", values) if prefix == "variant-study" else
         "## How the player works {#how-the-player-works}\n\nEach selected player chooses the highest weighted move score and makes one attempt per deal.",
-        "## Results on held-out deals {#what-the-independent-test-found}\n\n" + (
-            "Each row reports **one selected computer player, one attempt per deal**. “Best” means selected on validation deals among "
+        "## Original five games: results on held-out deals {#what-the-independent-test-found}\n\n" + (
+            "Each row below covers an original no-return variant and reports **one selected computer player, one attempt per deal**. “Best” means selected on validation deals among "
             "the candidates searched; it is not a claim of optimality. Each player can inspect the complete deal through its features. "
             "The first four players were selected for complete wins. Vegas uses the payout-focused player selected for foundation cards "
             "and earnings, so its full-win rate is a secondary result.\n\n"
@@ -520,20 +524,21 @@ def expanded_report(records, prefix, earnings=None, large=None):
             "The [published winnability estimates](#published-results) put these policy win rates in context. "
             "The [earlier-research comparison](#earlier-research) explains why other published win rates need matching rules and methods."
         ),
-        "## A scorecard for each rule\n\n" + (
+        "## Scorecards for the original five games {#a-scorecard-for-each-rule}\n\n" + (
             "For a playable strategy, use this simpler **eight-feature scorecard**, separately tuned for each rule set. It uses currently "
             "visible cards and counts, with no hidden identities or buried-waste memory. These are compact alternatives to the full-information "
             "computer player above, and their measured rates are reported separately below. The eight features were chosen for observability "
             "and simplicity, informed by fitted weights and feature-removal experiments; they are not a proven best subset.\n\n"
             "Score each eligible legal move and take the highest score. These are the frozen eight-feature weights. **L** is a transferred "
             "stack's length and **h** is the source column's face-down-card count before a revealing move. The feature called **safe foundation** "
-            "is an ace, or a legal foundation move whose opposite-color foundations have both reached at least one rank below the moving card. "
+            "tests only promotions from the waste or tableau to a foundation: an ace passes, as does a card whose opposite-color "
+            "foundations have both reached at least one rank below it. Foundation returns give zero. "
             "This tests tableau support; it does not prove that immediately removing a waste card is best under draw-three packet timing. "
             "The benchmark does not force these moves, and failing the test does not make a foundation move illegal."
         ) + "\n\n" + table(("Term", "Meaning and feature value"), (
-            ("[S: Foundation support](#feature-safe-foundation)", "1 for a foundation move passing the support test above; otherwise 0."),
+            ("[S: Foundation support](#feature-safe-foundation)", "1 for a move to a foundation passing the support test above; 0 for foundation returns and other moves."),
             ("[R: Reveal](#feature-reveal-hidden)", "1 if the move uncovers a face-down tableau card."),
-            ("[B: Tableau cards](#feature-tableau-build)", "Number of cards placed onto the tableau: 1 from waste or L in a transfer."),
+            ("[B: Tableau cards](#feature-tableau-build)", "Number of cards placed onto the tableau: 1 from waste or an allowed foundation return, or L in a tableau transfer."),
             ("[D: Stock action](#feature-stock-action)", "1 for drawing or recycling; a draw-three action still counts as 1."),
             ("[W: Waste play](#feature-waste-to-tableau)", "1 when the waste top moves onto the tableau."),
             ("[H: Reveal depth](#feature-reveal-depth)", "h hidden cards in the source before a revealing move; 0 if nothing is revealed."),
@@ -578,14 +583,14 @@ def expanded_report(records, prefix, earnings=None, large=None):
         ),
         progress_section(RESULTS, PROFILES, table, large=large) if prefix == "variant-study" else
         "## Progress and winning {#progress-and-winning}\n\nProgress curves use the frozen full confirmation sample.",
-        "## Training, evaluation, and computation limits {#search-confirmation-and-computation-limits}\n\n" + (
-            f"Training used {options['train_deals']:,} common deals (seed {seeds['train']}), rule-sensitive starting points, a coordinate sweep, "
+        "## Original five games: training, evaluation, and computation limits {#search-confirmation-and-computation-limits}\n\n" + (
+            f"For the original five games, training used {options['train_deals']:,} common deals (seed {seeds['train']}), rule-sensitive starting points, a coordinate sweep, "
             f"and {options['mutations']} sparse mutation proposals per family. The training record contains {min(training_counts):,}–{max(training_counts):,} "
             f"distinct candidate evaluations per variant across its families. Up to {options['finalists']} leading candidates plus the family's "
             f"starting policy were evaluated on {options['validation_deals']:,} different deals (seed {seeds['validation']}). Validation selected "
             "the single policies. Complete wins were primary, except for the Vegas foundation objective.\n\n"
             "This search was not exhaustive. Unlimited-pass models have consumed-pass-pressure coefficients fixed to zero.\n\n"
-            + (f"Evaluation uses {deals:,} primary deals and {replication_deals:,} separate replication deals per variant. "
+            + (f"Evaluation of these original five games uses {deals:,} primary deals and {replication_deals:,} separate replication deals per variant. "
                "Both the headline player and eight-feature scorecard use the same indexed deals within each sample. "
                "Weights and features are fixed before evaluation; neither sample is used for selection, and both are separate "
                "from training and validation. The [evaluation protocol](brute_force/results/large-sample.protocol.json) records "
@@ -608,7 +613,7 @@ def expanded_report(records, prefix, earnings=None, large=None):
         "## Evidence and reproduction\n\n" + (
             ("The [study results](brute_force/results/large-sample-study.json) and "
              "[evaluation protocol](brute_force/results/large-sample.protocol.json) document both samples, "
-             "including all ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` "
+             "including the original ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` "
              "to reconstruct and verify the statistics from retained outcomes.\n\n" if large is not None else "") +
             f"The [training protocol](brute_force/results/{prefix}.protocol.json), "
             f"[training and validation record](brute_force/results/{prefix}.training.json), and "
@@ -633,14 +638,33 @@ def document(report):
     return TITLE + "\n\n" + START + "\n\n" + report + "\n\n" + END + "\n"
 
 
+def include_foundation_returns(report, records, large, milestones, prefix):
+    """Add the four complete new studies without rewriting the old outcomes."""
+    addition = rollback_section(records, large, milestones, table, SIMPLE, prefix=prefix)
+    marker = "\n\n## Published winnability results"
+    require(marker in report, "Missing insertion point for the foundation-return extension")
+    report = report.replace(marker, "\n\n" + addition + marker, 1)
+    report = report.replace("## The five games", "## The original five games", 1)
+    report = report.replace("All versions use 52 cards", "The original five versions use 52 cards", 1)
+    introduction = ("Four additional versions allow returning foundation cards to the tableau; their independently trained "
+                    "players, scorecards, and full analyses appear in [foundation returns](#foundation-returns). "
+                    "Together these make nine rule variants.\n\n")
+    return introduction + report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", default="variant-study", help="Result filename prefix")
     parser.add_argument("--output", type=Path, default=GUIDE, help="Destination; defaults to the canonical guide")
     parser.add_argument("--check", action="store_true", help="Check the destination matches current evidence without writing it")
+    parser.add_argument("--rollback-prefix", help="Add the complete four-variant foundation-return study (auto-detected for the canonical guide)")
+    parser.add_argument("--rollback-large-report", type=Path,
+                        default=RESULTS / "rollback-large-sample-study.json")
     args = parser.parse_args()
     if Path(args.prefix).name != args.prefix:
         parser.error("--prefix must be a filename prefix")
+    if args.rollback_prefix is not None and Path(args.rollback_prefix).name != args.rollback_prefix:
+        parser.error("--rollback-prefix must be a filename prefix")
     if args.prefix != "variant-study" and args.output.resolve() == GUIDE.resolve():
         parser.error("Use --output for a smoke/custom study; it must not overwrite the canonical guide")
     try:
@@ -651,6 +675,22 @@ def main():
             large = json.loads((RESULTS / "large-sample-study.json").read_text(encoding="utf-8"))
             require(large == build_report(results_dir=RESULTS), "Enlarged study is stale or inconsistent with retained outcomes")
         report = expanded_report(records, args.prefix, earnings, large)
+        rollback_prefix = args.rollback_prefix
+        if (rollback_prefix is None and args.prefix == "variant-study"
+                and (RESULTS / "rollback-study.protocol.json").is_file()):
+            rollback_prefix = "rollback-study"
+        if rollback_prefix is not None:
+            from brute_force.rollback_large_sample_study import build_report as reconstruct_returns
+            from brute_force.rollback_large_sample_milestones import build_report as reconstruct_milestones
+            new_records = load_study(rollback_prefix, profiles=ROLLBACK_PROFILES)
+            new_large = json.loads(args.rollback_large_report.read_text(encoding="utf-8"))
+            require(new_large == reconstruct_returns(results_dir=args.rollback_large_report.parent),
+                    "Foundation-return enlarged results differ from retained outcomes")
+            milestone_path = args.rollback_large_report.with_name("rollback-large-sample-milestones.json")
+            new_milestones = json.loads(milestone_path.read_text(encoding="utf-8"))
+            require(new_milestones == reconstruct_milestones(results_dir=milestone_path.parent, study=new_large),
+                    "Foundation-return milestones differ from retained outcomes")
+            report = include_foundation_returns(report, new_records, new_large, new_milestones, rollback_prefix)
         output = document(report)
     except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
         parser.exit(1, f"Cannot generate report: {error}\n")

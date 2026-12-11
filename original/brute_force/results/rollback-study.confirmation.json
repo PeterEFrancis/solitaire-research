@@ -1,0 +1,2163 @@
+{
+  "complete": true,
+  "evaluation_options": {
+    "deals": 250000,
+    "max_steps": 1000,
+    "seed": 2026121099,
+    "threads": 2
+  },
+  "finished_at": "2026-12-10T18:19:50.483878+00:00",
+  "frozen_policies_sha256": "c59a19c299bcb411250dc8f1a266fb5d3aefc10c3d6428715debf57eb4261cf0",
+  "protocol": "rollback-study.protocol.json",
+  "schema_version": 1,
+  "variants": {
+    "draw1_limited_rollback": {
+      "config": {
+        "allow_foundation_to_tableau": true,
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": 3,
+        "n": 13,
+        "t": 7
+      },
+      "evaluations": {
+        "full": {
+          "cutoffs": 2899,
+          "deals": 250000,
+          "foundation_cards": 8271607,
+          "foundation_cards_squared": 395360779,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.full.foundations.u8.gz",
+          "foundations_sha256": "1d54d7f4b440ece2ddd9896c276ba6d88101defba6ce6a5e5522ea07dd22cd5c",
+          "mean_foundation_cards": 33.086428,
+          "mean_foundation_cards_95_ci": [
+            32.999944826638526,
+            33.17291117336147
+          ],
+          "mean_net_dollars": 113.43214,
+          "mean_net_dollars_95_ci": [
+            112.99972413319261,
+            113.86455586680734
+          ],
+          "mean_steps": 202.735344,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 17607,
+            "c_baseline_wins_candidate_loses": 9779,
+            "deals": 250000,
+            "delta_percentage_points": 3.1311999999999998,
+            "discordant_deals": 27386,
+            "net_wins": 7828,
+            "paired_normal_95_ci_percentage_points": [
+              3.002042353690533,
+              3.260357646309467
+            ],
+            "standard_error_percentage_points": 0.065897969211805
+          },
+          "steps": 50683836,
+          "win_rate": 0.5693,
+          "win_rate_wilson_95_ci": [
+            0.5673579025027733,
+            0.5712399678251807
+          ],
+          "wins": 142325,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.full.wins.u8.gz",
+          "wins_sha256": "d9a2508bf3cfe92bddb3ac3ec3a48c3af9aff35fe5e7ac1cbcdf892263ac6d67"
+        },
+        "portfolio": {
+          "attempts_per_deal": 6,
+          "deals": 250000,
+          "foundation_cards": 9429580,
+          "foundation_cards_squared": 460135438,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio.foundations.u8.gz",
+          "foundations_sha256": "c7992d0cad6861ccb2a07bb83db3bdf674d8f2e2383c044ff9ad4ae2d1d161c8",
+          "mean_foundation_cards": 37.71832,
+          "mean_foundation_cards_95_ci": [
+            37.63818770556895,
+            37.798452294431044
+          ],
+          "mean_net_dollars": 136.5916,
+          "mean_net_dollars_95_ci": [
+            136.19093852784476,
+            136.99226147215523
+          ],
+          "members": [
+            "portfolio_0",
+            "portfolio_1",
+            "portfolio_2",
+            "portfolio_3",
+            "portfolio_4",
+            "portfolio_5"
+          ],
+          "paired_vs_selected_full": {
+            "b_candidate_wins_baseline_loses": 24106,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 9.6424,
+            "discordant_deals": 24106,
+            "net_wins": 24106,
+            "paired_normal_95_ci_percentage_points": [
+              9.52669476679885,
+              9.75810523320115
+            ],
+            "standard_error_percentage_points": 0.059034367015832395
+          },
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 31934,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 12.773599999999998,
+            "discordant_deals": 31934,
+            "net_wins": 31934,
+            "paired_normal_95_ci_percentage_points": [
+              12.642754522275998,
+              12.904445477724
+            ],
+            "standard_error_percentage_points": 0.06675912351252074
+          },
+          "win_rate": 0.665724,
+          "win_rate_wilson_95_ci": [
+            0.6638722919473801,
+            0.6675706151555036
+          ],
+          "wins": 166431,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio.wins.u8.gz",
+          "wins_sha256": "581a0b0ce6f5c563de0fb82dd19445f7d8edc4257fe3b2b54cfcdc6a95747613"
+        },
+        "portfolio_0": {
+          "cutoffs": 2899,
+          "deals": 250000,
+          "foundation_cards": 8271607,
+          "foundation_cards_squared": 395360779,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_0.foundations.u8.gz",
+          "foundations_sha256": "1d54d7f4b440ece2ddd9896c276ba6d88101defba6ce6a5e5522ea07dd22cd5c",
+          "mean_foundation_cards": 33.086428,
+          "mean_foundation_cards_95_ci": [
+            32.999944826638526,
+            33.17291117336147
+          ],
+          "mean_net_dollars": 113.43214,
+          "mean_net_dollars_95_ci": [
+            112.99972413319261,
+            113.86455586680734
+          ],
+          "mean_steps": 202.735344,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 17607,
+            "c_baseline_wins_candidate_loses": 9779,
+            "deals": 250000,
+            "delta_percentage_points": 3.1311999999999998,
+            "discordant_deals": 27386,
+            "net_wins": 7828,
+            "paired_normal_95_ci_percentage_points": [
+              3.002042353690533,
+              3.260357646309467
+            ],
+            "standard_error_percentage_points": 0.065897969211805
+          },
+          "steps": 50683836,
+          "win_rate": 0.5693,
+          "win_rate_wilson_95_ci": [
+            0.5673579025027733,
+            0.5712399678251807
+          ],
+          "wins": 142325,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_0.wins.u8.gz",
+          "wins_sha256": "d9a2508bf3cfe92bddb3ac3ec3a48c3af9aff35fe5e7ac1cbcdf892263ac6d67"
+        },
+        "portfolio_1": {
+          "cutoffs": 2875,
+          "deals": 250000,
+          "foundation_cards": 8268468,
+          "foundation_cards_squared": 395256690,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_1.foundations.u8.gz",
+          "foundations_sha256": "95c1075e4f7818b5d1aee5840350284f8318c34e55bb2e0b0dd76f36b3844dfd",
+          "mean_foundation_cards": 33.073872,
+          "mean_foundation_cards_95_ci": [
+            32.98735202305895,
+            33.16039197694105
+          ],
+          "mean_net_dollars": 113.36936,
+          "mean_net_dollars_95_ci": [
+            112.93676011529476,
+            113.80195988470524
+          ],
+          "mean_steps": 202.450488,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 17768,
+            "c_baseline_wins_candidate_loses": 9970,
+            "deals": 250000,
+            "delta_percentage_points": 3.1192,
+            "discordant_deals": 27738,
+            "net_wins": 7798,
+            "paired_normal_95_ci_percentage_points": [
+              2.9892030728348353,
+              3.2491969271651646
+            ],
+            "standard_error_percentage_points": 0.0663261815985211
+          },
+          "steps": 50612622,
+          "win_rate": 0.56918,
+          "win_rate_wilson_95_ci": [
+            0.567237838574663,
+            0.5711200354410348
+          ],
+          "wins": 142295,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_1.wins.u8.gz",
+          "wins_sha256": "6cd330ea972995d9a13c3eb6c1218ee892af6a236302639d05924ebf03b3da58"
+        },
+        "portfolio_2": {
+          "cutoffs": 2895,
+          "deals": 250000,
+          "foundation_cards": 8270248,
+          "foundation_cards_squared": 395308948,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_2.foundations.u8.gz",
+          "foundations_sha256": "136a6d7fd3efc8fb33466f0ce4a39ff36f30dea21101bb1606a9792998fcc875",
+          "mean_foundation_cards": 33.080992,
+          "mean_foundation_cards_95_ci": [
+            32.994495291733536,
+            33.16748870826647
+          ],
+          "mean_net_dollars": 113.40496000000002,
+          "mean_net_dollars_95_ci": [
+            112.97247645866767,
+            113.83744354133233
+          ],
+          "mean_steps": 202.491396,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 17750,
+            "c_baseline_wins_candidate_loses": 9945,
+            "deals": 250000,
+            "delta_percentage_points": 3.1220000000000003,
+            "discordant_deals": 27695,
+            "net_wins": 7805,
+            "paired_normal_95_ci_percentage_points": [
+              2.992105799543646,
+              3.251894200456354
+            ],
+            "standard_error_percentage_points": 0.06627376904930034
+          },
+          "steps": 50622849,
+          "win_rate": 0.569208,
+          "win_rate_wilson_95_ci": [
+            0.567265853480827,
+            0.5711480196743972
+          ],
+          "wins": 142302,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_2.wins.u8.gz",
+          "wins_sha256": "ae3b2d4ae005946c92676ceff3eadcb8316871e2f861a4ed917d229ff3450480"
+        },
+        "portfolio_3": {
+          "cutoffs": 3652,
+          "deals": 250000,
+          "foundation_cards": 7934893,
+          "foundation_cards_squared": 375226817,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_3.foundations.u8.gz",
+          "foundations_sha256": "02f8a296cf977f47fb5fcddee2115b74d8800b13f8b6287f4f53dcef2648d976",
+          "mean_foundation_cards": 31.739572,
+          "mean_foundation_cards_95_ci": [
+            31.652488971815178,
+            31.82665502818482
+          ],
+          "mean_net_dollars": 106.69785999999999,
+          "mean_net_dollars_95_ci": [
+            106.26244485907588,
+            107.1332751409241
+          ],
+          "mean_steps": 231.765184,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "steps": 57941296,
+          "win_rate": 0.537988,
+          "win_rate_wilson_95_ci": [
+            0.536033132222939,
+            0.539941700360298
+          ],
+          "wins": 134497,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_3.wins.u8.gz",
+          "wins_sha256": "e7d6a7efcf21e55e18b05ee9b8885f6f3d916c3695a4f51edbb6537efa852567"
+        },
+        "portfolio_4": {
+          "cutoffs": 5600,
+          "deals": 250000,
+          "foundation_cards": 7889131,
+          "foundation_cards_squared": 375488437,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_4.foundations.u8.gz",
+          "foundations_sha256": "522d961934e6b5690e501ada39009f2e39a8d3635b4a824fb85e147220f68191",
+          "mean_foundation_cards": 31.556524,
+          "mean_foundation_cards_95_ci": [
+            31.468333446346605,
+            31.644714553653394
+          ],
+          "mean_net_dollars": 105.78262000000001,
+          "mean_net_dollars_95_ci": [
+            105.34166723173303,
+            106.22357276826696
+          ],
+          "mean_steps": 259.457308,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 22730,
+            "c_baseline_wins_candidate_loses": 21971,
+            "deals": 250000,
+            "delta_percentage_points": 0.3036,
+            "discordant_deals": 44701,
+            "net_wins": 759,
+            "paired_normal_95_ci_percentage_points": [
+              0.13784924795194806,
+              0.46935075204805193
+            ],
+            "standard_error_percentage_points": 0.08456826419029777
+          },
+          "steps": 64864327,
+          "win_rate": 0.541024,
+          "win_rate_wilson_95_ci": [
+            0.5390700288185662,
+            0.5429767104647524
+          ],
+          "wins": 135256,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_4.wins.u8.gz",
+          "wins_sha256": "7f3e4362fc46d9ee6dc459ae62a65e2f33cb13eb4795eb69bcba349e02600fef"
+        },
+        "portfolio_5": {
+          "cutoffs": 8813,
+          "deals": 250000,
+          "foundation_cards": 7355102,
+          "foundation_cards_squared": 341720802,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_5.foundations.u8.gz",
+          "foundations_sha256": "e6845d024f5cd739442edc16da8f47f5ba36ae23063d5a53a47b74ccb857d488",
+          "mean_foundation_cards": 29.420408,
+          "mean_foundation_cards_95_ci": [
+            29.332638087699365,
+            29.50817791230063
+          ],
+          "mean_net_dollars": 95.10203999999999,
+          "mean_net_dollars_95_ci": [
+            94.66319043849683,
+            95.54088956150315
+          ],
+          "mean_steps": 233.571564,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 15323,
+            "c_baseline_wins_candidate_loses": 27862,
+            "deals": 250000,
+            "delta_percentage_points": -5.0156,
+            "discordant_deals": 43185,
+            "net_wins": -12539,
+            "paired_normal_95_ci_percentage_points": [
+              -5.17732939490292,
+              -4.853870605097079
+            ],
+            "standard_error_percentage_points": 0.08251651365975177
+          },
+          "steps": 58392891,
+          "win_rate": 0.487832,
+          "win_rate_wilson_95_ci": [
+            0.4858728185001294,
+            0.4897915554370921
+          ],
+          "wins": 121958,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.portfolio_5.wins.u8.gz",
+          "wins_sha256": "111588850c204a2e9635248177b5dc5c3646c3fd2022cc1dc0b691fe4147388e"
+        },
+        "simple_eight": {
+          "cutoffs": 8813,
+          "deals": 250000,
+          "foundation_cards": 7355102,
+          "foundation_cards_squared": 341720802,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.simple_eight.foundations.u8.gz",
+          "foundations_sha256": "e6845d024f5cd739442edc16da8f47f5ba36ae23063d5a53a47b74ccb857d488",
+          "mean_foundation_cards": 29.420408,
+          "mean_foundation_cards_95_ci": [
+            29.332638087699365,
+            29.50817791230063
+          ],
+          "mean_net_dollars": 95.10203999999999,
+          "mean_net_dollars_95_ci": [
+            94.66319043849683,
+            95.54088956150315
+          ],
+          "mean_steps": 233.571564,
+          "paired_vs_simple_baseline": {
+            "b_candidate_wins_baseline_loses": 3225,
+            "c_baseline_wins_candidate_loses": 1981,
+            "deals": 250000,
+            "delta_percentage_points": 0.49760000000000004,
+            "discordant_deals": 5206,
+            "net_wins": 1244,
+            "paired_normal_95_ci_percentage_points": [
+              0.44106702847043905,
+              0.554132971529561
+            ],
+            "standard_error_percentage_points": 0.028843882834320347
+          },
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 15323,
+            "c_baseline_wins_candidate_loses": 27862,
+            "deals": 250000,
+            "delta_percentage_points": -5.0156,
+            "discordant_deals": 43185,
+            "net_wins": -12539,
+            "paired_normal_95_ci_percentage_points": [
+              -5.17732939490292,
+              -4.853870605097079
+            ],
+            "standard_error_percentage_points": 0.08251651365975177
+          },
+          "steps": 58392891,
+          "win_rate": 0.487832,
+          "win_rate_wilson_95_ci": [
+            0.4858728185001294,
+            0.4897915554370921
+          ],
+          "wins": 121958,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.simple_eight.wins.u8.gz",
+          "wins_sha256": "111588850c204a2e9635248177b5dc5c3646c3fd2022cc1dc0b691fe4147388e"
+        },
+        "simple_eight_baseline": {
+          "cutoffs": 7406,
+          "deals": 250000,
+          "foundation_cards": 7300418,
+          "foundation_cards_squared": 338448180,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.simple_eight_baseline.foundations.u8.gz",
+          "foundations_sha256": "5f116d179216eb66c7cc124d785a803e6972df4d024cc9aa1a5c9be6b02eef4d",
+          "mean_foundation_cards": 29.201672,
+          "mean_foundation_cards_95_ci": [
+            29.113925527350844,
+            29.289418472649153
+          ],
+          "mean_net_dollars": 94.00835999999998,
+          "mean_net_dollars_95_ci": [
+            93.5696276367542,
+            94.44709236324576
+          ],
+          "mean_steps": 208.928332,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 14906,
+            "c_baseline_wins_candidate_loses": 28689,
+            "deals": 250000,
+            "delta_percentage_points": -5.5132,
+            "discordant_deals": 43595,
+            "net_wins": -13783,
+            "paired_normal_95_ci_percentage_points": [
+              -5.675458723192855,
+              -5.350941276807145
+            ],
+            "standard_error_percentage_points": 0.08278658407640697
+          },
+          "steps": 52232083,
+          "win_rate": 0.482856,
+          "win_rate_wilson_95_ci": [
+            0.48089746694605706,
+            0.4848150599096075
+          ],
+          "wins": 120714,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.simple_eight_baseline.wins.u8.gz",
+          "wins_sha256": "fd7b5cb07cd06abf5eef3d7ff524690293c7b046e5b8f52723a9a23bbcc06b57"
+        },
+        "stage8_baseline": {
+          "cutoffs": 3652,
+          "deals": 250000,
+          "foundation_cards": 7934893,
+          "foundation_cards_squared": 375226817,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.stage8_baseline.foundations.u8.gz",
+          "foundations_sha256": "02f8a296cf977f47fb5fcddee2115b74d8800b13f8b6287f4f53dcef2648d976",
+          "mean_foundation_cards": 31.739572,
+          "mean_foundation_cards_95_ci": [
+            31.652488971815178,
+            31.82665502818482
+          ],
+          "mean_net_dollars": 106.69785999999999,
+          "mean_net_dollars_95_ci": [
+            106.26244485907588,
+            107.1332751409241
+          ],
+          "mean_steps": 231.765184,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "steps": 57941296,
+          "win_rate": 0.537988,
+          "win_rate_wilson_95_ci": [
+            0.536033132222939,
+            0.539941700360298
+          ],
+          "wins": 134497,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.stage8_baseline.wins.u8.gz",
+          "wins_sha256": "e7d6a7efcf21e55e18b05ee9b8885f6f3d916c3695a4f51edbb6537efa852567"
+        },
+        "visible": {
+          "cutoffs": 5600,
+          "deals": 250000,
+          "foundation_cards": 7889131,
+          "foundation_cards_squared": 375488437,
+          "foundations_file": "rollback-study-outcomes/draw1_limited_rollback.visible.foundations.u8.gz",
+          "foundations_sha256": "522d961934e6b5690e501ada39009f2e39a8d3635b4a824fb85e147220f68191",
+          "mean_foundation_cards": 31.556524,
+          "mean_foundation_cards_95_ci": [
+            31.468333446346605,
+            31.644714553653394
+          ],
+          "mean_net_dollars": 105.78262000000001,
+          "mean_net_dollars_95_ci": [
+            105.34166723173303,
+            106.22357276826696
+          ],
+          "mean_steps": 259.457308,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 22730,
+            "c_baseline_wins_candidate_loses": 21971,
+            "deals": 250000,
+            "delta_percentage_points": 0.3036,
+            "discordant_deals": 44701,
+            "net_wins": 759,
+            "paired_normal_95_ci_percentage_points": [
+              0.13784924795194806,
+              0.46935075204805193
+            ],
+            "standard_error_percentage_points": 0.08456826419029777
+          },
+          "steps": 64864327,
+          "win_rate": 0.541024,
+          "win_rate_wilson_95_ci": [
+            0.5390700288185662,
+            0.5429767104647524
+          ],
+          "wins": 135256,
+          "wins_file": "rollback-study-outcomes/draw1_limited_rollback.visible.wins.u8.gz",
+          "wins_sha256": "7f3e4362fc46d9ee6dc459ae62a65e2f33cb13eb4795eb69bcba349e02600fef"
+        }
+      }
+    },
+    "draw1_unlimited_rollback": {
+      "config": {
+        "allow_foundation_to_tableau": true,
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 1,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "evaluations": {
+        "full": {
+          "cutoffs": 9266,
+          "deals": 250000,
+          "foundation_cards": 8542480,
+          "foundation_cards_squared": 410124920,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.full.foundations.u8.gz",
+          "foundations_sha256": "f6b68fe7f5b6905ec31d0ffc26c5f49b3db974e4e373515cb656012bc1272236",
+          "mean_foundation_cards": 34.16992,
+          "mean_foundation_cards_95_ci": [
+            34.084673010087904,
+            34.25516698991209
+          ],
+          "mean_net_dollars": 118.84959999999998,
+          "mean_net_dollars_95_ci": [
+            118.42336505043951,
+            119.27583494956045
+          ],
+          "mean_steps": 231.176952,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 21859,
+            "c_baseline_wins_candidate_loses": 10319,
+            "deals": 250000,
+            "delta_percentage_points": 4.616,
+            "discordant_deals": 32178,
+            "net_wins": 11540,
+            "paired_normal_95_ci_percentage_points": [
+              4.4765357857729215,
+              4.755464214227078
+            ],
+            "standard_error_percentage_points": 0.07115651885807793
+          },
+          "steps": 57794238,
+          "win_rate": 0.591236,
+          "win_rate_wilson_95_ci": [
+            0.5893075541519489,
+            0.593161642056438
+          ],
+          "wins": 147809,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.full.wins.u8.gz",
+          "wins_sha256": "7c644da136947edf2a85acc1bae1096158e78fba8ce7e155a255b0bbf14f3d7c"
+        },
+        "portfolio": {
+          "attempts_per_deal": 6,
+          "deals": 250000,
+          "foundation_cards": 9752324,
+          "foundation_cards_squared": 478746574,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio.foundations.u8.gz",
+          "foundations_sha256": "9a809cb2439643da04aa3cf37e28199e32ff2330f363287ea66cf8367fb4fd4a",
+          "mean_foundation_cards": 39.009296,
+          "mean_foundation_cards_95_ci": [
+            38.93155905980525,
+            39.087032940194746
+          ],
+          "mean_net_dollars": 143.04648,
+          "mean_net_dollars_95_ci": [
+            142.65779529902625,
+            143.43516470097373
+          ],
+          "members": [
+            "portfolio_0",
+            "portfolio_1",
+            "portfolio_2",
+            "portfolio_3",
+            "portfolio_4",
+            "portfolio_5"
+          ],
+          "paired_vs_selected_full": {
+            "b_candidate_wins_baseline_loses": 25682,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 10.2728,
+            "discordant_deals": 25682,
+            "net_wins": 25682,
+            "paired_normal_95_ci_percentage_points": [
+              10.153789696997666,
+              10.391810303002332
+            ],
+            "standard_error_percentage_points": 0.060720658104470505
+          },
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 37222,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 14.8888,
+            "discordant_deals": 37222,
+            "net_wins": 37222,
+            "paired_normal_95_ci_percentage_points": [
+              14.74925917329188,
+              15.028340826708117
+            ],
+            "standard_error_percentage_points": 0.07119560757687232
+          },
+          "win_rate": 0.693964,
+          "win_rate_wilson_95_ci": [
+            0.6921545524688659,
+            0.6957674867849764
+          ],
+          "wins": 173491,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio.wins.u8.gz",
+          "wins_sha256": "c3b78d493969c792f98abe8437a612d4656a7c5118b54c034a0330646759aff4"
+        },
+        "portfolio_0": {
+          "cutoffs": 9266,
+          "deals": 250000,
+          "foundation_cards": 8542480,
+          "foundation_cards_squared": 410124920,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_0.foundations.u8.gz",
+          "foundations_sha256": "f6b68fe7f5b6905ec31d0ffc26c5f49b3db974e4e373515cb656012bc1272236",
+          "mean_foundation_cards": 34.16992,
+          "mean_foundation_cards_95_ci": [
+            34.084673010087904,
+            34.25516698991209
+          ],
+          "mean_net_dollars": 118.84959999999998,
+          "mean_net_dollars_95_ci": [
+            118.42336505043951,
+            119.27583494956045
+          ],
+          "mean_steps": 231.176952,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 21859,
+            "c_baseline_wins_candidate_loses": 10319,
+            "deals": 250000,
+            "delta_percentage_points": 4.616,
+            "discordant_deals": 32178,
+            "net_wins": 11540,
+            "paired_normal_95_ci_percentage_points": [
+              4.4765357857729215,
+              4.755464214227078
+            ],
+            "standard_error_percentage_points": 0.07115651885807793
+          },
+          "steps": 57794238,
+          "win_rate": 0.591236,
+          "win_rate_wilson_95_ci": [
+            0.5893075541519489,
+            0.593161642056438
+          ],
+          "wins": 147809,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_0.wins.u8.gz",
+          "wins_sha256": "7c644da136947edf2a85acc1bae1096158e78fba8ce7e155a255b0bbf14f3d7c"
+        },
+        "portfolio_1": {
+          "cutoffs": 9288,
+          "deals": 250000,
+          "foundation_cards": 8541652,
+          "foundation_cards_squared": 410052714,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_1.foundations.u8.gz",
+          "foundations_sha256": "ff587528ae00fe217115755d5e20a2eaa4f6e5677cb8528f65e3250bee5c84d5",
+          "mean_foundation_cards": 34.166608,
+          "mean_foundation_cards_95_ci": [
+            34.08136664274688,
+            34.251849357253114
+          ],
+          "mean_net_dollars": 118.83303999999998,
+          "mean_net_dollars_95_ci": [
+            118.40683321373439,
+            119.25924678626558
+          ],
+          "mean_steps": 231.158484,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 21836,
+            "c_baseline_wins_candidate_loses": 10330,
+            "deals": 250000,
+            "delta_percentage_points": 4.6024,
+            "discordant_deals": 32166,
+            "net_wins": 11506,
+            "paired_normal_95_ci_percentage_points": [
+              4.4629553232729995,
+              4.741844676727001
+            ],
+            "standard_error_percentage_points": 0.0711465505626239
+          },
+          "steps": 57789621,
+          "win_rate": 0.5911,
+          "win_rate_wilson_95_ci": [
+            0.589171457381489,
+            0.5930257430063408
+          ],
+          "wins": 147775,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_1.wins.u8.gz",
+          "wins_sha256": "f343c2fa44c69976c9b1631050e57210d51e280d719cbc8209f70f023fdbf755"
+        },
+        "portfolio_2": {
+          "cutoffs": 8940,
+          "deals": 250000,
+          "foundation_cards": 8540130,
+          "foundation_cards_squared": 409850122,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_2.foundations.u8.gz",
+          "foundations_sha256": "a732ffe6fa87df4419cbc0c5f514af73a0f87a3137bdd4c984efc162c55e9ce7",
+          "mean_foundation_cards": 34.16052,
+          "mean_foundation_cards_95_ci": [
+            34.07531419873008,
+            34.24572580126992
+          ],
+          "mean_net_dollars": 118.80259999999998,
+          "mean_net_dollars_95_ci": [
+            118.37657099365038,
+            119.22862900634959
+          ],
+          "mean_steps": 227.36106,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 21947,
+            "c_baseline_wins_candidate_loses": 10538,
+            "deals": 250000,
+            "delta_percentage_points": 4.5636,
+            "discordant_deals": 32485,
+            "net_wins": 11409,
+            "paired_normal_95_ci_percentage_points": [
+              4.423434559738649,
+              4.7037654402613525
+            ],
+            "standard_error_percentage_points": 0.07151429381711043
+          },
+          "steps": 56840265,
+          "win_rate": 0.590712,
+          "win_rate_wilson_95_ci": [
+            0.5887831821393267,
+            0.5926380301722082
+          ],
+          "wins": 147678,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_2.wins.u8.gz",
+          "wins_sha256": "05a1657c37844ed7110f5050860c523def78d54302e531ddb53085394772fdb7"
+        },
+        "portfolio_3": {
+          "cutoffs": 12122,
+          "deals": 250000,
+          "foundation_cards": 7977814,
+          "foundation_cards_squared": 379144006,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_3.foundations.u8.gz",
+          "foundations_sha256": "2567aa44acf9cd5f414470307c0263616848f54f3c5e42ee6fa4781ba2f2a23f",
+          "mean_foundation_cards": 31.911256,
+          "mean_foundation_cards_95_ci": [
+            31.823755685293875,
+            31.998756314706128
+          ],
+          "mean_net_dollars": 107.55628000000002,
+          "mean_net_dollars_95_ci": [
+            107.11877842646936,
+            107.99378157353064
+          ],
+          "mean_steps": 282.726904,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "steps": 70681726,
+          "win_rate": 0.545076,
+          "win_rate_wilson_95_ci": [
+            0.5431233392077868,
+            0.5470272755527161
+          ],
+          "wins": 136269,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_3.wins.u8.gz",
+          "wins_sha256": "5b5d3b3f447d428d4ec155389f541c4381da22aab78fdda283ac427d088d5be7"
+        },
+        "portfolio_4": {
+          "cutoffs": 9964,
+          "deals": 250000,
+          "foundation_cards": 8002987,
+          "foundation_cards_squared": 380587095,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_4.foundations.u8.gz",
+          "foundations_sha256": "1f57dd3f04610571ff07fb38adf2f1f6e57db0989ab4b12c985a428a4ccee6a1",
+          "mean_foundation_cards": 32.011948,
+          "mean_foundation_cards_95_ci": [
+            31.92450602677558,
+            32.09938997322442
+          ],
+          "mean_net_dollars": 108.05973999999998,
+          "mean_net_dollars_95_ci": [
+            107.62253013387789,
+            108.4969498661221
+          ],
+          "mean_steps": 241.470684,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 24069,
+            "c_baseline_wins_candidate_loses": 23380,
+            "deals": 250000,
+            "delta_percentage_points": 0.2756,
+            "discordant_deals": 47449,
+            "net_wins": 689,
+            "paired_normal_95_ci_percentage_points": [
+              0.10482947088051797,
+              0.4463705291194821
+            ],
+            "standard_error_percentage_points": 0.08712942200290325
+          },
+          "steps": 60367671,
+          "win_rate": 0.547832,
+          "win_rate_wilson_95_ci": [
+            0.5458803049160112,
+            0.549782225149309
+          ],
+          "wins": 136958,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_4.wins.u8.gz",
+          "wins_sha256": "485400e00e4c11b1043e39685eaa4c3420689b19fafe41c1d361d7614b0f0d8b"
+        },
+        "portfolio_5": {
+          "cutoffs": 15134,
+          "deals": 250000,
+          "foundation_cards": 7409583,
+          "foundation_cards_squared": 345761025,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_5.foundations.u8.gz",
+          "foundations_sha256": "e951a61291601ba0d1231a2f3f907c7daa0c045bc428ae7ca0d85b4d32351603",
+          "mean_foundation_cards": 29.638332,
+          "mean_foundation_cards_95_ci": [
+            29.55027450740899,
+            29.726389492591007
+          ],
+          "mean_net_dollars": 96.19165999999998,
+          "mean_net_dollars_95_ci": [
+            95.75137253704494,
+            96.63194746295503
+          ],
+          "mean_steps": 258.187892,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 15975,
+            "c_baseline_wins_candidate_loses": 28551,
+            "deals": 250000,
+            "delta_percentage_points": -5.0304,
+            "discordant_deals": 44526,
+            "net_wins": -12576,
+            "paired_normal_95_ci_percentage_points": [
+              -5.194650832495761,
+              -4.866149167504239
+            ],
+            "standard_error_percentage_points": 0.08380298505041453
+          },
+          "steps": 64546973,
+          "win_rate": 0.494772,
+          "win_rate_wilson_95_ci": [
+            0.49281223854474826,
+            0.49673192211795664
+          ],
+          "wins": 123693,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.portfolio_5.wins.u8.gz",
+          "wins_sha256": "dfa72e2b4d3a64e9017e4af63e46fa89a6957f7ce8f425f2fc06e21e8eeb5e5b"
+        },
+        "simple_eight": {
+          "cutoffs": 15134,
+          "deals": 250000,
+          "foundation_cards": 7409583,
+          "foundation_cards_squared": 345761025,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.simple_eight.foundations.u8.gz",
+          "foundations_sha256": "e951a61291601ba0d1231a2f3f907c7daa0c045bc428ae7ca0d85b4d32351603",
+          "mean_foundation_cards": 29.638332,
+          "mean_foundation_cards_95_ci": [
+            29.55027450740899,
+            29.726389492591007
+          ],
+          "mean_net_dollars": 96.19165999999998,
+          "mean_net_dollars_95_ci": [
+            95.75137253704494,
+            96.63194746295503
+          ],
+          "mean_steps": 258.187892,
+          "paired_vs_simple_baseline": {
+            "b_candidate_wins_baseline_loses": 1998,
+            "c_baseline_wins_candidate_loses": 1402,
+            "deals": 250000,
+            "delta_percentage_points": 0.23839999999999997,
+            "discordant_deals": 3400,
+            "net_wins": 596,
+            "paired_normal_95_ci_percentage_points": [
+              0.19269573009039226,
+              0.28410426990960774
+            ],
+            "standard_error_percentage_points": 0.023318933546798405
+          },
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 15975,
+            "c_baseline_wins_candidate_loses": 28551,
+            "deals": 250000,
+            "delta_percentage_points": -5.0304,
+            "discordant_deals": 44526,
+            "net_wins": -12576,
+            "paired_normal_95_ci_percentage_points": [
+              -5.194650832495761,
+              -4.866149167504239
+            ],
+            "standard_error_percentage_points": 0.08380298505041453
+          },
+          "steps": 64546973,
+          "win_rate": 0.494772,
+          "win_rate_wilson_95_ci": [
+            0.49281223854474826,
+            0.49673192211795664
+          ],
+          "wins": 123693,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.simple_eight.wins.u8.gz",
+          "wins_sha256": "dfa72e2b4d3a64e9017e4af63e46fa89a6957f7ce8f425f2fc06e21e8eeb5e5b"
+        },
+        "simple_eight_baseline": {
+          "cutoffs": 15392,
+          "deals": 250000,
+          "foundation_cards": 7378876,
+          "foundation_cards_squared": 344135014,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.simple_eight_baseline.foundations.u8.gz",
+          "foundations_sha256": "d80837743e5a5c0c7ebaa3b74e57cd51598f2bd763a23193c2ed7f7b05a35965",
+          "mean_foundation_cards": 29.515504,
+          "mean_foundation_cards_95_ci": [
+            29.427380071995902,
+            29.603627928004098
+          ],
+          "mean_net_dollars": 95.57751999999999,
+          "mean_net_dollars_95_ci": [
+            95.1369003599795,
+            96.01813964002048
+          ],
+          "mean_steps": 257.358344,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 15827,
+            "c_baseline_wins_candidate_loses": 28999,
+            "deals": 250000,
+            "delta_percentage_points": -5.2688,
+            "discordant_deals": 44826,
+            "net_wins": -13172,
+            "paired_normal_95_ci_percentage_points": [
+              -5.433496684282539,
+              -5.1041033157174605
+            ],
+            "standard_error_percentage_points": 0.08403046463182266
+          },
+          "steps": 64339586,
+          "win_rate": 0.492388,
+          "win_rate_wilson_95_ci": [
+            0.49042839517499454,
+            0.4943478387508872
+          ],
+          "wins": 123097,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.simple_eight_baseline.wins.u8.gz",
+          "wins_sha256": "53e06d8b67268ac9330bbe04ace29bffda01de781f9f61a4296962164769a2fe"
+        },
+        "stage8_baseline": {
+          "cutoffs": 12122,
+          "deals": 250000,
+          "foundation_cards": 7977814,
+          "foundation_cards_squared": 379144006,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.stage8_baseline.foundations.u8.gz",
+          "foundations_sha256": "2567aa44acf9cd5f414470307c0263616848f54f3c5e42ee6fa4781ba2f2a23f",
+          "mean_foundation_cards": 31.911256,
+          "mean_foundation_cards_95_ci": [
+            31.823755685293875,
+            31.998756314706128
+          ],
+          "mean_net_dollars": 107.55628000000002,
+          "mean_net_dollars_95_ci": [
+            107.11877842646936,
+            107.99378157353064
+          ],
+          "mean_steps": 282.726904,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "steps": 70681726,
+          "win_rate": 0.545076,
+          "win_rate_wilson_95_ci": [
+            0.5431233392077868,
+            0.5470272755527161
+          ],
+          "wins": 136269,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.stage8_baseline.wins.u8.gz",
+          "wins_sha256": "5b5d3b3f447d428d4ec155389f541c4381da22aab78fdda283ac427d088d5be7"
+        },
+        "visible": {
+          "cutoffs": 9964,
+          "deals": 250000,
+          "foundation_cards": 8002987,
+          "foundation_cards_squared": 380587095,
+          "foundations_file": "rollback-study-outcomes/draw1_unlimited_rollback.visible.foundations.u8.gz",
+          "foundations_sha256": "1f57dd3f04610571ff07fb38adf2f1f6e57db0989ab4b12c985a428a4ccee6a1",
+          "mean_foundation_cards": 32.011948,
+          "mean_foundation_cards_95_ci": [
+            31.92450602677558,
+            32.09938997322442
+          ],
+          "mean_net_dollars": 108.05973999999998,
+          "mean_net_dollars_95_ci": [
+            107.62253013387789,
+            108.4969498661221
+          ],
+          "mean_steps": 241.470684,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 24069,
+            "c_baseline_wins_candidate_loses": 23380,
+            "deals": 250000,
+            "delta_percentage_points": 0.2756,
+            "discordant_deals": 47449,
+            "net_wins": 689,
+            "paired_normal_95_ci_percentage_points": [
+              0.10482947088051797,
+              0.4463705291194821
+            ],
+            "standard_error_percentage_points": 0.08712942200290325
+          },
+          "steps": 60367671,
+          "win_rate": 0.547832,
+          "win_rate_wilson_95_ci": [
+            0.5458803049160112,
+            0.549782225149309
+          ],
+          "wins": 136958,
+          "wins_file": "rollback-study-outcomes/draw1_unlimited_rollback.visible.wins.u8.gz",
+          "wins_sha256": "485400e00e4c11b1043e39685eaa4c3420689b19fafe41c1d361d7614b0f0d8b"
+        }
+      }
+    },
+    "draw3_limited_rollback": {
+      "config": {
+        "allow_foundation_to_tableau": true,
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 3,
+        "k": 2,
+        "max_recycles": 3,
+        "n": 13,
+        "t": 7
+      },
+      "evaluations": {
+        "full": {
+          "cutoffs": 1804,
+          "deals": 250000,
+          "foundation_cards": 2858676,
+          "foundation_cards_squared": 101375890,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.full.foundations.u8.gz",
+          "foundations_sha256": "b2acaf9093118a4108f84991e707efe8b406bc7a3da6c2520cf7c5788ba16fb4",
+          "mean_foundation_cards": 11.434704,
+          "mean_foundation_cards_95_ci": [
+            11.369727448391295,
+            11.499680551608705
+          ],
+          "mean_net_dollars": 5.173519999999996,
+          "mean_net_dollars_95_ci": [
+            4.8486372419564745,
+            5.498402758043525
+          ],
+          "mean_steps": 178.128328,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 25662,
+            "c_baseline_wins_candidate_loses": 6591,
+            "deals": 250000,
+            "delta_percentage_points": 7.6284,
+            "discordant_deals": 32253,
+            "net_wins": 19071,
+            "paired_normal_95_ci_percentage_points": [
+              7.49081513436486,
+              7.765984865635141
+            ],
+            "standard_error_percentage_points": 0.0701976499162187
+          },
+          "steps": 44532082,
+          "win_rate": 0.13446,
+          "win_rate_wilson_95_ci": [
+            0.13312834796038772,
+            0.13580288552185896
+          ],
+          "wins": 33615,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.full.wins.u8.gz",
+          "wins_sha256": "cf289ac849ce4e24984a4f83f59dffe1567b0900183bd95fbdc7ee3877d93599"
+        },
+        "portfolio": {
+          "attempts_per_deal": 6,
+          "deals": 250000,
+          "foundation_cards": 3717249,
+          "foundation_cards_squared": 138511919,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio.foundations.u8.gz",
+          "foundations_sha256": "3ca7e8e6ec45416ecd583bb74287c1826d8941f1b282f039fccf36042817dbd5",
+          "mean_foundation_cards": 14.868996,
+          "mean_foundation_cards_95_ci": [
+            14.797466797912552,
+            14.940525202087446
+          ],
+          "mean_net_dollars": 22.344979999999993,
+          "mean_net_dollars_95_ci": [
+            21.987333989562757,
+            22.70262601043723
+          ],
+          "members": [
+            "portfolio_0",
+            "portfolio_1",
+            "portfolio_2",
+            "portfolio_3",
+            "portfolio_4",
+            "portfolio_5"
+          ],
+          "paired_vs_selected_full": {
+            "b_candidate_wins_baseline_loses": 12444,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 4.9776,
+            "discordant_deals": 12444,
+            "net_wins": 12444,
+            "paired_normal_95_ci_percentage_points": [
+              4.892348686078001,
+              5.062851313921999
+            ],
+            "standard_error_percentage_points": 0.04349636758351207
+          },
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 31515,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 12.606,
+            "discordant_deals": 31515,
+            "net_wins": 31515,
+            "paired_normal_95_ci_percentage_points": [
+              12.475890937746406,
+              12.736109062253595
+            ],
+            "standard_error_percentage_points": 0.06638339442963127
+          },
+          "win_rate": 0.184236,
+          "win_rate_wilson_95_ci": [
+            0.1827211917377857,
+            0.1857605120683317
+          ],
+          "wins": 46059,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio.wins.u8.gz",
+          "wins_sha256": "e8b75584603190c60cf7802dac40de11663fe70b415a8ce4138d9ecdb8ccd7b9"
+        },
+        "portfolio_0": {
+          "cutoffs": 1804,
+          "deals": 250000,
+          "foundation_cards": 2858676,
+          "foundation_cards_squared": 101375890,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_0.foundations.u8.gz",
+          "foundations_sha256": "b2acaf9093118a4108f84991e707efe8b406bc7a3da6c2520cf7c5788ba16fb4",
+          "mean_foundation_cards": 11.434704,
+          "mean_foundation_cards_95_ci": [
+            11.369727448391295,
+            11.499680551608705
+          ],
+          "mean_net_dollars": 5.173519999999996,
+          "mean_net_dollars_95_ci": [
+            4.8486372419564745,
+            5.498402758043525
+          ],
+          "mean_steps": 178.128328,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 25662,
+            "c_baseline_wins_candidate_loses": 6591,
+            "deals": 250000,
+            "delta_percentage_points": 7.6284,
+            "discordant_deals": 32253,
+            "net_wins": 19071,
+            "paired_normal_95_ci_percentage_points": [
+              7.49081513436486,
+              7.765984865635141
+            ],
+            "standard_error_percentage_points": 0.0701976499162187
+          },
+          "steps": 44532082,
+          "win_rate": 0.13446,
+          "win_rate_wilson_95_ci": [
+            0.13312834796038772,
+            0.13580288552185896
+          ],
+          "wins": 33615,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_0.wins.u8.gz",
+          "wins_sha256": "cf289ac849ce4e24984a4f83f59dffe1567b0900183bd95fbdc7ee3877d93599"
+        },
+        "portfolio_1": {
+          "cutoffs": 1945,
+          "deals": 250000,
+          "foundation_cards": 2853392,
+          "foundation_cards_squared": 101129834,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_1.foundations.u8.gz",
+          "foundations_sha256": "0e7cf9f07f7c6e264b199b6ed67c99fb1a5b13ff296f125a3a8c20a8d50010a4",
+          "mean_foundation_cards": 11.413568,
+          "mean_foundation_cards_95_ci": [
+            11.348650752623746,
+            11.478485247376254
+          ],
+          "mean_net_dollars": 5.067839999999997,
+          "mean_net_dollars_95_ci": [
+            4.74325376311873,
+            5.3924262368812705
+          ],
+          "mean_steps": 177.845344,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 25606,
+            "c_baseline_wins_candidate_loses": 6614,
+            "deals": 250000,
+            "delta_percentage_points": 7.596799999999999,
+            "discordant_deals": 32220,
+            "net_wins": 18992,
+            "paired_normal_95_ci_percentage_points": [
+              7.4592619866967995,
+              7.7343380133032
+            ],
+            "standard_error_percentage_points": 0.07017374522597465
+          },
+          "steps": 44461336,
+          "win_rate": 0.134144,
+          "win_rate_wilson_95_ci": [
+            0.13281368127921295,
+            0.13548556191409244
+          ],
+          "wins": 33536,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_1.wins.u8.gz",
+          "wins_sha256": "530aff6e71889f84e6e410943f2ed00e9d7633ce669e66faa82750df44c25308"
+        },
+        "portfolio_2": {
+          "cutoffs": 1686,
+          "deals": 250000,
+          "foundation_cards": 2864598,
+          "foundation_cards_squared": 101222010,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_2.foundations.u8.gz",
+          "foundations_sha256": "d17a80bfecd7e9e8b6820c163fc6020f45555fd6ad83cc3e87233df77d11fa7c",
+          "mean_foundation_cards": 11.458392,
+          "mean_foundation_cards_95_ci": [
+            11.393552499764953,
+            11.523231500235047
+          ],
+          "mean_net_dollars": 5.291960000000003,
+          "mean_net_dollars_95_ci": [
+            4.9677624988247615,
+            5.616157501175238
+          ],
+          "mean_steps": 181.06412,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 25547,
+            "c_baseline_wins_candidate_loses": 6664,
+            "deals": 250000,
+            "delta_percentage_points": 7.5532,
+            "discordant_deals": 32211,
+            "net_wins": 18883,
+            "paired_normal_95_ci_percentage_points": [
+              7.415645199460262,
+              7.690754800539739
+            ],
+            "standard_error_percentage_points": 0.07018231029996091
+          },
+          "steps": 45266030,
+          "win_rate": 0.133708,
+          "win_rate_wilson_95_ci": [
+            0.13237952498149821,
+            0.1350477316106096
+          ],
+          "wins": 33427,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_2.wins.u8.gz",
+          "wins_sha256": "09b625bdc1fe68047f361eeac75b703b2e11290a89fd234d4ce05139f075a6f3"
+        },
+        "portfolio_3": {
+          "cutoffs": 944,
+          "deals": 250000,
+          "foundation_cards": 1977192,
+          "foundation_cards_squared": 50563324,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_3.foundations.u8.gz",
+          "foundations_sha256": "1a68cba9b134958c68ae71fae7da484446090eb378b8a24488e721c4a2b7d8f4",
+          "mean_foundation_cards": 7.908768,
+          "mean_foundation_cards_95_ci": [
+            7.862434786703473,
+            7.955101213296527
+          ],
+          "mean_net_dollars": -12.456159999999997,
+          "mean_net_dollars_95_ci": [
+            -12.687826066482636,
+            -12.224493933517365
+          ],
+          "mean_steps": 121.16374,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "steps": 30290935,
+          "win_rate": 0.058176,
+          "win_rate_wilson_95_ci": [
+            0.0572652099396022,
+            0.0591003678413798
+          ],
+          "wins": 14544,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_3.wins.u8.gz",
+          "wins_sha256": "c7a0f14f48eb49c65293ec11e9b75b63bde7525295b86f1e813d0f08900ca139"
+        },
+        "portfolio_4": {
+          "cutoffs": 3329,
+          "deals": 250000,
+          "foundation_cards": 2711187,
+          "foundation_cards_squared": 92709231,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_4.foundations.u8.gz",
+          "foundations_sha256": "2d8955976cd62230dd2f1146dec27fea15556e74d4114ecab8a73452b773c54e",
+          "mean_foundation_cards": 10.844748,
+          "mean_foundation_cards_95_ci": [
+            10.78236832454387,
+            10.907127675456127
+          ],
+          "mean_net_dollars": 2.2237399999999923,
+          "mean_net_dollars_95_ci": [
+            1.9118416227193507,
+            2.535638377280634
+          ],
+          "mean_steps": 207.826344,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 22961,
+            "c_baseline_wins_candidate_loses": 7160,
+            "deals": 250000,
+            "delta_percentage_points": 6.320399999999999,
+            "discordant_deals": 30121,
+            "net_wins": 15801,
+            "paired_normal_95_ci_percentage_points": [
+              6.186610811532545,
+              6.454189188467454
+            ],
+            "standard_error_percentage_points": 0.06826104434712378
+          },
+          "steps": 51956586,
+          "win_rate": 0.12138,
+          "win_rate_wilson_95_ci": [
+            0.12010568987906915,
+            0.12266594556725201
+          ],
+          "wins": 30345,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_4.wins.u8.gz",
+          "wins_sha256": "8400714bbb37d63d4642380614193bc0315f070df6be0be87d0146830eabf4a3"
+        },
+        "portfolio_5": {
+          "cutoffs": 4590,
+          "deals": 250000,
+          "foundation_cards": 2656952,
+          "foundation_cards_squared": 89417522,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_5.foundations.u8.gz",
+          "foundations_sha256": "b2928abbd1b12d9ed7580dc7ef27f31d4bc1c66e6a9568006ac293550a4d38ff",
+          "mean_foundation_cards": 10.627808,
+          "mean_foundation_cards_95_ci": [
+            10.566485270544261,
+            10.689130729455739
+          ],
+          "mean_net_dollars": 1.1390400000000014,
+          "mean_net_dollars_95_ci": [
+            0.8324263527213063,
+            1.4456536472786965
+          ],
+          "mean_steps": 209.018536,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 21754,
+            "c_baseline_wins_candidate_loses": 7317,
+            "deals": 250000,
+            "delta_percentage_points": 5.7748,
+            "discordant_deals": 29071,
+            "net_wins": 14437,
+            "paired_normal_95_ci_percentage_points": [
+              5.643059409503521,
+              5.906540590496479
+            ],
+            "standard_error_percentage_points": 0.06721582209450391
+          },
+          "steps": 52254634,
+          "win_rate": 0.115924,
+          "win_rate_wilson_95_ci": [
+            0.11467499603058909,
+            0.1171848070851503
+          ],
+          "wins": 28981,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.portfolio_5.wins.u8.gz",
+          "wins_sha256": "9ff3c5ec1dedbe2dfa5bb6199b41c8c1a7047b417dbb4f4f85257634bf797009"
+        },
+        "simple_eight": {
+          "cutoffs": 4590,
+          "deals": 250000,
+          "foundation_cards": 2656952,
+          "foundation_cards_squared": 89417522,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.simple_eight.foundations.u8.gz",
+          "foundations_sha256": "b2928abbd1b12d9ed7580dc7ef27f31d4bc1c66e6a9568006ac293550a4d38ff",
+          "mean_foundation_cards": 10.627808,
+          "mean_foundation_cards_95_ci": [
+            10.566485270544261,
+            10.689130729455739
+          ],
+          "mean_net_dollars": 1.1390400000000014,
+          "mean_net_dollars_95_ci": [
+            0.8324263527213063,
+            1.4456536472786965
+          ],
+          "mean_steps": 209.018536,
+          "paired_vs_simple_baseline": {
+            "b_candidate_wins_baseline_loses": 4861,
+            "c_baseline_wins_candidate_loses": 2725,
+            "deals": 250000,
+            "delta_percentage_points": 0.8543999999999999,
+            "discordant_deals": 7586,
+            "net_wins": 2136,
+            "paired_normal_95_ci_percentage_points": [
+              0.7861988855788747,
+              0.9226011144211251
+            ],
+            "standard_error_percentage_points": 0.03479712635491615
+          },
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 21754,
+            "c_baseline_wins_candidate_loses": 7317,
+            "deals": 250000,
+            "delta_percentage_points": 5.7748,
+            "discordant_deals": 29071,
+            "net_wins": 14437,
+            "paired_normal_95_ci_percentage_points": [
+              5.643059409503521,
+              5.906540590496479
+            ],
+            "standard_error_percentage_points": 0.06721582209450391
+          },
+          "steps": 52254634,
+          "win_rate": 0.115924,
+          "win_rate_wilson_95_ci": [
+            0.11467499603058909,
+            0.1171848070851503
+          ],
+          "wins": 28981,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.simple_eight.wins.u8.gz",
+          "wins_sha256": "9ff3c5ec1dedbe2dfa5bb6199b41c8c1a7047b417dbb4f4f85257634bf797009"
+        },
+        "simple_eight_baseline": {
+          "cutoffs": 2257,
+          "deals": 250000,
+          "foundation_cards": 2589999,
+          "foundation_cards_squared": 84087941,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.simple_eight_baseline.foundations.u8.gz",
+          "foundations_sha256": "a1dd2a9264f1d2656b6ea931a0d44582b99a0f66a042a8c71c2ed541c80c69cd",
+          "mean_foundation_cards": 10.359996,
+          "mean_foundation_cards_95_ci": [
+            10.300672635871669,
+            10.419319364128333
+          ],
+          "mean_net_dollars": -0.20001999999999498,
+          "mean_net_dollars_95_ci": [
+            -0.4966368206416547,
+            0.09659682064166475
+          ],
+          "mean_steps": 120.24296,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 19909,
+            "c_baseline_wins_candidate_loses": 7608,
+            "deals": 250000,
+            "delta_percentage_points": 4.9204,
+            "discordant_deals": 27517,
+            "net_wins": 12301,
+            "paired_normal_95_ci_percentage_points": [
+              4.791788742555438,
+              5.049011257444561
+            ],
+            "standard_error_percentage_points": 0.06561919426021627
+          },
+          "steps": 30060740,
+          "win_rate": 0.10738,
+          "win_rate_wilson_95_ci": [
+            0.10617243408555214,
+            0.108599631597546
+          ],
+          "wins": 26845,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.simple_eight_baseline.wins.u8.gz",
+          "wins_sha256": "5c72f9dd42cf644bed9bd589607956c5db79e74fb858f271b62438c3e009edcf"
+        },
+        "stage8_baseline": {
+          "cutoffs": 944,
+          "deals": 250000,
+          "foundation_cards": 1977192,
+          "foundation_cards_squared": 50563324,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.stage8_baseline.foundations.u8.gz",
+          "foundations_sha256": "1a68cba9b134958c68ae71fae7da484446090eb378b8a24488e721c4a2b7d8f4",
+          "mean_foundation_cards": 7.908768,
+          "mean_foundation_cards_95_ci": [
+            7.862434786703473,
+            7.955101213296527
+          ],
+          "mean_net_dollars": -12.456159999999997,
+          "mean_net_dollars_95_ci": [
+            -12.687826066482636,
+            -12.224493933517365
+          ],
+          "mean_steps": 121.16374,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "steps": 30290935,
+          "win_rate": 0.058176,
+          "win_rate_wilson_95_ci": [
+            0.0572652099396022,
+            0.0591003678413798
+          ],
+          "wins": 14544,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.stage8_baseline.wins.u8.gz",
+          "wins_sha256": "c7a0f14f48eb49c65293ec11e9b75b63bde7525295b86f1e813d0f08900ca139"
+        },
+        "visible": {
+          "cutoffs": 3329,
+          "deals": 250000,
+          "foundation_cards": 2711187,
+          "foundation_cards_squared": 92709231,
+          "foundations_file": "rollback-study-outcomes/draw3_limited_rollback.visible.foundations.u8.gz",
+          "foundations_sha256": "2d8955976cd62230dd2f1146dec27fea15556e74d4114ecab8a73452b773c54e",
+          "mean_foundation_cards": 10.844748,
+          "mean_foundation_cards_95_ci": [
+            10.78236832454387,
+            10.907127675456127
+          ],
+          "mean_net_dollars": 2.2237399999999923,
+          "mean_net_dollars_95_ci": [
+            1.9118416227193507,
+            2.535638377280634
+          ],
+          "mean_steps": 207.826344,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 22961,
+            "c_baseline_wins_candidate_loses": 7160,
+            "deals": 250000,
+            "delta_percentage_points": 6.320399999999999,
+            "discordant_deals": 30121,
+            "net_wins": 15801,
+            "paired_normal_95_ci_percentage_points": [
+              6.186610811532545,
+              6.454189188467454
+            ],
+            "standard_error_percentage_points": 0.06826104434712378
+          },
+          "steps": 51956586,
+          "win_rate": 0.12138,
+          "win_rate_wilson_95_ci": [
+            0.12010568987906915,
+            0.12266594556725201
+          ],
+          "wins": 30345,
+          "wins_file": "rollback-study-outcomes/draw3_limited_rollback.visible.wins.u8.gz",
+          "wins_sha256": "8400714bbb37d63d4642380614193bc0315f070df6be0be87d0146830eabf4a3"
+        }
+      }
+    },
+    "draw3_unlimited_rollback": {
+      "config": {
+        "allow_foundation_to_tableau": true,
+        "allow_tableau_stack_splitting": true,
+        "draw_count": 3,
+        "k": 2,
+        "max_recycles": null,
+        "n": 13,
+        "t": 7
+      },
+      "evaluations": {
+        "full": {
+          "cutoffs": 4972,
+          "deals": 250000,
+          "foundation_cards": 3691726,
+          "foundation_cards_squared": 144361134,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.full.foundations.u8.gz",
+          "foundations_sha256": "8b67de3a195b11489be72e7205f5c8466d2254c412db0be9cf061059e406661c",
+          "mean_foundation_cards": 14.766904,
+          "mean_foundation_cards_95_ci": [
+            14.69259083639526,
+            14.84121716360474
+          ],
+          "mean_net_dollars": 21.834519999999998,
+          "mean_net_dollars_95_ci": [
+            21.4629541819763,
+            22.20608581802371
+          ],
+          "mean_steps": 184.68732,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 27875,
+            "c_baseline_wins_candidate_loses": 16126,
+            "deals": 250000,
+            "delta_percentage_points": 4.6996,
+            "discordant_deals": 44001,
+            "net_wins": 11749,
+            "paired_normal_95_ci_percentage_points": [
+              4.536183014338216,
+              4.863016985661784
+            ],
+            "standard_error_percentage_points": 0.08337754517470516
+          },
+          "steps": 46171830,
+          "win_rate": 0.195872,
+          "win_rate_wilson_95_ci": [
+            0.19432097443806087,
+            0.1974323717798324
+          ],
+          "wins": 48968,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.full.wins.u8.gz",
+          "wins_sha256": "066beb21b42e8f0da7f99e184321f4d7dc5a6a34ea04b392db0a53f114330607"
+        },
+        "portfolio": {
+          "attempts_per_deal": 6,
+          "deals": 250000,
+          "foundation_cards": 5435760,
+          "foundation_cards_squared": 236237310,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio.foundations.u8.gz",
+          "foundations_sha256": "36bf84eeae78cb5ac24174670eb04c1c5bb57d0fe0299cfa7a189506849d4fc9",
+          "mean_foundation_cards": 21.74304,
+          "mean_foundation_cards_95_ci": [
+            21.657858540679612,
+            21.82822145932039
+          ],
+          "mean_net_dollars": 56.71520000000001,
+          "mean_net_dollars_95_ci": [
+            56.28929270339806,
+            57.141107296601945
+          ],
+          "members": [
+            "portfolio_0",
+            "portfolio_1",
+            "portfolio_2",
+            "portfolio_3",
+            "portfolio_4",
+            "portfolio_5"
+          ],
+          "paired_vs_selected_full": {
+            "b_candidate_wins_baseline_loses": 33702,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 13.4808,
+            "discordant_deals": 33702,
+            "net_wins": 33702,
+            "paired_normal_95_ci_percentage_points": [
+              13.34692725545404,
+              13.614672744545963
+            ],
+            "standard_error_percentage_points": 0.06830367578278639
+          },
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 45451,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 18.1804,
+            "discordant_deals": 45451,
+            "net_wins": 45451,
+            "paired_normal_95_ci_percentage_points": [
+              18.029215078142634,
+              18.331584921857363
+            ],
+            "standard_error_percentage_points": 0.07713658161572887
+          },
+          "win_rate": 0.33068,
+          "win_rate_wilson_95_ci": [
+            0.32883845253128086,
+            0.33252675087522443
+          ],
+          "wins": 82670,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio.wins.u8.gz",
+          "wins_sha256": "5b3289e0ca78762991f1601e78d7e3e6216dd99085c60def80a75cee6dca7b91"
+        },
+        "portfolio_0": {
+          "cutoffs": 4972,
+          "deals": 250000,
+          "foundation_cards": 3691726,
+          "foundation_cards_squared": 144361134,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_0.foundations.u8.gz",
+          "foundations_sha256": "8b67de3a195b11489be72e7205f5c8466d2254c412db0be9cf061059e406661c",
+          "mean_foundation_cards": 14.766904,
+          "mean_foundation_cards_95_ci": [
+            14.69259083639526,
+            14.84121716360474
+          ],
+          "mean_net_dollars": 21.834519999999998,
+          "mean_net_dollars_95_ci": [
+            21.4629541819763,
+            22.20608581802371
+          ],
+          "mean_steps": 184.68732,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 27875,
+            "c_baseline_wins_candidate_loses": 16126,
+            "deals": 250000,
+            "delta_percentage_points": 4.6996,
+            "discordant_deals": 44001,
+            "net_wins": 11749,
+            "paired_normal_95_ci_percentage_points": [
+              4.536183014338216,
+              4.863016985661784
+            ],
+            "standard_error_percentage_points": 0.08337754517470516
+          },
+          "steps": 46171830,
+          "win_rate": 0.195872,
+          "win_rate_wilson_95_ci": [
+            0.19432097443806087,
+            0.1974323717798324
+          ],
+          "wins": 48968,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_0.wins.u8.gz",
+          "wins_sha256": "066beb21b42e8f0da7f99e184321f4d7dc5a6a34ea04b392db0a53f114330607"
+        },
+        "portfolio_1": {
+          "cutoffs": 5120,
+          "deals": 250000,
+          "foundation_cards": 3685524,
+          "foundation_cards_squared": 143810204,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_1.foundations.u8.gz",
+          "foundations_sha256": "9ff8fc89dcd54116d0ba761c1ba71220505b4537475932d6e1b3a0518572ca5b",
+          "mean_foundation_cards": 14.742096,
+          "mean_foundation_cards_95_ci": [
+            14.667935147341218,
+            14.816256852658782
+          ],
+          "mean_net_dollars": 21.710480000000004,
+          "mean_net_dollars_95_ci": [
+            21.339675736706084,
+            22.08128426329391
+          ],
+          "mean_steps": 186.931348,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 27916,
+            "c_baseline_wins_candidate_loses": 16405,
+            "deals": 250000,
+            "delta_percentage_points": 4.6044,
+            "discordant_deals": 44321,
+            "net_wins": 11511,
+            "paired_normal_95_ci_percentage_points": [
+              4.440340852002581,
+              4.768459147997419
+            ],
+            "standard_error_percentage_points": 0.0837051850398767
+          },
+          "steps": 46732837,
+          "win_rate": 0.19492,
+          "win_rate_wilson_95_ci": [
+            0.19337185581879468,
+            0.1964775196551995
+          ],
+          "wins": 48730,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_1.wins.u8.gz",
+          "wins_sha256": "4f14834a17e3761d1e32c31cccb1042543083ab0e51a9dfe4a6763fd6b8f1b8f"
+        },
+        "portfolio_2": {
+          "cutoffs": 4845,
+          "deals": 250000,
+          "foundation_cards": 3683715,
+          "foundation_cards_squared": 143486721,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_2.foundations.u8.gz",
+          "foundations_sha256": "d21692080b4f125e1f00bd6242ebf8be8defa0986365fb070379ce5d04f70352",
+          "mean_foundation_cards": 14.73486,
+          "mean_foundation_cards_95_ci": [
+            14.6608111883677,
+            14.808908811632298
+          ],
+          "mean_net_dollars": 21.674300000000002,
+          "mean_net_dollars_95_ci": [
+            21.3040559418385,
+            22.04454405816149
+          ],
+          "mean_steps": 181.40366,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 27674,
+            "c_baseline_wins_candidate_loses": 16302,
+            "deals": 250000,
+            "delta_percentage_points": 4.5488,
+            "discordant_deals": 43976,
+            "net_wins": 11372,
+            "paired_normal_95_ci_percentage_points": [
+              4.385364460830369,
+              4.712235539169631
+            ],
+            "standard_error_percentage_points": 0.08338701142408211
+          },
+          "steps": 45350915,
+          "win_rate": 0.194364,
+          "win_rate_wilson_95_ci": [
+            0.1928175452454713,
+            0.19591984731506912
+          ],
+          "wins": 48591,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_2.wins.u8.gz",
+          "wins_sha256": "151c138020c041aa0c20b08d087076bc6ca45cf738936deece64aa40a34122ea"
+        },
+        "portfolio_3": {
+          "cutoffs": 6338,
+          "deals": 250000,
+          "foundation_cards": 2960625,
+          "foundation_cards_squared": 110267033,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_3.foundations.u8.gz",
+          "foundations_sha256": "b087055fc05341422585702460f790d315a9809190128cded4b38587f9bee0b7",
+          "mean_foundation_cards": 11.8425,
+          "mean_foundation_cards_95_ci": [
+            11.774510368120094,
+            11.910489631879905
+          ],
+          "mean_net_dollars": 7.212499999999999,
+          "mean_net_dollars_95_ci": [
+            6.872551840600465,
+            7.552448159399525
+          ],
+          "mean_steps": 180.85062,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "steps": 45212655,
+          "win_rate": 0.148876,
+          "win_rate_wilson_95_ci": [
+            0.14748603365109564,
+            0.1502767568101956
+          ],
+          "wins": 37219,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_3.wins.u8.gz",
+          "wins_sha256": "bc544cf868b906887ea0ef603f0443ae224fdc03132ce38913e29c95a9e5b416"
+        },
+        "portfolio_4": {
+          "cutoffs": 7114,
+          "deals": 250000,
+          "foundation_cards": 3347416,
+          "foundation_cards_squared": 128430958,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_4.foundations.u8.gz",
+          "foundations_sha256": "679ddc2170d5e790c2c1638fec4fa97415296c734ae3bb12fecc9c42e86906ba",
+          "mean_foundation_cards": 13.389664,
+          "mean_foundation_cards_95_ci": [
+            13.317975991312013,
+            13.461352008687987
+          ],
+          "mean_net_dollars": 14.948319999999995,
+          "mean_net_dollars_95_ci": [
+            14.589879956560068,
+            15.306760043439937
+          ],
+          "mean_steps": 200.02664,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 25299,
+            "c_baseline_wins_candidate_loses": 18970,
+            "deals": 250000,
+            "delta_percentage_points": 2.5316,
+            "discordant_deals": 44269,
+            "net_wins": 6329,
+            "paired_normal_95_ci_percentage_points": [
+              2.3669466463471553,
+              2.6962533536528452
+            ],
+            "standard_error_percentage_points": 0.08400835676145559
+          },
+          "steps": 50006660,
+          "win_rate": 0.174192,
+          "win_rate_wilson_95_ci": [
+            0.17271028050410614,
+            0.17568373196616754
+          ],
+          "wins": 43548,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_4.wins.u8.gz",
+          "wins_sha256": "cf03427be0015060a22d06f985669b94fa7b812470543300860dd8efe84b907d"
+        },
+        "portfolio_5": {
+          "cutoffs": 8427,
+          "deals": 250000,
+          "foundation_cards": 3172228,
+          "foundation_cards_squared": 118312422,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_5.foundations.u8.gz",
+          "foundations_sha256": "ec28de25bf885883460347ad8faf1b6edd2726f629b6550990bfdf3b05ab9055",
+          "mean_foundation_cards": 12.688912,
+          "mean_foundation_cards_95_ci": [
+            12.619644097102718,
+            12.758179902897282
+          ],
+          "mean_net_dollars": 11.444560000000003,
+          "mean_net_dollars_95_ci": [
+            11.098220485513593,
+            11.790899514486412
+          ],
+          "mean_steps": 175.345956,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 22594,
+            "c_baseline_wins_candidate_loses": 19941,
+            "deals": 250000,
+            "delta_percentage_points": 1.0612,
+            "discordant_deals": 42535,
+            "net_wins": 2653,
+            "paired_normal_95_ci_percentage_points": [
+              0.89956421193071,
+              1.22283578806929
+            ],
+            "standard_error_percentage_points": 0.08246875419357322
+          },
+          "steps": 43836489,
+          "win_rate": 0.159488,
+          "win_rate_wilson_95_ci": [
+            0.15805802828641524,
+            0.16092843605539897
+          ],
+          "wins": 39872,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.portfolio_5.wins.u8.gz",
+          "wins_sha256": "ca11529f841ab5022b32e618fe6de891582c1583a9c69d6246664a4e6cb4a060"
+        },
+        "simple_eight": {
+          "cutoffs": 8427,
+          "deals": 250000,
+          "foundation_cards": 3172228,
+          "foundation_cards_squared": 118312422,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.simple_eight.foundations.u8.gz",
+          "foundations_sha256": "ec28de25bf885883460347ad8faf1b6edd2726f629b6550990bfdf3b05ab9055",
+          "mean_foundation_cards": 12.688912,
+          "mean_foundation_cards_95_ci": [
+            12.619644097102718,
+            12.758179902897282
+          ],
+          "mean_net_dollars": 11.444560000000003,
+          "mean_net_dollars_95_ci": [
+            11.098220485513593,
+            11.790899514486412
+          ],
+          "mean_steps": 175.345956,
+          "paired_vs_simple_baseline": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 22594,
+            "c_baseline_wins_candidate_loses": 19941,
+            "deals": 250000,
+            "delta_percentage_points": 1.0612,
+            "discordant_deals": 42535,
+            "net_wins": 2653,
+            "paired_normal_95_ci_percentage_points": [
+              0.89956421193071,
+              1.22283578806929
+            ],
+            "standard_error_percentage_points": 0.08246875419357322
+          },
+          "steps": 43836489,
+          "win_rate": 0.159488,
+          "win_rate_wilson_95_ci": [
+            0.15805802828641524,
+            0.16092843605539897
+          ],
+          "wins": 39872,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.simple_eight.wins.u8.gz",
+          "wins_sha256": "ca11529f841ab5022b32e618fe6de891582c1583a9c69d6246664a4e6cb4a060"
+        },
+        "simple_eight_baseline": {
+          "cutoffs": 8427,
+          "deals": 250000,
+          "foundation_cards": 3172228,
+          "foundation_cards_squared": 118312422,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.simple_eight_baseline.foundations.u8.gz",
+          "foundations_sha256": "ec28de25bf885883460347ad8faf1b6edd2726f629b6550990bfdf3b05ab9055",
+          "mean_foundation_cards": 12.688912,
+          "mean_foundation_cards_95_ci": [
+            12.619644097102718,
+            12.758179902897282
+          ],
+          "mean_net_dollars": 11.444560000000003,
+          "mean_net_dollars_95_ci": [
+            11.098220485513593,
+            11.790899514486412
+          ],
+          "mean_steps": 175.345956,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 22594,
+            "c_baseline_wins_candidate_loses": 19941,
+            "deals": 250000,
+            "delta_percentage_points": 1.0612,
+            "discordant_deals": 42535,
+            "net_wins": 2653,
+            "paired_normal_95_ci_percentage_points": [
+              0.89956421193071,
+              1.22283578806929
+            ],
+            "standard_error_percentage_points": 0.08246875419357322
+          },
+          "steps": 43836489,
+          "win_rate": 0.159488,
+          "win_rate_wilson_95_ci": [
+            0.15805802828641524,
+            0.16092843605539897
+          ],
+          "wins": 39872,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.simple_eight_baseline.wins.u8.gz",
+          "wins_sha256": "ca11529f841ab5022b32e618fe6de891582c1583a9c69d6246664a4e6cb4a060"
+        },
+        "stage8_baseline": {
+          "cutoffs": 6338,
+          "deals": 250000,
+          "foundation_cards": 2960625,
+          "foundation_cards_squared": 110267033,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.stage8_baseline.foundations.u8.gz",
+          "foundations_sha256": "b087055fc05341422585702460f790d315a9809190128cded4b38587f9bee0b7",
+          "mean_foundation_cards": 11.8425,
+          "mean_foundation_cards_95_ci": [
+            11.774510368120094,
+            11.910489631879905
+          ],
+          "mean_net_dollars": 7.212499999999999,
+          "mean_net_dollars_95_ci": [
+            6.872551840600465,
+            7.552448159399525
+          ],
+          "mean_steps": 180.85062,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 0,
+            "c_baseline_wins_candidate_loses": 0,
+            "deals": 250000,
+            "delta_percentage_points": 0.0,
+            "discordant_deals": 0,
+            "net_wins": 0,
+            "paired_normal_95_ci_percentage_points": [
+              0.0,
+              0.0
+            ],
+            "standard_error_percentage_points": 0.0
+          },
+          "steps": 45212655,
+          "win_rate": 0.148876,
+          "win_rate_wilson_95_ci": [
+            0.14748603365109564,
+            0.1502767568101956
+          ],
+          "wins": 37219,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.stage8_baseline.wins.u8.gz",
+          "wins_sha256": "bc544cf868b906887ea0ef603f0443ae224fdc03132ce38913e29c95a9e5b416"
+        },
+        "visible": {
+          "cutoffs": 7114,
+          "deals": 250000,
+          "foundation_cards": 3347416,
+          "foundation_cards_squared": 128430958,
+          "foundations_file": "rollback-study-outcomes/draw3_unlimited_rollback.visible.foundations.u8.gz",
+          "foundations_sha256": "679ddc2170d5e790c2c1638fec4fa97415296c734ae3bb12fecc9c42e86906ba",
+          "mean_foundation_cards": 13.389664,
+          "mean_foundation_cards_95_ci": [
+            13.317975991312013,
+            13.461352008687987
+          ],
+          "mean_net_dollars": 14.948319999999995,
+          "mean_net_dollars_95_ci": [
+            14.589879956560068,
+            15.306760043439937
+          ],
+          "mean_steps": 200.02664,
+          "paired_vs_stage8": {
+            "b_candidate_wins_baseline_loses": 25299,
+            "c_baseline_wins_candidate_loses": 18970,
+            "deals": 250000,
+            "delta_percentage_points": 2.5316,
+            "discordant_deals": 44269,
+            "net_wins": 6329,
+            "paired_normal_95_ci_percentage_points": [
+              2.3669466463471553,
+              2.6962533536528452
+            ],
+            "standard_error_percentage_points": 0.08400835676145559
+          },
+          "steps": 50006660,
+          "win_rate": 0.174192,
+          "win_rate_wilson_95_ci": [
+            0.17271028050410614,
+            0.17568373196616754
+          ],
+          "wins": 43548,
+          "wins_file": "rollback-study-outcomes/draw3_unlimited_rollback.visible.wins.u8.gz",
+          "wins_sha256": "cf03427be0015060a22d06f985669b94fa7b812470543300860dd8efe84b907d"
+        }
+      }
+    }
+  }
+}

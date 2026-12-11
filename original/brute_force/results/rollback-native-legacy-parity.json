@@ -1,0 +1,144 @@
+{
+  "binary_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+  "elapsed_seconds": 2.5064725019037724,
+  "new_source_hashes": {
+    "builder": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+    "cycle_builder": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+    "generated_source": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152",
+    "native_source": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+    "observation_builder": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0"
+  },
+  "records": [
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "f318f3eda611c33d8ac06de688610ebdd71fdf92441be4bc2fd0251b108fcad8",
+      "policy": "full",
+      "profile": "draw1_limited",
+      "wins_sha256": "39bc5c16ba2747837c47ab0013eb1d6cbfa155fb4a3100d8dc99c84a88360b4a"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "956dc06bf93abe1eacc0dc11e4af8e980cad2bf5d99194684a0717a5128e9e8b",
+      "policy": "visible",
+      "profile": "draw1_limited",
+      "wins_sha256": "65a0ccf4498586bceec0dc52bca17f6538d0a4df1c6418d5fbafa9209855b0da"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "3a27d144b9f35a9fa3c5662762e4ec75af8626d14d0320dfbefb70c20d1ad6fa",
+      "policy": "simple_eight",
+      "profile": "draw1_limited",
+      "wins_sha256": "2a66b2a31f9032de65bcdd33d5c173711be0ff94087e20d261f42c7a5110a484"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "057039fcd99abd617b68e69424df0027e747d656bdc955b7cf17a423ed09a9c1",
+      "policy": "full",
+      "profile": "draw1_unlimited",
+      "wins_sha256": "8b084e50080c60e74ed2de29c83482c4506edf556658649a190f576fa937dd56"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "b5bc800fab37e920768a29b5a2a67d141c0be971d850c612c35127288e9bb14a",
+      "policy": "visible",
+      "profile": "draw1_unlimited",
+      "wins_sha256": "e878e4c7d6446294bb63b778ac64f209fb1002953adad6d9edca805c3f585e1e"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "fe9bf9bdf47a01dbe78ddd05ec56651edeaadc2ea7adbdd39f627f29e02a2304",
+      "policy": "simple_eight",
+      "profile": "draw1_unlimited",
+      "wins_sha256": "a0297b2ba03dbb44ae351ed6dcfb2a3470c7f2785e9153c5620a0fcddfec1557"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "a73e205374b6fc99b0e20e1eb7a3c5f7f0c3990d3c937b4292d06ba387a015aa",
+      "policy": "full",
+      "profile": "draw3_limited",
+      "wins_sha256": "0246d1933b3a0588c3d14a5cce03a0fa0b150fa5459e4af1daf9b7efc306b45d"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "f72247e7e42a44205e57d1f2aab9c1e050b62c21b648fa7652466f6a6a8bb4e8",
+      "policy": "visible",
+      "profile": "draw3_limited",
+      "wins_sha256": "317f9cff531b0455fea0cddfa6c1b05570bca49b8bf188d04c24aa4e6e9b89f2"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "138ff3b4263331afd67e8b0f1e1d30ee86a23f4994f263c959ec72ba1eeec9b5",
+      "policy": "simple_eight",
+      "profile": "draw3_limited",
+      "wins_sha256": "0c47e64194a9c833bd1b7c53e505f6cfe4ca17284f89adda12b24e5d5bcef032"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "8f2135f0e1e347524ce1581f674a4f5ebe682b21c6330462d899cd6fc0da924b",
+      "policy": "full",
+      "profile": "draw3_unlimited",
+      "wins_sha256": "0bdad93754f90fa4914ad78d495b887f0f518711a5fb166092b3284c07cfeafc"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "6e3f2b1fb8dd47f578d396b67848dec68ad215b9fded3d43951b8980cbcc300e",
+      "policy": "visible",
+      "profile": "draw3_unlimited",
+      "wins_sha256": "bbb49e928f4e7008e67e02804678be3fce21b2021738a0258ddec55802b22ae9"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "5d60a9e4b2e5ffa71c2674e8b3961551f2b2b5e5e5554706dc6cb27cef89da6e",
+      "policy": "simple_eight",
+      "profile": "draw3_unlimited",
+      "wins_sha256": "3032d211e8082a545767e407a2fc379cb5d74782284430db6ac48dc2abb6c853"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "90fdc063795479ae8cc4f1e1f471229bc9526725c450028a259eb045130f232d",
+      "policy": "full",
+      "profile": "vegas",
+      "wins_sha256": "8098c58873d7966b44d6e44deb27ed088e2e91d89e55cafedc11109d739556e2"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "0c3b5e8ba33eedb070414964bcfbfa680b7a031a4ce56b02b83f537daa86ae88",
+      "policy": "visible",
+      "profile": "vegas",
+      "wins_sha256": "e82d7732147d76919b36535cdd6f427a9ffa7ed63df36d8b9c3dfd24b8a79f2a"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "448dbeab631220d77c37d536e9b4ae5d0c2468d917da5426ec43ae4a3fa235bc",
+      "policy": "simple_eight",
+      "profile": "vegas",
+      "wins_sha256": "1d5771ae56cc3f4e2a8a0091d26d457de71d65d50fdc0d591701289eeb6af554"
+    },
+    {
+      "all_counters_identical": true,
+      "deals": 128,
+      "final_foundations_sha256": "898d3b13bd0ba5654efe2b4de1c8645e473fd64b1e6579428f749f9000dc8a03",
+      "policy": "profit",
+      "profile": "vegas",
+      "wins_sha256": "b4dc58aca17db69bb0ee43005d011a9b7e59ef8936c88db9331880a20e054893"
+    }
+  ],
+  "reference_binary_sha256": "99f0ee5f131ac9a3122f000dd746382bd24af0c59ccbccb7ab12691b5deb2d3b",
+  "reference_source_sha256": "56a9340f784397f425ee024d34ceff8a8bc879f0d1e6d76573b16d012025383a",
+  "status": "legacy default behavior parity passed for all16existing named policies"
+}

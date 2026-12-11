@@ -10,8 +10,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install optional statistical research test dependency
+        run: python3 -m pip install "scipy>=1.14,<2"
       - name: Build native player
         run: python3 scripts/build_native.py
+      - name: Build pinned historical player for parity checks
+        run: >-
+          c++ -std=c++17 -O3 -DNDEBUG -pthread
+          original/brute_force/legacy_sources/no_rollback_20261120/native_solver.cpp
+          -o "$RUNNER_TEMP/solitaire-legacy"
       - name: Build isolated recording players
         working-directory: original
         run: |
@@ -22,10 +29,13 @@ jobs:
         working-directory: original
         env:
           NATIVE_SOLVER_TEST_BINARY: ${{ github.workspace }}/original/brute_force/native_solver.variants
+          NATIVE_SOLVER_REFERENCE_BINARY: ${{ runner.temp }}/solitaire-legacy
           OBSERVED_NATIVE_TEST_BINARY: ${{ runner.temp }}/solitaire-progress
           CYCLE_NATIVE_TEST_BINARY: ${{ runner.temp }}/solitaire-cycles
           LARGE_NATIVE_TEST_BINARY: ${{ runner.temp }}/solitaire-large
+          ROLLBACK_COLLECTION_TEST_BINARY: ${{ runner.temp }}/solitaire-large
           HOLE_RULE_NATIVE_TESTS: '1'
+          ROLLBACK_NATIVE_TESTS: '1'
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m unittest discover
       - name: Test one-color research
@@ -35,9 +45,13 @@ jobs:
         run: python3 -m unittest discover
       - name: Check published guide is synchronized
         run: python3 scripts/build_pages.py --check
+      - name: Test foundation-return reporting guards
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Verify saved research results
         working-directory: original
-        run: python3 -m brute_force.verify_variant_study
+        run: |
+          python3 -m brute_force.verify_variant_study
+          python3 -m brute_force.verify_variant_study --prefix brute_force/results/rollback-study
       - name: Verify Vegas earnings distribution
         working-directory: original
         run: python3 -m brute_force.vegas_earnings --check
@@ -57,12 +71,18 @@ jobs:
           python3 scripts/plot_progress.py --report original/brute_force/results/large-sample-study.json --check
           python3 scripts/plot_cycles.py --report original/brute_force/results/large-sample-study.json --check
           python3 scripts/plot_vegas_earnings.py --report original/brute_force/results/large-sample-study.json --check
+          python3 scripts/plot_progress.py --report original/brute_force/results/rollback-large-sample-study.json --check
+          python3 scripts/plot_cycles.py --report original/brute_force/results/rollback-large-sample-study.json --check
       - name: Verify archived descriptive logistic fits
-        run: python3 scripts/fit_progress.py --check
+        run: |
+          python3 scripts/fit_progress.py --check
+          python3 scripts/fit_progress.py --report original/brute_force/results/rollback-large-sample-study.json --check
       - name: Verify last-hole preservation experiment
         working-directory: original
         run: python3 -m brute_force.verify_hole_rule_study
-      # The generator reconstructs every enlarged outcome once, then verifies
-      # the milestone report and guide against that same verified result.
-      - name: Verify enlarged outcomes, milestones, and guide
+      # The generator reconstructs each original and foundation-return enlarged
+      # study once, then checks both milestone reports and the nine-rule guide.
+      # Avoid separate large-sample/milestone CLI calls that would repeat the
+      # full 30-million and 24-million outcome reconstructions in this job.
+      - name: Verify both enlarged studies, milestones, and guide
         run: python3 scripts/update_strategy_guide.py --check

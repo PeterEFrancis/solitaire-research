@@ -33,15 +33,22 @@ PROFILES = {
     "draw3_unlimited": (3, None, True),
     "vegas": (1, 0, False),
 }
+ROLLBACK_PROFILES = {
+    name + "_rollback": rules for name, rules in PROFILES.items() if name != "vegas"
+}
+ALL_PROFILES = {**PROFILES, **ROLLBACK_PROFILES}
 SIMPLE = ("safe_foundation", "reveal_hidden", "tableau_build", "stock_action",
           "waste_to_tableau", "reveal_depth", "recycle", "productive_stack_length")
 TRAIN_SEED, VALIDATION_SEED, TEST_SEED = 2026092601, 2026092602, 2026092699
 
 
 def configuration(profile):
-    draw, recycles, split = PROFILES[profile]
-    return dict(n=13, k=2, t=7, draw_count=draw, max_recycles=recycles,
-                allow_tableau_stack_splitting=split)
+    draw, recycles, split = ALL_PROFILES[profile]
+    result = dict(n=13, k=2, t=7, draw_count=draw, max_recycles=recycles,
+                  allow_tableau_stack_splitting=split)
+    if profile in ROLLBACK_PROFILES:
+        result["allow_foundation_to_tableau"] = True
+    return result
 
 
 def vector(weights):
@@ -54,14 +61,14 @@ def named(weights):
 
 def normalize(weights, profile):
     result = list(weights)
-    if PROFILES[profile][1] is None:
+    if ALL_PROFILES[profile][1] is None:
         for name in ("recycle_pressure", "waste_play_recycle_pressure"):
             result[PARAMETER_NAMES.index(name)] = 0.0
     return tuple(result)
 
 
 def evaluate(binary, profile, weights, deals, seed, threads, max_steps, *, record=False):
-    draw, recycles, split = PROFILES[profile]
+    draw, recycles, split = ALL_PROFILES[profile]
     with tempfile.TemporaryDirectory(prefix="solitaire-variant-") as directory:
         outcome_path, foundation_path = Path(directory)/"wins.u8", Path(directory)/"foundations.u8"
         command = [str(binary), "--n", "13", "--draw-count", str(draw),
@@ -72,11 +79,15 @@ def evaluate(binary, profile, weights, deals, seed, threads, max_steps, *, recor
                    "--threads", str(threads)]
         if not split:
             command.append("--no-tableau-splitting")
+        if profile in ROLLBACK_PROFILES:
+            command.append("--allow-foundation-to-tableau")
         if record:
             command += ["--benchmark-outcomes", str(outcome_path),
                         "--benchmark-foundations", str(foundation_path)]
         completed = subprocess.run(command, capture_output=True, text=True, check=True)
         fields = dict(line.split(" ", 1) for line in completed.stdout.splitlines())
+        if profile in ROLLBACK_PROFILES and fields.get("allow_foundation_to_tableau") != "1":
+            raise ValueError("native benchmark did not enable the recorded return rule")
         if int(fields["benchmark_deals"]) != deals or int(fields["exact_fallbacks"]) != 0:
             raise ValueError("wrong native benchmark mode")
         row = {"deals": deals, "wins": int(fields["model_wins"]),
@@ -124,13 +135,13 @@ def paired(outcomes, baseline):
 
 
 def train_profile(args, profile, stage8, simple, visible_names):
-    rng = random.Random(2026092600 + list(PROFILES).index(profile))
+    rng = random.Random(2026092600 + list(ALL_PROFILES).index(profile))
     cache, history = {}, []
     def train(weights):
         weights = normalize(weights, profile)
         if weights not in cache:
             row, _, _ = evaluate(args.binary, profile, weights, args.train_deals,
-                                 TRAIN_SEED, args.threads, args.max_steps)
+                                 getattr(args, "train_seed", TRAIN_SEED), args.threads, args.max_steps)
             cache[weights] = row
             history.append({"parameters": named(weights), **row})
         return cache[weights]
@@ -189,7 +200,7 @@ def train_profile(args, profile, stage8, simple, visible_names):
         validation = []
         for weights in finalists:
             row,_,_ = evaluate(args.binary,profile,weights,args.validation_deals,
-                              VALIDATION_SEED,args.threads,args.max_steps)
+                              getattr(args, "validation_seed", VALIDATION_SEED),args.threads,args.max_steps)
             validation.append({"parameters":named(weights),**row})
         validation.sort(key=lambda row:objective(row,profit),reverse=True)
         selected[family] = vector(validation[0]["parameters"])
@@ -221,7 +232,7 @@ def confirm_profile(args,profile,frozen,stage8,simple,output_dir):
     for name,weights in policies.items():
         if weights not in cache:
             cache[weights] = evaluate(args.binary,profile,weights,args.test_deals,
-                                     TEST_SEED,args.threads,args.max_steps,record=True)
+                                     getattr(args, "test_seed", TEST_SEED),args.threads,args.max_steps,record=True)
         row,wins,foundations = cache[weights]
         entry = statistics(row)
         for kind,data in (("wins",wins),("foundations",foundations)):
@@ -252,23 +263,30 @@ def confirm_profile(args,profile,frozen,stage8,simple,output_dir):
     return {"config":configuration(profile),"evaluations":evaluations}
 
 
-def main():
+def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary",type=Path,default=Path("brute_force/native_solver.variants"))
     parser.add_argument("--output-prefix",default="variant-study")
     parser.add_argument("--train-deals",type=int,default=5000)
     parser.add_argument("--validation-deals",type=int,default=50000)
     parser.add_argument("--test-deals",type=int,default=250000)
+    parser.add_argument("--train-seed",type=int,default=TRAIN_SEED)
+    parser.add_argument("--validation-seed",type=int,default=VALIDATION_SEED)
+    parser.add_argument("--test-seed",type=int,default=TEST_SEED)
     parser.add_argument("--threads",type=int,default=4)
     parser.add_argument("--jobs",type=int,default=3)
     parser.add_argument("--max-steps",type=int,default=1000)
     parser.add_argument("--mutations",type=int,default=24)
     parser.add_argument("--finalists",type=int,default=4)
-    parser.add_argument("--profiles",nargs="+",choices=list(PROFILES),default=list(PROFILES))
+    parser.add_argument("--profiles",nargs="+",choices=list(ALL_PROFILES),default=list(PROFILES))
     parser.add_argument("--confirm-only",action="store_true")
-    args=parser.parse_args()
+    args=parser.parse_args(argv)
     if any(getattr(args,x)<1 for x in ("train_deals","validation_deals","test_deals","threads","jobs","max_steps","finalists")) or args.mutations<0:
         parser.error("counts must be positive; mutations nonnegative")
+    if len(args.profiles) != len(set(args.profiles)):
+        parser.error("profiles must be distinct")
+    if any(not 0 <= getattr(args, name) < (1 << 64) for name in ("train_seed", "validation_seed", "test_seed")):
+        parser.error("indexed deal seeds must be unsigned64-bit integers")
     if Path(args.output_prefix).name!=args.output_prefix:
         parser.error("output-prefix must be a filename prefix")
     args.binary=args.binary.resolve()
@@ -282,7 +300,7 @@ def main():
         raise FileExistsError("confirmation artifacts already exist; use a new study prefix")
     protocol={"schema_version":1,"created_at":datetime.now(timezone.utc).isoformat(),
               "options":{**vars(args),"binary":str(args.binary)},
-              "seeds":{"train":TRAIN_SEED,"validation":VALIDATION_SEED,"test":TEST_SEED},
+              "seeds":{"train":args.train_seed,"validation":args.validation_seed,"test":args.test_seed},
               "method":"Rule-specific coordinate search plus sparse mutations on common training deals; validation chooses fixed single policies and portfolio members; every frozen policy is reported on the untouched test split.",
               "information":"Full models and restart portfolios inspect unknown cards. Visible and eight-term scorers exclude unknown-card identities and waste history. All computer policies use complete position keys for cycle avoidance.",
               "objectives":{"full":"complete wins","visible":"complete wins","simple_eight":"complete wins","profit":"foundation cards; Vegas only"},
@@ -296,6 +314,12 @@ def main():
                   "simple_eight":sha256_file(RESULTS/"k2_n13_t7.human-frozen-policies.json")},
               "native_source_sha256":sha256_file(Path(__file__).with_name("native_solver.cpp")),
               "experiment_source_sha256":sha256_file(Path(__file__))}
+    if any(profile in ROLLBACK_PROFILES for profile in args.profiles):
+        protocol["foundation_rollback"] = {
+            "rules": "Only the top card of a nonempty foundation may return to a legal tableau destination; stock and recycle rules are unchanged.",
+            "features": "foundation_move is signed: +1 for promotion, -1 for foundation return; tableau_build is1 for a return; other foundation-promotion features remain0.",
+            "profiles": {profile: configuration(profile) for profile in args.profiles},
+        }
     frozen_path=Path(str(prefix)+".selected-policies.json")
     training_path=Path(str(prefix)+".training.json")
     protocol_path=Path(str(prefix)+".protocol.json")
@@ -330,7 +354,7 @@ def main():
     output_dir.mkdir()
     report={"schema_version":1,"complete":False,"protocol":protocol_path.name,
             "frozen_policies_sha256":sha256_file(frozen_path),
-            "evaluation_options":{"deals":args.test_deals,"seed":TEST_SEED,
+            "evaluation_options":{"deals":args.test_deals,"seed":args.test_seed,
                                   "max_steps":args.max_steps,"threads":args.threads},
             "variants":{}}
     lock=threading.Lock()

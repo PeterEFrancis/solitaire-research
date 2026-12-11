@@ -1,0 +1,49 @@
+{
+  "binary_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+  "independent_tests": {
+    "existing_root_tests_passed": 6,
+    "log": "rollback-large-sample-independent-preflight.log",
+    "native_QA_deals_per_profile": 73,
+    "native_QA_seed": 2026121000,
+    "new_tests": 3,
+    "passed": 3,
+    "real_checks": [
+      "all4profiles:1thread whole stream equals3threads",
+      "whole stream equals17/23/33chunks on2threads for all5arrays andall nativecounters",
+      "peak/final/observed/win andreturncounter bounds"
+    ],
+    "retained_report_checks": [
+      "uneven3+2syntheticchunks",
+      "independent manual thresholdwinner/reachingcounts for peakfoundations andobserved",
+      "cyclethresholdcounts",
+      "meansandsumsofsquares",
+      "alteredcheckpointidentity",
+      "rehashednonzeroMTIMEgzip",
+      "fullyrehashedpeakbelowfinaloccupancy"
+    ],
+    "same_QA_stream_already_excluded_by_protocol": true
+  },
+  "information_audit": "No current-visible feature is in hidden_information_features or waste_memory_features for any of the4newrules.",
+  "optional_robustness_suggestion": "Before/after each subprocess, assert executable digest equals expected binarysha to detect accidentalmidcollectionreplacement. Root handles this pre-freeze.",
+  "planned_attempts": 24000000,
+  "provenance_review": "Requested newlargedriver/numerichelperfingerprints beforeprotocolfreeze; these are now included in analysis_source_hashes. NativeCpp and telemetrybuilders remain frozen and untouched by thisreview.",
+  "review_scope": [
+    "new-four-variant training wrapper",
+    "historical/profile training and heldout confirmation changes",
+    "fixed24millionattempt enlargedprotocol",
+    "retainedarrayandchunkvalidation",
+    "peak-versus-final foundation progress",
+    "native telemetry/rule handshake",
+    "indexed stream/chunk pairing"
+  ],
+  "reviewed_at_utc": "2026-12-10T16:36:06.794366+00:00",
+  "source_sha256": {
+    "rollback_large_sample_study.py": "4843ec2896ef83835a53591598e413e770da28bf7ab4c497fc4d79dd946506ce",
+    "rollback_study.py": "e575d918107d6c89d91c84776817318cb38ed2038842d5b4e7c7410836e28594",
+    "test_rollback_large_sample_independent.py": "f0651a758953038012d6500d938ab3b0f2a96aad4b4a221a5348d5e7fcfb88bd",
+    "test_rollback_study.py": "1c5d6724abd378806682efaeac2cd4084a18d9b7c07c173dc7fa8804a105b04b",
+    "variant_study.py": "005d88d060ef6e4adb391d6ba68c56ef306c89f5287ef24688b33e8aa2391746"
+  },
+  "status": "independent review accepted; no science/semantic blocker found before enlarged collection",
+  "vegas_included": false
+}

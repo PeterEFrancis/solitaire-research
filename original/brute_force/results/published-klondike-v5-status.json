@@ -1,0 +1,145 @@
+{
+  "adapter_test_source_sha256": "bc1248d74daa3bfd8b32f25927695c77a1e98ace34a2e794a30e1c56aef1590c",
+  "confidence_intervals": {
+    "blake_gent": {
+      "confidence": 0.95,
+      "half_width": 0.0008323901832997249,
+      "lower": 0.8186157548912069,
+      "method": "conservative envelope of Wilson intervals over all unresolved assignments",
+      "midpoint": 0.8194481450745066,
+      "upper": 0.8202805352578063
+    },
+    "cp2025_aggregate": {
+      "confidence": 0.95,
+      "half_width": 0.0007954326630484898,
+      "lower": 0.8186267727472509,
+      "method": "conservative envelope of Wilson intervals over all unresolved assignments",
+      "midpoint": 0.8194222054102994,
+      "upper": 0.8202176380733479
+    },
+    "upstream_analysis_lines": "162-163: Hmisc::binconf Wilson lower at solved, upper at solved+unknown",
+    "upstream_analysis_member": "solvitaire-paper-v8-Jan2023/AnalysisScripts/analysis.r"
+  },
+  "cp2025_comparison": {
+    "additional_losses": 63,
+    "additional_wins": 11,
+    "note": "The official CP2025 repository publishes 1..10000 scheduling outcomes; no per-seed list of the 74 hard-instance resolutions was located. Do not infer their identities from aggregate counts.",
+    "public_per_seed_resolution_list_found": false,
+    "remaining_unknown": 83,
+    "url": "https://drops.dagstuhl.de/doi/10.4230/LIPIcs.CP.2025.9"
+  },
+  "extraction": {
+    "range_end": 6632443195,
+    "range_sha256": "a5c77466930cf078adee3c466ee1ac534d7dfdafab81c6753e3426b986205ad9",
+    "range_start": 6364007740,
+    "self_contained_stored_block_offset": 6407940824,
+    "tar_header_offset_in_suffix": 41210
+  },
+  "extraction_method": "HTTP range suffix of official gzip-tar; restart at a self-contained outer DEFLATE stored block without guessing dictionary bytes; decode to outer stream EOF with exactly eight gzip trailer bytes remaining; verify tar headers and inner gzip CRCs. Full archive was not downloaded.",
+  "files": {
+    "klondike.all-solved.txt.gz": {
+      "archive_member": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.all-solved.txt.gz",
+      "count": 819371,
+      "decoded_sha256": "037f6a65706b01607c0fdfe1606cbc70a418bda3a3e4a3163826cbdca5cd29ba",
+      "gzip_crc_validated": true,
+      "sha256": "f5186ad3c6671a038291ca3358ab627f00b4df4b55ac86ffa4aef8bdb8fd659b",
+      "size": 1809511
+    },
+    "klondike.all-unknown.txt.gz": {
+      "archive_member": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.all-unknown.txt.gz",
+      "count": 157,
+      "decoded_sha256": "ec29f25fc09ea50abcf7c55bdda664ea700dde9eb389f7d5af1645b0387cb5f8",
+      "gzip_crc_validated": true,
+      "sha256": "a15396700a22c97954ffb3e1212d2a8b01e4ba6b660c53c69228d247c9f9bb57",
+      "size": 536
+    },
+    "klondike.all-unsolvable.txt.gz": {
+      "archive_member": "solvitaire-paper-v8-Jan2023/StatusLists/klondike/klondike.all-unsolvable.txt.gz",
+      "count": 180472,
+      "decoded_sha256": "c08b58e5e622ef3fd487e5c275effaf3d7e89e0a5c4050cdfaf78b3257ea75e9",
+      "gzip_crc_validated": true,
+      "sha256": "7a387691d9b85a62ef13e14a966c86c945317e86c8254e3d460a0790ef0a74d6",
+      "size": 420003
+    }
+  },
+  "rules": {
+    "foundations": {
+      "removable": true
+    },
+    "stock": {
+      "deal count": 3,
+      "redeal": true,
+      "size": 24
+    },
+    "tableau piles": {
+      "build policy": "red-black",
+      "count": 7,
+      "diagonal deal": true,
+      "face up cards": "top",
+      "move built group": "partial-if-card-above-buildable",
+      "spaces policy": "kings"
+    }
+  },
+  "sample": {
+    "disjoint_partition_verified": true,
+    "losses": 180472,
+    "seeds_first": 1,
+    "seeds_last": 1000000,
+    "total": 1000000,
+    "unknown": 157,
+    "wins": 819371
+  },
+  "schema_version": 1,
+  "seed_mapping": {
+    "canonical_cards": "13*suit+rank_index; suits C,D,S,H; rank_index A=0..K=12",
+    "canonical_positions": "contiguous tableau piles bottom-to-top, lengths1..7, then stock in DRAW order",
+    "engine": "std::mt19937(seed), single unsigned 32-bit seed",
+    "official_full_position_export_audit": {
+      "adapter_sha256": "228cc033f5033b4afe2b414d4d02c77a596fd50b19cedd4fe0524d856c8ae518",
+      "audit_file": "published-solvitaire-seed-audit.json",
+      "audit_sha256": "3fca04aad829d801703f97588b88100b3b008974b9fd326dcfb3a9addd4bb086",
+      "canonical_positions_compared": 8580,
+      "distinct_seeds_checked": 165,
+      "full_import_roundtrips": 165,
+      "status": "all positions and explicit import paths agree",
+      "unmodified_cli_imports": 11
+    },
+    "shuffle": "rank-major C,H,S,D; descending Fisher-Yates using Boost uniform_int_distribution bucket/rejection",
+    "upstream_repository": "https://github.com/thecharlieblake/Solvitaire",
+    "upstream_tag_commit": "fb8824ee9b04eace1c72a1680905d093ac9338e5",
+    "upstream_version": "0.10.1"
+  },
+  "source": {
+    "archive_size": 6632443196,
+    "article_version": 5,
+    "authors": [
+      "Ian P. Gent",
+      "Charles Blake"
+    ],
+    "doi": "10.6084/m9.figshare.8311070.v5",
+    "download_url": "https://ndownloader.figshare.com/files/38720802",
+    "file_id": 38720802,
+    "filename": "solvitaire-paper-v8-Jan2023.tgz",
+    "license": {
+      "name": "CC0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "value": 2
+    },
+    "published_date": "2023-01-05T15:50:01Z",
+    "title": "Patience Experimental Results",
+    "upstream_archive_md5": "7e7b744df83f120d89034dc40b8627f8",
+    "url": "https://figshare.com/articles/dataset/Patience_Experimental_Results/8311070/5",
+    "whole_archive_md5_verified": false
+  },
+  "unknown_explicit_deals": {
+    "count": 157,
+    "file": "published-klondike-v5/unknown-deals.jsonl",
+    "sha256": "6168ce9e169e675b5b41fb05e24d79a8cce5eafd660bb5536091ae9514881b66",
+    "verified_against_upstream_seed_exports": true
+  },
+  "unknown_seed_text": {
+    "count": 157,
+    "file": "published-klondike-v5/unknown-seeds.txt",
+    "sha256": "ec29f25fc09ea50abcf7c55bdda664ea700dde9eb389f7d5af1645b0387cb5f8"
+  }
+}

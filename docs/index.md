@@ -2,20 +2,22 @@
 layout: default
 title: "Solitaire Research: how rules change strategy"
 source_path: "original/strategy-guide.md"
-source_sha256: 4b4fb481b3e0052c0c4ba0869e764377afde5ad944ac2467e10ea3e35c65660f
+source_sha256: df45c4304e222734f3599d797eee8a4367555903ff325ef97daf960d7cf7e8b3
 toc:
-  - title: "The five games"
-    id: "the-five-games"
+  - title: "The original five games"
+    id: "the-original-five-games"
   - title: "How the computer chooses a move"
     id: "how-the-player-works"
   - title: "Which player is reported?"
     id: "player-definitions"
-  - title: "Results on held-out deals"
+  - title: "Original five games: results on held-out deals"
     id: "what-the-independent-test-found"
-  - title: "A scorecard for each rule"
+  - title: "Scorecards for the original five games"
     id: "a-scorecard-for-each-rule"
   - title: "Turning the scores into play"
     id: "turning-the-scores-into-play"
+  - title: "Foundation returns: four additional games"
+    id: "foundation-returns"
   - title: "Published winnability results"
     id: "published-results"
   - title: "Solvability after shuffling a new deck"
@@ -24,9 +26,9 @@ toc:
     id: "earlier-research"
   - title: "Vegas: what do you earn per $52 deal?"
     id: "vegas-earnings"
-  - title: "Progress and winning chances"
+  - title: "Original five games: progress and winning chances"
     id: "progress-and-winning"
-  - title: "Training, evaluation, and computation limits"
+  - title: "Original five games: training, evaluation, and computation limits"
     id: "search-confirmation-and-computation-limits"
   - title: "All 42 features explained"
     id: "feature-catalog"
@@ -40,11 +42,13 @@ toc:
 
 <!-- BEGIN GENERATED VARIANT STUDY -->
 
+Four additional versions allow returning foundation cards to the tableau; their independently trained players, scorecards, and full analyses appear in [foundation returns](#foundation-returns). Together these make nine rule variants.
+
 How well can a simple computer scorecard play Klondike, and what can a person learn from it? This guide presents our **best selected single-attempt player for each rule set**, tested on **2,500,000 fresh primary deals per version**. The computer can inspect hidden cards. A separate eight-feature scorecard uses visible information and gives practical playing priorities. These policy tests establish neither optimal play nor human performance.
 
 Start with [how the player works](#how-the-player-works), inspect the [results](#what-the-independent-test-found), or look up a measurement in the [42-feature reference](#feature-catalog).
 
-## The five games {#the-five-games}
+## The original five games {#the-original-five-games}
 
 | Variant | Cards per draw | Maximum stock passes | Splitting face-up stacks |
 |:--|:--|:--|:--|
@@ -54,7 +58,7 @@ Start with [how the player works](#how-the-player-works), inspect the [results](
 | Draw three / unlimited | 3 | Unlimited | Allowed |
 | Vegas / one pass | 1 | 1 | Whole visible run only |
 
-All versions use 52 cards, seven tableau columns, alternating descending building, kings in empty columns, and ascending suit foundations with no return moves. Four passes includes three recycles. Draw three turns up at most three remaining cards; only the waste's top card is playable. Vegas transfers move the entire visible run; individual top cards may still go to foundations.
+The original five versions use 52 cards, seven tableau columns, alternating descending building, kings in empty columns, and ascending suit foundations with no return moves. Four passes includes three recycles. Draw three turns up at most three remaining cards; only the waste's top card is playable. Vegas transfers move the entire visible run; individual top cards may still go to foundations.
 
 The **tableau** is the seven working columns. The **stock** is the reserve you draw from; drawn cards accumulate in the **waste**, whose top card can be played. The four **foundations** build upward by suit from ace to king. **Splitting a stack** means moving only the end of a face-up run, leaving some face-up cards in its source.
 
@@ -68,7 +72,7 @@ The central experiment is a weighted scorecard. We designed measurements called 
 
 A yes/no feature contributes either its weight or zero. A count contributes its weight multiplied by that count. Several features can apply to the same move. The weights express tradeoffs: a move can receive a bonus for uncovering a card and a penalty for moving a long stack. These scores rank moves; they are not probabilities of winning or dollar payouts.
 
-The program recomputes the scores after every move. It excludes moves returning to a position already visited during that attempt, removes redundant whole-column relocations to empty columns, and uses fixed tie-breaking. Some features examine the immediate resulting position and its available moves. A single scorecard does not search a branching tree of long continuations or undo a poor choice. If no eligible continuation remains, that attempt ends.
+The program recomputes the scores after every move. It excludes moves returning to a position already visited during that attempt, removes redundant whole-column relocations to empty columns, and uses fixed tie-breaking. Some features examine the immediate resulting position and its available moves. A single scorecard follows one greedy trajectory; it does not search a branching tree of long continuations. The foundation-return variants can legally move foundation cards back to the tableau along that trajectory. If no eligible continuation remains, that attempt ends.
 
 **Information matters.** The full-information scorecard may inspect the identity of a card before revealing or drawing it. For example, it can reward uncovering a particular ace. The visible scorecards can reward uncovering *some* card, but cannot use the unknown card's identity to choose the move. The playable scorecards also exclude buried-waste memory. All measured players use exact position bookkeeping to avoid cycles; their computer performance is not a measurement of human play.
 
@@ -76,7 +80,7 @@ The program recomputes the scores after every move. It excludes moves returning 
 
 A **policy** is one fixed set of weights, together with the move-selection and bookkeeping rules. This page reports the best selected **single-attempt** computer policy for each rule set. Its weights were chosen on validation deals before the final test. Each attempt starts from the original deal and follows one sequence of moves.
 
-For the four draw-one/draw-three variants, selection prioritized complete wins. For Vegas, selection prioritized foundation cards and therefore earnings. In the saved parameter files these policies are named `full` and `profit`, respectively. Both may use all 42 features, including hidden-card information; some coefficients are zero. Full information does not imply exhaustive search or optimal decisions.
+For the draw-one/draw-three variants, including their foundation-return versions, selection prioritized complete wins. For Vegas, selection prioritized foundation cards and therefore earnings. In the saved parameter files these policies are named `full` and `profit`, respectively. Both may use all 42 features, including hidden-card information; some coefficients are zero. Full information does not imply exhaustive search or optimal decisions.
 
 The separate **eight-feature scorecards** are compact, observable strategies for readers who want playing priorities. Each variant has its own weights, in multiples of one half, and its computer-executed results are shown with the scorecard. Those rates should not be confused with the headline full-information results or with measured human performance.
 
@@ -96,13 +100,13 @@ Most selections prioritize complete wins, breaking ties by foundation cards and 
 
 ### Why these eight features? {#why-these-eight-features}
 
-The eight features are observable measurements chosen using the fitted model and feature-removal experiments. All five scorecards use these same eight features, with weights optimized separately for each variant. They are not the result of an exhaustive subset search or simply the eight largest coefficients. Feature scales differ, and their effects interact, so a large weight alone is not a measure of importance.
+The eight features are observable measurements chosen using the fitted model and feature-removal experiments. All scorecards, including the foundation-return versions, use these same eight features, with weights optimized separately for each variant. They are not the result of an exhaustive subset search or simply the eight largest coefficients. Feature scales differ, and their effects interact, so a large weight alone is not a measure of importance.
 
 The eight terms reward foundation support, revealing cards, and productive transfers; they also distinguish waste play, drawing, and recycling. Their precise meanings and weights are in the [scorecards](#a-scorecard-for-each-rule). The [complete feature reference](#feature-catalog) explains all 42 measurements, including the features that require hidden information.
 
-## Results on held-out deals {#what-the-independent-test-found}
+## Original five games: results on held-out deals {#what-the-independent-test-found}
 
-Each row reports **one selected computer player, one attempt per deal**. “Best” means selected on validation deals among the candidates searched; it is not a claim of optimality. Each player can inspect the complete deal through its features. The first four players were selected for complete wins. Vegas uses the payout-focused player selected for foundation cards and earnings, so its full-win rate is a secondary result.
+Each row below covers an original no-return variant and reports **one selected computer player, one attempt per deal**. “Best” means selected on validation deals among the candidates searched; it is not a claim of optimality. Each player can inspect the complete deal through its features. The first four players were selected for complete wins. Vegas uses the payout-focused player selected for foundation cards and earnings, so its full-win rate is a secondary result.
 
 **Complete wins** counts games with all 52 cards in the foundations, out of 2,500,000. **Win rate** is that count divided by the number of deals. **Nonzero weights** counts the features with a nonzero coefficient, out of 42 available. A coefficient can be nonzero even if its feature never applies under that rule.
 
@@ -120,17 +124,17 @@ The 95% Wilson intervals describe sampling uncertainty for each frozen player's 
 
 The test deals were held out from training and model selection; “independent” does not mean an external replication. Cross-rule comparisons also change selected weights, so they do not isolate the effect of a single rule. The [published winnability estimates](#published-results) put these policy win rates in context. The [earlier-research comparison](#earlier-research) explains why other published win rates need matching rules and methods.
 
-## A scorecard for each rule {#a-scorecard-for-each-rule}
+## Scorecards for the original five games {#a-scorecard-for-each-rule}
 
 For a playable strategy, use this simpler **eight-feature scorecard**, separately tuned for each rule set. It uses currently visible cards and counts, with no hidden identities or buried-waste memory. These are compact alternatives to the full-information computer player above, and their measured rates are reported separately below. The eight features were chosen for observability and simplicity, informed by fitted weights and feature-removal experiments; they are not a proven best subset.
 
-Score each eligible legal move and take the highest score. These are the frozen eight-feature weights. **L** is a transferred stack's length and **h** is the source column's face-down-card count before a revealing move. The feature called **safe foundation** is an ace, or a legal foundation move whose opposite-color foundations have both reached at least one rank below the moving card. This tests tableau support; it does not prove that immediately removing a waste card is best under draw-three packet timing. The benchmark does not force these moves, and failing the test does not make a foundation move illegal.
+Score each eligible legal move and take the highest score. These are the frozen eight-feature weights. **L** is a transferred stack's length and **h** is the source column's face-down-card count before a revealing move. The feature called **safe foundation** tests only promotions from the waste or tableau to a foundation: an ace passes, as does a card whose opposite-color foundations have both reached at least one rank below it. Foundation returns give zero. This tests tableau support; it does not prove that immediately removing a waste card is best under draw-three packet timing. The benchmark does not force these moves, and failing the test does not make a foundation move illegal.
 
 | Term | Meaning and feature value |
 |:--|:--|
-| [S: Foundation support](#feature-safe-foundation) | 1 for a foundation move passing the support test above; otherwise 0. |
+| [S: Foundation support](#feature-safe-foundation) | 1 for a move to a foundation passing the support test above; 0 for foundation returns and other moves. |
 | [R: Reveal](#feature-reveal-hidden) | 1 if the move uncovers a face-down tableau card. |
-| [B: Tableau cards](#feature-tableau-build) | Number of cards placed onto the tableau: 1 from waste or L in a transfer. |
+| [B: Tableau cards](#feature-tableau-build) | Number of cards placed onto the tableau: 1 from waste or an allowed foundation return, or L in a tableau transfer. |
 | [D: Stock action](#feature-stock-action) | 1 for drawing or recycling; a draw-three action still counts as 1. |
 | [W: Waste play](#feature-waste-to-tableau) | 1 when the waste top moves onto the tableau. |
 | [H: Reveal depth](#feature-reveal-depth) | h hidden cards in the source before a revealing move; 0 if nothing is revealed. |
@@ -190,16 +194,258 @@ Unlimited draw-one allows returning later, changing waste urgency compared with 
 
 Some buried draw-three packet cards were never exposed on top. Their identities are not automatically valid memory features. The eight-feature scorecards therefore omit all three waste-history features in every variant. The headline computer players can inspect hidden identities through successor scoring; their rates are not established human-performance rates.
 
+## Foundation returns: four additional games {#foundation-returns}
+
+Each non-Vegas rule now also has a version allowing a card to move **from a foundation back to the tableau**, often called *worrying back* or *foundation rollback*. Only the top card of a nonempty foundation may return. It must build on an exposed opposite-colour card one rank higher, or be a King placed into an empty column. Its foundation height decreases by one. A foundation cannot supply an entire run, and a returned card cannot be placed in the stock or waste. Vegas keeps its original rules.
+
+| Variant | Cards per draw | Maximum stock passes | Splitting face-up runs | Foundation → tableau |
+|:--|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | 1 | 4 | Allowed | Allowed |
+| Draw one / unlimited / foundation returns | 1 | Unlimited | Allowed | Allowed |
+| Draw three / four passes / foundation returns | 3 | 4 | Allowed | Allowed |
+| Draw three / unlimited / foundation returns | 3 | Unlimited | Allowed | Allowed |
+
+The four versions retain the same 52 cards, seven starting columns, and reveal rules as their counterparts. Four passes still means the initial pass plus three recycles. Allowing another legal move cannot reduce optimal winnability, but it can change or worsen a particular greedy player's choices. These results evaluate newly selected policies; they do not isolate a causal effect of the rule alone.
+
+### Foundation-return players on held-out deals {#foundation-return-results}
+
+Each headline row uses a **newly trained win-focused full-information player**, with one attempt on each of **2,500,000 primary deals**. The eight-feature player was separately retuned using the same feature identities. Both frozen players also face **500,000 separate replication deals**. Replication is reported separately, without pooling or selecting weights from its results.
+
+| Variant | Headline wins | Headline win rate | 95% interval | Separate check | Eight-feature win rate | 95% interval | Separate check |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | 1,424,794 | 56.9918% | 56.930 to 57.053% | 57.0564% | 48.9064% | 48.844 to 48.968% | 48.9472% |
+| Draw one / unlimited / foundation returns | 1,480,340 | 59.2136% | 59.153 to 59.275% | 59.3232% | 49.5609% | 49.499 to 49.623% | 49.6430% |
+| Draw three / four passes / foundation returns | 335,826 | 13.4330% | 13.391 to 13.475% | 13.4022% | 11.5468% | 11.507 to 11.586% | 11.5516% |
+| Draw three / unlimited / foundation returns | 488,779 | 19.5512% | 19.502 to 19.600% | 19.6158% | 15.9276% | 15.882 to 15.973% | 15.9508% |
+
+These are policy win rates, not exact solvability probabilities. Wilson intervals are pointwise sampling intervals under the seeded-shuffle Monte Carlo interpretation. The new policies have access to foundation returns throughout training and evaluation. The original five rows retain their original frozen policies and outcomes. Different rule permissions and independently selected weights both affect comparisons.
+
+Permission to return a card does not mean a player chooses to do so on every deal. The following primary-sample headline telemetry counts actual selected return moves, including unsuccessful attempts. **Mean returns** includes the zero-return attempts and can exceed one. **Ending below maximum** counts attempts whose final foundation occupancy was lower than an earlier maximum; this is why progress graphs need separately recorded peaks.
+
+| Variant | Headline: attempts using ≥1 return | Mean returns per attempt | Ending below maximum foundation count |
+|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | 91.2897% | 23.2209 | 35.9435% |
+| Draw one / unlimited / foundation returns | 48.1920% | 8.6472 | 33.5029% |
+| Draw three / four passes / foundation returns | 85.6998% | 28.9664 | 58.5846% |
+| Draw three / unlimited / foundation returns | 70.1569% | 15.9929 | 56.4496% |
+
+### Eight-feature scorecards with foundation returns {#foundation-return-scorecards}
+
+Use the same eight [feature definitions](#a-scorecard-for-each-rule), with the following separately selected weights. A legal **foundation → tableau move has B = 1**: it puts one card onto the tableau. For that move, S, R, D, W, H, C, and P are zero, so its score in this compact model is simply the row's **B coefficient**. It is not a foundation promotion, a waste play, a stock action, a reveal, or a productive tableau-to-tableau transfer. The full model can also score the destination and the resulting opportunities. In those larger models, [signed foundation progress](#feature-foundation-move) is +1 for a promotion and −1 for a return. A positive weight discourages returns rather than banning them; other feature contributions can outweigh it.
+
+| Variant | S | R | B | D | W | H | C | P |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | 11.5 | 5.5 | −1 | −1 | 2 | 1 | −3.5 | 1 |
+| Draw one / unlimited / foundation returns | 13.5 | 4 | −1 | −1 | 2 | 1.5 | −3 | 1 |
+| Draw three / four passes / foundation returns | 6.5 | 3 | −1 | −2 | 1.5 | 1 | −4 | 1 |
+| Draw three / unlimited / foundation returns | 10 | 5 | −1 | −1 | 2 | 1 | −2 | 1 |
+
+The larger models retain the same 42 feature slots. The table counts selected nonzero coefficients, rather than treating every available feature as active. Visible-only models restrict which feature identities can receive nonzero weights, and the compact model uses the fixed eight terms above. The full coefficient maps are retained in the selected-policy artifact.
+
+| Variant | Full: nonzero weights | Visible: nonzero weights | Eight-feature: nonzero weights | Portfolio policies |
+|:--|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | 37 | 26 | 8 | 6 |
+| Draw one / unlimited / foundation returns | 35 | 24 | 8 | 6 |
+| Draw three / four passes / foundation returns | 29 | 23 | 8 | 6 |
+| Draw three / unlimited / foundation returns | 36 | 23 | 8 | 6 |
+
+Ties and repeated-position avoidance are part of these computer-executed scorecards. A return followed immediately by a promotion can revisit a position, so enabling returns does not disable cycle detection. The same move cap applies. These percentages remain unmeasured as human performance.
+
+### Training, confirmation, and multiple-attempt comparisons {#foundation-return-training}
+
+The new variants repeat the original workflow: **5,000 training deals** (seed 2026121001), a coordinate sweep and **24 sparse mutation proposals per family**; then **50,000 selection deals** (seed 2026121002) evaluating up to 4 finalists plus the starting policy. Training contains 230–240 candidate evaluations per variant. Full, visible-only, and eight-feature players and the policy banks were frozen before **250,000 confirmation deals** (seed 2026121099). No confirmation, enlarged primary, or replication result chooses a weight.
+
+The following table preserves the original confirmation comparison. **Portfolio** means trying several frozen policies on the same deal and counting success if any wins; it spends multiple attempts and is not the single-attempt headline player. Visible-only policies exclude hidden identities, while the full player may peek.
+
+| Variant | Confirmation policy | Attempts per deal | Win rate | 95% interval |
+|:--|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | full | 1 | 56.9300% | 56.736 to 57.124% |
+| Draw one / four passes / foundation returns | visible | 1 | 54.1024% | 53.907 to 54.298% |
+| Draw one / four passes / foundation returns | simple_eight | 1 | 48.7832% | 48.587 to 48.979% |
+| Draw one / four passes / foundation returns | portfolio | 6 | 66.5724% | 66.387 to 66.757% |
+| Draw one / unlimited / foundation returns | full | 1 | 59.1236% | 58.931 to 59.316% |
+| Draw one / unlimited / foundation returns | visible | 1 | 54.7832% | 54.588 to 54.978% |
+| Draw one / unlimited / foundation returns | simple_eight | 1 | 49.4772% | 49.281 to 49.673% |
+| Draw one / unlimited / foundation returns | portfolio | 6 | 69.3964% | 69.215 to 69.577% |
+| Draw three / four passes / foundation returns | full | 1 | 13.4460% | 13.313 to 13.580% |
+| Draw three / four passes / foundation returns | visible | 1 | 12.1380% | 12.011 to 12.267% |
+| Draw three / four passes / foundation returns | simple_eight | 1 | 11.5924% | 11.467 to 11.718% |
+| Draw three / four passes / foundation returns | portfolio | 6 | 18.4236% | 18.272 to 18.576% |
+| Draw three / unlimited / foundation returns | full | 1 | 19.5872% | 19.432 to 19.743% |
+| Draw three / unlimited / foundation returns | visible | 1 | 17.4192% | 17.271 to 17.568% |
+| Draw three / unlimited / foundation returns | simple_eight | 1 | 15.9488% | 15.806 to 16.093% |
+| Draw three / unlimited / foundation returns | portfolio | 6 | 33.0680% | 32.884 to 33.253% |
+
+The confirmation also reapplies the pre-existing **Stage 8 weight vector** and the **starting eight-feature vector** under the new return-enabled rules. They are baseline policies in the same game, not the saved win rates from the old no-return sample.
+
+| Variant | Stage 8 baseline | 95% interval | Starting eight-feature baseline | 95% interval |
+|:--|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | 53.7988% | 53.603 to 53.994% | 48.2856% | 48.090 to 48.482% |
+| Draw one / unlimited / foundation returns | 54.5076% | 54.312 to 54.703% | 49.2388% | 49.043 to 49.435% |
+| Draw three / four passes / foundation returns | 5.8176% | 5.727 to 5.910% | 10.7380% | 10.617 to 10.860% |
+| Draw three / unlimited / foundation returns | 14.8876% | 14.749 to 15.028% | 15.9488% | 15.806 to 16.093% |
+
+Paired comparisons use the same indexed confirmation deals for each candidate and its named baseline. The net count is candidate-only wins minus baseline-only wins; the gain divides that count by the fixed confirmation sample size. Intervals use the recorded **paired normal approximation**, are marginal rather than simultaneous, and do not isolate a rule change. Portfolio gains additionally spend multiple attempts.
+
+| Variant | Paired comparison | Net wins | Gain (percentage points) | 95% paired interval (points) |
+|:--|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | full vs Stage 8 vector | +7,828 | +3.1312 | +3.0020 to +3.2604 |
+| Draw one / four passes / foundation returns | visible vs Stage 8 vector | +759 | +0.3036 | +0.1378 to +0.4694 |
+| Draw one / four passes / foundation returns | simple_eight vs Starting eight-feature | +1,244 | +0.4976 | +0.4411 to +0.5541 |
+| Draw one / four passes / foundation returns | portfolio vs Selected full | +24,106 | +9.6424 | +9.5267 to +9.7581 |
+| Draw one / unlimited / foundation returns | full vs Stage 8 vector | +11,540 | +4.6160 | +4.4765 to +4.7555 |
+| Draw one / unlimited / foundation returns | visible vs Stage 8 vector | +689 | +0.2756 | +0.1048 to +0.4464 |
+| Draw one / unlimited / foundation returns | simple_eight vs Starting eight-feature | +596 | +0.2384 | +0.1927 to +0.2841 |
+| Draw one / unlimited / foundation returns | portfolio vs Selected full | +25,682 | +10.2728 | +10.1538 to +10.3918 |
+| Draw three / four passes / foundation returns | full vs Stage 8 vector | +19,071 | +7.6284 | +7.4908 to +7.7660 |
+| Draw three / four passes / foundation returns | visible vs Stage 8 vector | +15,801 | +6.3204 | +6.1866 to +6.4542 |
+| Draw three / four passes / foundation returns | simple_eight vs Starting eight-feature | +2,136 | +0.8544 | +0.7862 to +0.9226 |
+| Draw three / four passes / foundation returns | portfolio vs Selected full | +12,444 | +4.9776 | +4.8923 to +5.0629 |
+| Draw three / unlimited / foundation returns | full vs Stage 8 vector | +11,749 | +4.6996 | +4.5362 to +4.8630 |
+| Draw three / unlimited / foundation returns | visible vs Stage 8 vector | +6,329 | +2.5316 | +2.3669 to +2.6963 |
+| Draw three / unlimited / foundation returns | simple_eight vs Starting eight-feature | +0 | +0.0000 | +0.0000 to +0.0000 |
+| Draw three / unlimited / foundation returns | portfolio vs Selected full | +33,702 | +13.4808 | +13.3469 to +13.6147 |
+
+All enlarged results use one model-only attempt and no exact-search fallback. The same **1,000-move cap** applies to headline and compact players.
+
+| Variant | Headline cutoffs | Eight-feature cutoffs | Primary deals |
+|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | 29,421 | 88,353 | 2,500,000 |
+| Draw one / unlimited / foundation returns | 91,647 | 151,663 | 2,500,000 |
+| Draw three / four passes / foundation returns | 17,924 | 46,296 | 2,500,000 |
+| Draw three / unlimited / foundation returns | 50,664 | 82,433 | 2,500,000 |
+
+### Progress with foundation returns {#foundation-return-progress}
+
+For these games, a foundation count can decrease. The foundation progress graphs therefore use each attempt's **maximum number of cards simultaneously in foundations**, recorded during play, rather than the terminal count or the number of promotion actions. A return does not erase an earlier reached threshold. The final foundation count remains the outcome used in the player summaries. The observed-card graph still counts distinct identities actually exposed, with perfect memory; returning a known card does not add another observation.
+
+At threshold x the denominator is all attempts that ever reached x, and the numerator is eventual winners among those attempts. Each attempt counts once. These are empirical fixed-policy continuation rates, not optimal position values or a causal effect of placing another card in a foundation. The displayed crossings use integer counts without fitting or interpolation. **Already** means that the measured win fraction is already at least the target at the starting threshold: zero foundation cards or seven observed cards. **Not reached** means no measured threshold attained the target. Neither statement is a guarantee for an individual deal. Graph shading shows pointwise 95% Wilson intervals; the thresholds overlap within attempts.
+
+| Variant | Win rate at deal | Maximum foundation cards for ≥50% | Observed cards for ≥50% |
+|:--|:--|:--|:--|
+| Draw one / four passes / foundation returns | 56.99% | Already (0) | Already (7) |
+| Draw one / unlimited / foundation returns | 59.21% | Already (0) | Already (7) |
+| Draw three / four passes / foundation returns | 13.43% | 12 | 45 |
+| Draw three / unlimited / foundation returns | 19.55% | 11 | 43 |
+
+#### Draw one / four passes / foundation returns
+
+![Draw one / four passes / foundation returns: measured eventual wins by maximum foundation count and distinct observed identities.](https://raw.githubusercontent.com/PeterEFrancis/solitaire-research/main/original/brute_force/results/draw1_limited_rollback-progress.png)
+
+| Target | Maximum foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | Already (0) | 56.99% | Already (7) | 56.99% |
+| 75% | 11 | 76.15% | 44 | 76.46% |
+| 90% | 18 | 91.32% | 48 | 91.52% |
+| 95% | 22 | 95.63% | 49 | 95.83% |
+| 99% | 30 | 99.18% | 50 | 99.18% |
+
+Of **1,426,447 attempts** that observed all 52 identities, **1,424,794 eventually won (99.88%)**. [Download graph SVG](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/draw1_limited_rollback-progress.svg).
+
+#### Draw one / unlimited / foundation returns
+
+![Draw one / unlimited / foundation returns: measured eventual wins by maximum foundation count and distinct observed identities.](https://raw.githubusercontent.com/PeterEFrancis/solitaire-research/main/original/brute_force/results/draw1_unlimited_rollback-progress.png)
+
+| Target | Maximum foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | Already (0) | 59.21% | Already (7) | 59.21% |
+| 75% | 11 | 77.09% | 43 | 75.46% |
+| 90% | 17 | 90.03% | 48 | 92.70% |
+| 95% | 22 | 95.66% | 49 | 96.71% |
+| 99% | 30 | 99.17% | 50 | 99.68% |
+
+Of **1,480,397 attempts** that observed all 52 identities, **1,480,340 eventually won (>99.99%)**. [Download graph SVG](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/draw1_unlimited_rollback-progress.svg).
+
+#### Draw three / four passes / foundation returns
+
+![Draw three / four passes / foundation returns: measured eventual wins by maximum foundation count and distinct observed identities.](https://raw.githubusercontent.com/PeterEFrancis/solitaire-research/main/original/brute_force/results/draw3_limited_rollback-progress.png)
+
+| Target | Maximum foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | 12 | 51.70% | 45 | 53.02% |
+| 75% | 18 | 78.26% | 49 | 81.65% |
+| 90% | 23 | 90.74% | 51 | 94.84% |
+| 95% | 27 | 95.79% | 52 | 98.78% |
+| 99% | 34 | 99.27% | Not reached | — |
+
+Of **339,985 attempts** that observed all 52 identities, **335,826 eventually won (98.78%)**. [Download graph SVG](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/draw3_limited_rollback-progress.svg).
+
+#### Draw three / unlimited / foundation returns
+
+![Draw three / unlimited / foundation returns: measured eventual wins by maximum foundation count and distinct observed identities.](https://raw.githubusercontent.com/PeterEFrancis/solitaire-research/main/original/brute_force/results/draw3_unlimited_rollback-progress.png)
+
+| Target | Maximum foundation cards | Win rate there | Observed cards | Win rate there |
+|:--|:--|:--|:--|:--|
+| 50% | 11 | 53.37% | 43 | 51.29% |
+| 75% | 17 | 78.00% | 48 | 78.61% |
+| 90% | 22 | 90.13% | 50 | 91.60% |
+| 95% | 26 | 95.30% | 51 | 95.56% |
+| 99% | 33 | 99.05% | Not reached | — |
+
+Of **495,835 attempts** that observed all 52 identities, **488,779 eventually won (98.58%)**. [Download graph SVG](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/draw3_unlimited_rollback-progress.svg).
+
+### Separate checks of the progress milestones {#foundation-return-milestone-check}
+
+The 50% crossing agrees in **8 of 8 comparisons** between primary and replication. Across all five targets and both measures, **39 of 40 crossings agree**, including targets not reached in either sample. Pointwise Wilson bands describe conditional proportions, not uncertainty in the location of an estimated whole-card crossing.
+
+| Variant | Measure | Target | Primary threshold | Replication threshold |
+|:--|:--|:--|:--|:--|
+| Draw three / four passes / foundation returns | Maximum foundation cards | 99% | 34 | 33 |
+
+### Stock passes with foundation returns {#foundation-return-cycles}
+
+The unlimited-return variants also record every actual stock pass begun. The initial pass is 1, and each selected recycle adds one. Returning a foundation card is not a stock recycle. At pass k the cohort contains only attempts that reached at least that pass, including both eventual wins and eventual failures. These percentages can rise or fall as earlier outcomes leave the group; they do not measure the benefit of one more pass.
+
+![Unlimited games with foundation returns: eventual wins and counts of attempts reaching each stock pass.](https://raw.githubusercontent.com/PeterEFrancis/solitaire-research/main/original/brute_force/results/rollback-unlimited-cycle-progress.png)
+
+| Pass reached | Draw one: attempts | Draw one: win rate | Draw three: attempts | Draw three: win rate |
+|:--|:--|:--|:--|:--|
+| 1 | 2,500,000 | 59.21% | 2,500,000 | 19.55% |
+| 2 | 2,489,997 | 59.06% | 2,466,918 | 19.79% |
+| 3 | 2,122,567 | 52.60% | 2,361,484 | 20.07% |
+| 4 | 1,552,552 | 37.39% | 2,183,240 | 19.44% |
+| 5 | 1,270,846 | 26.96% | 1,968,878 | 17.91% |
+| 10 | 817,375 | 11.59% | 1,150,490 | 10.64% |
+| 20 | 509,445 | 4.82% | 588,330 | 5.84% |
+| 215 | 3 | 0.00% | 0 | — |
+
+[Download graph SVG](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-unlimited-cycle-progress.svg). Every observed pass is retained, with pointwise Wilson intervals and qualifying counts. The same fixed policy, repeated-position rule, and move budget apply throughout.
+
+### Foundation-return evidence and reproduction {#foundation-return-reproduction}
+
+The new [protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-study.protocol.json), [training and selection](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-study.training.json), [frozen policies](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-study.selected-policies.json), and [confirmation](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-study.confirmation.json) are kept separately from the original five-game study. The [enlarged results](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-large-sample-study.json), [enlarged protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-large-sample.protocol.json), and [milestones](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-large-sample-milestones.json) retain both samples, all threshold denominators, policies, and source/outcome hashes. [Descriptive logistic fits](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-progress-logistic.json) are archived separately; they are not used to select policies or locate the public milestones.
+
+The [training runner](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/rollback_study.py) repeats the coordinate, validation, and confirmation workflow. The [enlarged collector](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/rollback_large_sample_study.py) resumes validated indexed checkpoints with its recorded executable; rebuilding on another platform is not an exact native replay. The [executed-build manifest](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/rollback-executed-build/manifest.json) retains the exact macOS executable, generated source, and build sidecar, with hashes and pinned-checkpoint recovery instructions. Use a fresh output prefix or results directory for a new experiment, preserving the published records.
+
+From `original/`, verify the confirmation and enlarged evidence, then play a selected return-enabled variant:
+
+```bash
+python3 -m brute_force.verify_variant_study --prefix brute_force/results/rollback-study
+python3 -m brute_force.rollback_large_sample_study --check
+python3 -m brute_force.rollback_large_sample_milestones --check
+python3 -m solitaire.play_variant draw3_unlimited_rollback --policy full --seed 7
+```
+
+From the repository root, regenerate the new empirical progress and pass-count figures without changing the original images:
+
+```bash
+python3 scripts/plot_progress.py --report original/brute_force/results/rollback-large-sample-study.json
+python3 scripts/plot_cycles.py --report original/brute_force/results/rollback-large-sample-study.json
+python3 scripts/fit_progress.py --report original/brute_force/results/rollback-large-sample-study.json --check
+```
+
+Empirical plot checks and the frozen-fit arithmetic check use the standard library. Regenerating figures requires Matplotlib; refitting descriptive logistic curves additionally requires SciPy. Neither fit family changes the frozen policy or the directly measured progress milestones. Python playback uses a different shuffle from the indexed C++ benchmark, so a shared seed alone does not identify the same deal.
+
 ## Published winnability results {#published-results}
 
 **A deal's winnability and a player's win rate answer different questions.** A deal is winnable if some legal sequence completes it. A particular player can fail to find that sequence. Published solver studies examine *thoughtful Klondike*: all card identities are known, while movement and reveal rules still apply. The estimates below use unlimited recycles and allow partial tableau transfers. [Blake and Gent, §2](https://arxiv.org/html/1906.12314v6#S2) and [§4.3](https://arxiv.org/html/1906.12314v6#S4.SS3)
 
 | Variant | Foundation → tableau moves | Estimated winnable deals | Published source |
 |:--|:--|:--|:--|
-| Draw one / unlimited | Allowed | 90.454% ± 0.090 percentage points | [Dang et al., §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol340-cp2025/html/LIPIcs.CP.2025.9/LIPIcs.CP.2025.9.html#S5) |
-| Draw three / unlimited | Allowed | 81.942% ± 0.080 percentage points | [Dang et al., §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol340-cp2025/html/LIPIcs.CP.2025.9/LIPIcs.CP.2025.9.html#S5) |
-| Draw one / unlimited | Forbidden, as in our game | 90.204% ± 0.093 percentage points | [Blake and Gent, Table 3](https://arxiv.org/html/1906.12314v6#S4.T3) |
-| Draw three / unlimited | Forbidden, as in our game | 81.536% ± 0.055 percentage points | [Dang et al., §6.3](https://drops.dagstuhl.de/storage/00lipics/lipics-vol340-cp2025/html/LIPIcs.CP.2025.9/LIPIcs.CP.2025.9.html#S6.SS3) |
+| Draw one / unlimited | Allowed, as in our return-enabled version | 90.454% ± 0.090 percentage points | [Dang et al., §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol340-cp2025/html/LIPIcs.CP.2025.9/LIPIcs.CP.2025.9.html#S5) |
+| Draw three / unlimited | Allowed, as in our return-enabled version | 81.942% ± 0.080 percentage points | [Dang et al., §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol340-cp2025/html/LIPIcs.CP.2025.9/LIPIcs.CP.2025.9.html#S5) |
+| Draw one / unlimited | Forbidden, as in our original version | 90.204% ± 0.093 percentage points | [Blake and Gent, Table 3](https://arxiv.org/html/1906.12314v6#S4.T3) |
+| Draw three / unlimited | Forbidden, as in our original version | 81.536% ± 0.055 percentage points | [Dang et al., §6.3](https://drops.dagstuhl.de/storage/00lipics/lipics-vol340-cp2025/html/LIPIcs.CP.2025.9/LIPIcs.CP.2025.9.html#S6.SS3) |
 
 These are **95% confidence intervals from sampled deals**, not exact fractions over every shuffle. Unresolved searches are accounted for conservatively. Blake and Gent's often-quoted estimates with foundation returns are 90.480% ± 0.116 points and 81.945% ± 0.084 points. Dang and colleagues refined these by resolving additional deals; their no-return draw-three estimate uses two million fully classified deals. [Blake and Gent, §8.1](https://arxiv.org/html/1906.12314v6#S8.SS1); [Dang et al., §§5 and 6.3](https://drops.dagstuhl.de/storage/00lipics/lipics-vol340-cp2025/html/LIPIcs.CP.2025.9/LIPIcs.CP.2025.9.html#S6.SS3)
 
@@ -209,7 +455,7 @@ A verified legal winning sequence certifies a win. A complete, correct search or
 
 ### What this means for our results {#what-this-means-for-our-results}
 
-Our selected unlimited players win about **55.97% in draw one** and **16.51% in draw three** on the primary sample. They can inspect hidden cards, so lack of hidden-card access does not explain their gap from the published thoughtful estimates. They follow one greedy trajectory, with cycle avoidance and a 1,000-move cap; the published solvers search for solutions. The no-return rows are the closer rule comparisons. Those published solvers have not classified our greedy-policy test deals, and failed policy attempts remain unclassified. The separate [fresh-deck experiment](#riffle-solvability) classifies its own sampled cohort with audited solvers. The unlimited estimates do not describe our four-pass or Vegas games.
+Our original no-return unlimited players win about **55.97% in draw one** and **16.51% in draw three** on the primary sample. They can inspect hidden cards, so lack of hidden-card access does not explain their gap from the published thoughtful estimates. They follow one greedy trajectory, with cycle avoidance and a 1,000-move cap; the published solvers search for solutions. The no-return rows match our original unlimited rules, and the return-allowed rows match the new unlimited versions. Those published solvers have not classified our greedy-policy test deals, and failed policy attempts remain unclassified. The separate [fresh-deck experiment](#riffle-solvability) classifies its own sampled cohort with audited solvers. The unlimited estimates do not describe our four-pass or Vegas games.
 
 **The optimal success rate with genuinely hidden information remains open.** A winning line may require an irreversible choice before the relevant card is observed. Thoughtful winnability gives an upper bound on what a player could achieve under matching rules; it does not supply an optimal observable strategy. [Blake and Gent, §10](https://arxiv.org/html/1906.12314v6#S10)
 
@@ -274,7 +520,7 @@ Published win rates provide useful context for this player. A fair comparison al
 
 **The remembered “about 8%” has an older source too.** Aldous and Diaconis report that Amy Rabb's computer won about 8% under draw-three rules with unlimited cycles and only the top card exposed. That account does not establish that the program chose uniformly among legal moves. We therefore do not label this figure a verified random-play baseline. See [their 1999 paper, §6.1, printed p429](https://www.stat.berkeley.edu/~aldous/Papers/me86.pdf).
 
-**We have not performed a matched replication of these historical benchmarks.** Both historical algorithm studies allowed returning foundation cards to the tableau; our rules forbid it. Stock information, tableau-transfer rules, action representation, tie-breaking, completion search and stopping conditions also differ. Our greedy-policy attempts use repeated-position avoidance and a 1,000-move cap. Listing these differences does not establish which ones caused a performance gap.
+**We have not performed a matched replication of these historical benchmarks.** Both historical algorithm studies allowed returning foundation cards to the tableau. Our original five variants forbid it, while the four new foundation-return versions allow it. Stock information, tableau-transfer rules, action representation, tie-breaking, completion search and stopping conditions can still differ. Our greedy-policy attempts use repeated-position avoidance and a 1,000-move cap. Listing these differences does not establish which ones caused a performance gap.
 
 A four-pass result cannot establish that a player is worse than random by comparison with an unlimited-redeal benchmark. Conversely, a larger percentage does not by itself establish superiority over earlier work. A matched comparison would run the published strategies and this player on common deals with explicitly aligned rules, information and computational limits.
 
@@ -315,9 +561,9 @@ python3 -m brute_force.large_sample_study --check
 
 To regenerate the chart with the [plotting script](https://github.com/PeterEFrancis/solitaire-research/blob/main/scripts/plot_vegas_earnings.py), run `python3 scripts/plot_vegas_earnings.py --report original/brute_force/results/large-sample-study.json --split primary` from the repository root with the optional Matplotlib dependency installed.
 
-## Progress and winning chances {#progress-and-winning}
+## Original five games: progress and winning chances {#progress-and-winning}
 
-This section covers **all five variants**, using the same selected single-attempt players as the main results: the win-focused player for draw one and draw three, and the payout-focused player for Vegas. The primary statistics use **2,500,000 held-out deals per variant**, with a separate 500,000-deal replication. Foundation counts, card observations, and stock cycles are recorded on the same attempts.
+This section covers the **original five variants**, using the same selected single-attempt players as the main results: the win-focused player for draw one and draw three, and the payout-focused player for Vegas. The primary statistics use **2,500,000 held-out deals per variant**, with a separate 500,000-deal replication. Foundation counts, card observations, and stock cycles are recorded on the same attempts.
 
 At a threshold x, each graph asks: **among attempts that reached at least x cards, what fraction eventually won?** Each deal counts once per threshold, regardless of how long it stayed there. These are fixed-policy continuation rates; they do not determine whether a different continuation could win.
 
@@ -325,7 +571,7 @@ At a threshold x, each graph asks: **among attempts that reached at least x card
 
 The left graph counts foundation cards. The right counts **distinct cards actually observed**: the initial seven face-up tableau cards, later tableau reveals, and each exposed waste top. Previously seen cards remain counted through burial and recycling, and cards in foundations remain counted. In draw three, the other cards in a newly drawn packet are not counted until individually exposed. This assumes perfect memory and excludes deductions about unseen identities and the model's ability to peek. It measures what has been exposed during the attempt, even though the computer policy itself has access to hidden identities.
 
-All these games forbid foundation returns, so foundation counts never decrease. Cumulative observed counts never decrease either. The maximum reached can therefore be read from the final count. At 52 foundation cards the game is already won; observing all 52 cards is a different milestone.
+These original five games forbid foundation returns, so foundation counts never decrease. Cumulative observed counts never decrease either. The maximum reached can therefore be read from the final count. At 52 foundation cards the game is already won; observing all 52 cards is a different milestone.
 
 ### How many cards for a 50% win rate? {#progress-milestones}
 
@@ -458,17 +704,17 @@ The [study data](https://github.com/PeterEFrancis/solitaire-research/blob/main/o
 
 From `original/`, verify with `python3 -m brute_force.large_sample_study --check` and `python3 -m brute_force.large_sample_milestones --check`. From the repository root, regenerate empirical figures with `python3 scripts/plot_progress.py --report original/brute_force/results/large-sample-study.json` (Matplotlib).
 
-## Training, evaluation, and computation limits {#search-confirmation-and-computation-limits}
+## Original five games: training, evaluation, and computation limits {#search-confirmation-and-computation-limits}
 
-Training used 5,000 common deals (seed 2026092601), rule-sensitive starting points, a coordinate sweep, and 24 sparse mutation proposals per family. The training record contains 231–340 distinct candidate evaluations per variant across its families. Up to 4 leading candidates plus the family's starting policy were evaluated on 50,000 different deals (seed 2026092602). Validation selected the single policies. Complete wins were primary, except for the Vegas foundation objective.
+For the original five games, training used 5,000 common deals (seed 2026092601), rule-sensitive starting points, a coordinate sweep, and 24 sparse mutation proposals per family. The training record contains 231–340 distinct candidate evaluations per variant across its families. Up to 4 leading candidates plus the family's starting policy were evaluated on 50,000 different deals (seed 2026092602). Validation selected the single policies. Complete wins were primary, except for the Vegas foundation objective.
 
 This search was not exhaustive. Unlimited-pass models have consumed-pass-pressure coefficients fixed to zero.
 
-Evaluation uses 2,500,000 primary deals and 500,000 separate replication deals per variant. Both the headline player and eight-feature scorecard use the same indexed deals within each sample. Weights and features are fixed before evaluation; neither sample is used for selection, and both are separate from training and validation. The [evaluation protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) records the seeds, indexed deal ranges, source hashes, policies, and move limit.
+Evaluation of these original five games uses 2,500,000 primary deals and 500,000 separate replication deals per variant. Both the headline player and eight-feature scorecard use the same indexed deals within each sample. Weights and features are fixed before evaluation; neither sample is used for selection, and both are separate from training and validation. The [evaluation protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) records the seeds, indexed deal ranges, source hashes, policies, and move limit.
 
 ### Runs stopped by the move limit {#runs-stopped-by-the-move-limit}
 
-**No primary-sample run was stopped by the 1,000-move limit.** The table counts runs that reached this limit without winning. A zero means no run was cut short by the move budget; it is not a win count, loss count, or count of unsolvable deals. A run can also stop when no eligible continuation remains after move pruning and repeated-position avoidance. That is a failure of this policy's trajectory, not a proof that the deal cannot be won. Increasing the move limit alone cannot extend a trajectory that has already stopped this way.
+**No primary-sample run in the original five games was stopped by the 1,000-move limit.** The table counts runs that reached this limit without winning. A zero means no run was cut short by the move budget; it is not a win count, loss count, or count of unsolvable deals. A run can also stop when no eligible continuation remains after move pruning and repeated-position avoidance. That is a failure of this policy's trajectory, not a proof that the deal cannot be won. Increasing the move limit alone cannot extend a trajectory that has already stopped this way.
 
 The table follows the headline players, including the payout-focused Vegas player. The separate eight-feature column reports the scorecards on the same primary deals.
 
@@ -500,15 +746,15 @@ The numbers below are the features' positions in the saved parameter list, numbe
 
 #### 1. Foundation support test {#feature-safe-foundation}
 
-**Visible · binary.** `safe_foundation` is 1 for a foundation move if the card is an ace, or if both opposite-color foundations have reached at least one rank below it.
+**Visible · binary.** `safe_foundation` applies only to promotions from the waste or tableau to a foundation. It is 1 if the card is an ace, or if both opposite-color foundations have reached at least one rank below it. It is 0 for foundation returns and other moves.
 
 *Example:* Moving the 5 of clubs to its foundation gives 1 when both red foundations have reached at least 4. This is a tableau-support test, not a theorem that immediately playing the card is always best. Removing a waste card can also change draw-three packet timing; the benchmarks do not force this move.
 
-#### 6. Any foundation move {#feature-foundation-move}
+#### 6. Signed foundation progress {#feature-foundation-move}
 
-**Visible · binary.** `foundation_move` is 1 for any legal move from the waste or tableau to a foundation, whether or not it passes the support test.
+**Visible · signed numeric.** `foundation_move` is +1 for a legal move from the waste or tableau to a foundation, whether or not it passes the support test. It is −1 for an allowed foundation-to-tableau return and 0 for other moves. In the original five games, returns are forbidden, so this remains a 0/1 indicator.
 
-*Example:* Playing an exposed 3 onto its suit's 2 gives 1. A move between tableau columns gives 0.
+*Example:* Playing an exposed 3 onto its suit's 2 gives +1. Returning that 3 to an opposite-colour 4 gives −1. A move between tableau columns gives 0. This term is available to the full and visible-only models; the eight-feature scorecard does not use it.
 
 #### 13. Covering a foundation-ready card {#feature-blocks-foundation}
 
@@ -530,13 +776,13 @@ The numbers below are the features' positions in the saved parameter list, numbe
 
 #### 41. Lag of the receiving foundation {#feature-foundation-lag}
 
-**Visible · numeric.** `foundation_lag` applies to foundation moves. It is the highest foundation height minus the current height of the receiving foundation, measured before the move.
+**Visible · numeric.** `foundation_lag` applies only to promotions from the waste or tableau to a foundation. It is the highest foundation height minus the current height of the receiving foundation, measured before the move. It is 0 for foundation returns and other moves.
 
 *Example:* If the highest foundation is at 9 and clubs are at 3, playing the 4 of clubs gives 9 − 3 = 6.
 
 #### 42. Gap in foundation support {#feature-unsafe-foundation-distance}
 
-**Visible · numeric.** `unsafe_foundation_distance` applies to foundation moves. For a card of rank r, it is r − 1 minus the lower of the two opposite-color foundation heights, with negative values replaced by 0. It grades the shortfall in feature 1's support test.
+**Visible · numeric.** `unsafe_foundation_distance` applies only to promotions from the waste or tableau to a foundation. For a card of rank r, it is r − 1 minus the lower of the two opposite-color foundation heights, with negative values replaced by 0. It grades the shortfall in feature 1's support test. It is 0 for foundation returns and other moves.
 
 *Example:* Promoting a black 5 when the lower red foundation is at 2 gives 4 − 2 = 2. If both red foundations have reached 4, the value is 0.
 
@@ -550,9 +796,9 @@ The numbers below are the features' positions in the saved parameter list, numbe
 
 #### 4. Cards placed onto the tableau {#feature-tableau-build}
 
-**Visible · numeric.** `tableau_build` is the number of cards placed onto a tableau column, from either another column or the waste.
+**Visible · numeric.** `tableau_build` is the number of cards placed onto a tableau column, from another column, the waste, or an allowed foundation return.
 
-*Example:* A three-card transfer gives 3; a waste-to-tableau move gives 1. A foundation move gives 0.
+*Example:* A three-card transfer gives 3; a waste-to-tableau move or a foundation return gives 1. A promotion into a foundation gives 0.
 
 #### 7. Depth of a revealing move {#feature-reveal-depth}
 
@@ -766,7 +1012,7 @@ These three features apply when playing the current waste top to either the tabl
 
 ## Evidence and reproduction {#evidence-and-reproduction}
 
-The [study results](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) and [evaluation protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) document both samples, including all ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` to reconstruct and verify the statistics from retained outcomes.
+The [study results](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample-study.json) and [evaluation protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/large-sample.protocol.json) document both samples, including the original ten frozen players. From `original/`, use `python3 -m brute_force.large_sample_study --check` to reconstruct and verify the statistics from retained outcomes.
 
 The [training protocol](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.protocol.json), [training and validation record](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.training.json), and [selected weights](https://github.com/PeterEFrancis/solitaire-research/blob/main/original/brute_force/results/variant-study.selected-policies.json) document how the players are chosen. Indexed outcomes, source hashes, and executable hashes document provenance. Different C++ standard-library shuffles can produce different deals; exact replay requires matching the build.
 

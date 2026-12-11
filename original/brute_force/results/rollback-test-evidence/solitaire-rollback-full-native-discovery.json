@@ -1,0 +1,18 @@
+{
+  "elapsed_seconds": 261.17835608124733,
+  "flags": {
+    "CYCLE_NATIVE_TESTS": "1",
+    "CYCLE_NATIVE_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "HOLE_RULE_NATIVE_TESTS": "1",
+    "LARGE_NATIVE_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "NATIVE_SOLVER_REFERENCE_BINARY": "/private/tmp/solitaire-python-check-legacy-reference",
+    "NATIVE_SOLVER_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "NATIVE_SOLVER_TEST_CXXFLAGS": "-std=c++17 -O3 -DNDEBUG -pthread -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "OBSERVED_NATIVE_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "PROGRESS_NATIVE_TESTS": "1",
+    "ROLLBACK_COLLECTION_TEST_BINARY": "/private/tmp/solitaire-rollback-native",
+    "ROLLBACK_NATIVE_TESTS": "1"
+  },
+  "log": "/private/tmp/solitaire-rollback-full-native-discovery.log",
+  "returncode": 1
+}

@@ -1,0 +1,50 @@
+{
+  "binary": {
+    "path": "/private/tmp/solitaire-rollback-native",
+    "sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b"
+  },
+  "compile_command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "/private/tmp/solitaire-rollback-native.cpp",
+    "-o",
+    "/private/tmp/solitaire-rollback-native"
+  ],
+  "compiler": {
+    "command": [
+      "/usr/bin/clang++"
+    ],
+    "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+    "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+  },
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+  ],
+  "generated_source": {
+    "path": "/private/tmp/solitaire-rollback-native.cpp",
+    "sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152"
+  },
+  "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+  "schema_version": 1,
+  "source_hashes": {
+    "builder": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4",
+    "cycle_builder": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322",
+    "generated_source": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152",
+    "native_source": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e",
+    "observation_builder": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "capture_platform": {
+    "machine": "x86_64",
+    "macos_version": "15.4",
+    "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+    "release": "24.4.0",
+    "system": "Darwin"
+  },
+  "capture_stage": "After all 48 confirmation policy rows were verified and enlarged 24,000,000-attempt collection had started; exact executed files copied without rebuild or live-path changes.",
+  "captured_at_utc": "2026-12-10T18:25:52.029905+00:00",
+  "enlarged_protocol": {
+    "binary_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+    "file": "../rollback-large-sample.protocol.json",
+    "sha256": "bcc77dbf1dbc3bd729fff68a36762cba2286f9e6b1f92f9b9773500c0639eb5c"
+  },
+  "files": {
+    "solitaire-rollback-native": {
+      "archive_file": "solitaire-rollback-native",
+      "bytes": 142792,
+      "mode_octal": "0o755",
+      "original_path": "/private/tmp/solitaire-rollback-native",
+      "sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b"
+    },
+    "solitaire-rollback-native.build.json": {
+      "archive_file": "solitaire-rollback-native.build.json",
+      "bytes": 1852,
+      "mode_octal": "0o644",
+      "original_path": "/private/tmp/solitaire-rollback-native.build.json",
+      "sha256": "67d3b1b1ba9174033201403ac59d173cef5b5d97c226a4eaa5eda1617ddb721c"
+    },
+    "solitaire-rollback-native.cpp": {
+      "archive_file": "solitaire-rollback-native.cpp",
+      "bytes": 98362,
+      "mode_octal": "0o644",
+      "original_path": "/private/tmp/solitaire-rollback-native.cpp",
+      "sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152"
+    }
+  },
+  "frozen_numeric_manifest": {
+    "file": "../rollback-source-snapshot/manifest.json",
+    "sha256": "ded0811a9743ed456cd3b3f30a22319538bfecfc2b542c3101497e7337a7effa"
+  },
+  "purpose": "Retain the exact executable and unchanged sidecars pinned by the frozen study, so interrupted chunks can be resumed if /private/tmp is cleaned. This is an additional archive; all existing frozen manifests and protocols remain unchanged.",
+  "recorded_build_platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+  "recorded_compile_command": [
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "/private/tmp/solitaire-rollback-native.cpp",
+    "-o",
+    "/private/tmp/solitaire-rollback-native"
+  ],
+  "recorded_compile_flags": [
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+  ],
+  "recorded_compiler": {
+    "command": [
+      "/usr/bin/clang++"
+    ],
+    "executable_sha256": "8d65ca44d4ea6634d8f81cc4d42a7fa90a56a222ca4dd221ef81cca72a715013",
+    "version": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin"
+  },
+  "recovery": {
+    "do_not_rebuild": "A freshly compiled binary can have a different hash even with the same source; it cannot silently replace the pinned executable for these checkpoints.",
+    "integrity": "Verify all archived hashes, copy exact bytes and executable mode, then verify restored hashes before resuming.",
+    "manifest_path_note": "The unchanged build sidecar records /private/tmp paths, and the frozen enlarged protocol embeds that exact sidecar. Restore these three files to their original paths before using the original pinned command. Supplying the archived binary directly does not restore the recorded generated-source path.",
+    "precondition": "Preserve the current workflow journal and logs; ensure no existing workflow, collector or native collection child is active; use a separate single-writer locked recovery script.",
+    "restore_exact_paths": {
+      "solitaire-rollback-native": "/private/tmp/solitaire-rollback-native",
+      "solitaire-rollback-native.build.json": "/private/tmp/solitaire-rollback-native.build.json",
+      "solitaire-rollback-native.cpp": "/private/tmp/solitaire-rollback-native.cpp"
+    }
+  },
+  "schema_version": 1,
+  "source_linkage": {
+    "builder": {
+      "frozen_snapshot_file": "../rollback-source-snapshot/large_sample_native.py",
+      "sha256": "e1208c76dfcb464b2d60dce229836795e009cc9f6eaf7817f812cc3fef62b3a4"
+    },
+    "cycle_builder": {
+      "frozen_snapshot_file": "../rollback-source-snapshot/cycle_native.py",
+      "sha256": "bd86b8f322eda576dae205017a64e5f43f051d2265b6896c51ef8375a693a322"
+    },
+    "generated_source": {
+      "archive_file": "solitaire-rollback-native.cpp",
+      "sha256": "239d23eab80e17c251b74723186dce04522511fc2b1612e78da2b641c5878152"
+    },
+    "native_source": {
+      "frozen_snapshot_file": "../rollback-source-snapshot/native_solver.cpp",
+      "sha256": "cbbdfe288523f837ff94d09888d2e076b6537dc073e30bed31ec3a914f53ea1e"
+    },
+    "observation_builder": {
+      "frozen_snapshot_file": "../rollback-source-snapshot/progress_native.py",
+      "sha256": "a07ec07eb10c4d5d6a91bff272353184a04425e243e5a6219a2edf94a107d5c0"
+    }
+  },
+  "training_protocol": {
+    "binary_sha256": "a21063d91ac7a4c00cc192a9216eec8fdc2ff882ec05244282083839f9a9c96b",
+    "file": "../rollback-study.protocol.json",
+    "sha256": "1a8c6735fd33aef45948d013cab30d3bdf42f9a5cb2793fb5bfc23dd74fc7025"
+  },
+  "validation_at_capture": {
+    "binary_matches_both_frozen_protocols": true,
+    "copied_bytes_match_live": true,
+    "generated_source_matches_build_sidecar": true,
+    "native_and_builder_sources_match_frozen_snapshot": true,
+    "unchanged_build_sidecar_matches_enlarged_protocol": true
+  }
+}
