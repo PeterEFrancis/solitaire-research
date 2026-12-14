@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-14T01:26:00.021764+00:00",
+  "status": "ubuntu_ci_confirmed",
+  "purpose": "Separate final Linux confirmation of the guarded reference-test isolation fix; preserve the earlier pending record as historical evidence.",
+  "github_run": {
+    "repository": "PeterEFrancis/solitaire-research",
+    "workflow": "Research checks",
+    "run_id": 49190928507,
+    "commit": "b0b9d8d9ece54d7d3a3f96b910fa17138f25f9e0",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/PeterEFrancis/solitaire-research/actions/runs/49190928507"
+  },
+  "github_job": {
+    "job_id": 151325634951,
+    "name": "checks",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/PeterEFrancis/solitaire-research/actions/runs/49190928507/job/151325634951",
+    "runner": "ubuntu-latest",
+    "successful_steps_confirmed": [
+      "Test Klondike engine and experiments",
+      "Test one-color research",
+      "Test foundation-return reporting guards",
+      "Verify saved research results",
+      "Verify both enlarged studies, milestones, and guide"
+    ]
+  },
+  "test_source": {
+    "file": "original/brute_force/test_foundation_reference.py",
+    "sha256": "5c905b08f3704a50f1fb09770cfebd79a7771665002f522bb6fdf8d28b597008"
+  },
+  "commit_test_blob_matches_recorded_and_current_source": true,
+  "prior_pending_record": {
+    "file": "original/brute_force/results/foundation-reference-ci-isolation-20261213.json",
+    "sha256": "65a6af5f7a3bd5a8c14958ff0ff6f2dfd53710bade2aea3dc7f58eb1bf1659c0",
+    "preserved_unchanged": true
+  },
+  "unchanged_scientific_source_sha256": {
+    "original/brute_force/foundation_reference.py": "160177fc3218575e35b13c40ba71c60b56f70e473062edf4a62db94813f73679",
+    "original/brute_force/foundation_counting.py": "58f4852219c96bc2af6c88c297921ff011bb62b21a3e40fe67af54aa853885d6"
+  },
+  "counter_algorithms_and_default_resource_limits_unchanged": true,
+  "scope": "Archival confirmation only. No audit or test rerun, code change, scientific input change, or historical record rewrite.",
+  "confirmation_basis": "The GitHub workflow-job API was read after completion and independently reported success for the checks job and all listed steps. The committed test blob was hashed locally and matched the earlier fix record.",
+  "ordinary_git_index_absent_and_preserved": true
+}

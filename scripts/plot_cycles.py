@@ -12,7 +12,7 @@ import json
 import math
 from pathlib import Path
 
-from plot_progress import BLUE, GREEN, GRID, INK, MUTED, PAPER, plot_style, save_figure
+from plot_progress import BLUE, GREEN, GRID, INK, MUTED, PAPER, empirical_variant_label, plot_style, save_figure
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,9 +147,9 @@ def plot(report_path, output_directory, split="primary"):
     plot_style()
     plt.rcParams["svg.hashsalt"] = "solitaire-unlimited-cycle-progress"
     fig = plt.figure(figsize=(13.2, 9.4), facecolor=PAPER)
-    title = ("Unlimited recycling with foundation returns: later passes and winning" if rollback
-             else "Unlimited recycling: later stock passes and winning")
-    fig.text(.075, .951, title, fontsize=21 if not rollback else 18, weight="bold")
+    status = "on" if rollback else "off"
+    title = f"Unlimited recycling / returns {status}: later passes and winning"
+    fig.text(.075, .951, title, fontsize=21, weight="bold")
     fig.text(.075, .909, "Eventual wins among attempts that began at least the stock pass shown", color=MUTED, fontsize=11)
     fig.text(.075, .876, "The initial pass is 1; each actual recycle begins the next pass.", color=MUTED, fontsize=10)
     for column, profile, color in ((0, profiles[0], GREEN), (1, profiles[1], BLUE)):
@@ -170,7 +170,7 @@ def plot(report_path, output_directory, split="primary"):
         rate_ax.set_ylim(-.025, 1.04)
         rate_ax.set_yticks([0, .25, .5, .75, 1])
         rate_ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-        rate_ax.set_title(variant["label"], loc="left", pad=25, fontsize=14, weight="bold")
+        rate_ax.set_title(empirical_variant_label(profile, variant), loc="left", pad=25, fontsize=14, weight="bold")
         rate_ax.text(0, 1.045, f"{variant['sample_size']:,} attempts · initial win rate {variant['wins']/variant['sample_size']:.2%}",
                      transform=rate_ax.transAxes, color=MUTED, fontsize=9.5)
         rate_ax.tick_params(labelbottom=False)
@@ -193,7 +193,7 @@ def plot(report_path, output_directory, split="primary"):
     fig.text(.075, .146, "Dots are empirical proportions; bars are pointwise 95% Wilson intervals. Every observed pass is shown.", color=MUTED, fontsize=10)
     fig.text(.075, .109, "Early wins and early losses leave later groups, so win percentages can rise or fall. Small late groups are uncertain.", color=MUTED, fontsize=10)
     fig.text(.075, .072, "Each attempt counts once per pass threshold. Recycling itself is not shown to cause better or worse outcomes.", color=MUTED, fontsize=10)
-    fig.text(.075, .035, "Frozen full-information players · unlimited recycles · 1,000-move budget · one attempt per deal", color=MUTED, fontsize=10)
+    fig.text(.075, .035, f"Frozen full-information players · unlimited recycles · returns {status} · 1,000-move budget · one attempt per deal", color=MUTED, fontsize=10)
     sample = study.get("source_split", "original")
     description = f"Empirical eventual-win rates by unlimited stock passes begun; {sample} sample. Source JSON SHA-256: " + digest
     save_figure(fig, output_directory / ("rollback-unlimited-cycle-progress" if rollback else "unlimited-cycle-progress"), description)

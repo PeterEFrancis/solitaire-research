@@ -23,7 +23,7 @@ SECTIONS = ROOT / "original/guide-sections"
 sys.path.insert(0, str(ROOT / "original"))
 from solitaire.player import PARAMETER_NAMES  # noqa: E402
 from progress_guide import progress_section  # noqa: E402
-from rollback_guide import ROLLBACK_PROFILES, rollback_section  # noqa: E402
+from rollback_guide import ROLLBACK_PROFILES  # noqa: E402
 
 START = "<!-- BEGIN GENERATED VARIANT STUDY -->"
 END = "<!-- END GENERATED VARIANT STUDY -->"
@@ -638,20 +638,6 @@ def document(report):
     return TITLE + "\n\n" + START + "\n\n" + report + "\n\n" + END + "\n"
 
 
-def include_foundation_returns(report, records, large, milestones, prefix):
-    """Add the four complete new studies without rewriting the old outcomes."""
-    addition = rollback_section(records, large, milestones, table, SIMPLE, prefix=prefix)
-    marker = "\n\n## Published winnability results"
-    require(marker in report, "Missing insertion point for the foundation-return extension")
-    report = report.replace(marker, "\n\n" + addition + marker, 1)
-    report = report.replace("## The five games", "## The original five games", 1)
-    report = report.replace("All versions use 52 cards", "The original five versions use 52 cards", 1)
-    introduction = ("Four additional versions allow returning foundation cards to the tableau; their independently trained "
-                    "players, scorecards, and full analyses appear in [foundation returns](#foundation-returns). "
-                    "Together these make nine rule variants.\n\n")
-    return introduction + report
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", default="variant-study", help="Result filename prefix")
@@ -690,7 +676,10 @@ def main():
             new_milestones = json.loads(milestone_path.read_text(encoding="utf-8"))
             require(new_milestones == reconstruct_milestones(results_dir=milestone_path.parent, study=new_large),
                     "Foundation-return milestones differ from retained outcomes")
-            report = include_foundation_returns(report, new_records, new_large, new_milestones, rollback_prefix)
+            from nine_game_guide import unified_report
+            old_milestones = json.loads((RESULTS / "large-sample-milestones.json").read_text())
+            report = unified_report(report, records, new_records, large, new_large,
+                                    old_milestones, new_milestones, g=sys.modules[__name__])
         output = document(report)
     except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
         parser.exit(1, f"Cannot generate report: {error}\n")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot observed progress and eventual wins for all five frozen policies.
+"""Plot observed progress and eventual wins for frozen solitaire policies.
 
 Reads large-sample-study.json by default; archived progress reports can be
 selected with --report. Writes one two-panel PNG/SVG per variant without
@@ -28,7 +28,7 @@ DEFAULT_LABELS.update({profile: DEFAULT_LABELS[profile.removesuffix("_rollback")
 PAPER, INK, MUTED = "#faf9f5", "#1f3028", "#637067"
 GREEN, BLUE, GRID = "#244f3e", "#426f86", "#d8ddd4"
 LABELS = {
-    "foundation": ("Foundation cards", "Foundation cards reached", GREEN),
+    "foundation": ("Maximum foundation cards", "Maximum foundation cards reached", GREEN),
     "observed": ("Cards revealed to a player", "Distinct cards observed", BLUE),
 }
 
@@ -91,6 +91,13 @@ def variant_label(profile, report):
     return report.get("label", DEFAULT_LABELS[profile])
 
 
+def empirical_variant_label(profile, report):
+    """Use equal rule labels without changing archived frozen-fit labels."""
+    base = profile.removesuffix("_rollback")
+    status = "on" if report["config"].get("allow_foundation_to_tableau", False) else "off"
+    return DEFAULT_LABELS[base] + f" / returns {status}"
+
+
 def policy_label(profile):
     return "frozen payout policy" if profile == "vegas" else "frozen win-focused policy"
 
@@ -101,7 +108,8 @@ def rules_label(report):
     recycles = config["max_recycles"]
     passes = "unlimited passes" if recycles is None else f"{recycles + 1} stock pass" + ("es" if recycles else "")
     transfers = "partial-run transfers allowed" if config["allow_tableau_stack_splitting"] else "whole-run transfers"
-    returns = " · foundation returns allowed" if config.get("allow_foundation_to_tableau", False) else ""
+    status = "on" if config.get("allow_foundation_to_tableau", False) else "off"
+    returns = f" · returns {status}"
     return f"{draw} · {passes} · {transfers}" + returns
 
 
@@ -114,12 +122,10 @@ def plot_style():
     })
 
 
-def draw_curve(ax, rows, kind, peak=False):
+def draw_curve(ax, rows, kind):
     from matplotlib.ticker import PercentFormatter
 
     title, xlabel, color = LABELS[kind]
-    if kind == "foundation" and peak:
-        title, xlabel = "Maximum foundation cards", "Maximum foundation cards reached"
     x = [row["threshold"] for row in rows]
     y = [row["win_probability"] for row in rows]
     low = [row["wilson_95_ci"][0] for row in rows]
@@ -175,7 +181,7 @@ def plot(report_path, output_directory, split="primary"):
     for profile in (name for name in PROFILES + ROLLBACK_PROFILES if name in study["variants"]):
         report = study["variants"][profile]
         fig = plt.figure(figsize=(13.2, 7.6), facecolor=PAPER)
-        fig.text(.075, .945, f"{variant_label(profile, report)}: progress and winning", fontsize=21, weight="bold")
+        fig.text(.075, .945, f"{empirical_variant_label(profile, report)}: progress and winning", fontsize=21, weight="bold")
         fig.text(.075, .902, "Chance of eventual victory among attempts reaching at least the count shown", color=MUTED, fontsize=11)
         fig.text(.075, .864, (
             f"{report['sample_size']:,} held-out attempts · {policy_label(profile)} · "
@@ -183,8 +189,7 @@ def plot(report_path, output_directory, split="primary"):
         ), color=MUTED, fontsize=10)
         for left, kind in ((.075, "foundation"), (.57, "observed")):
             ax = fig.add_axes((left, .30, .385, .48))
-            draw_curve(ax, report["curves"][kind]["rows"], kind,
-                       peak=report["config"].get("allow_foundation_to_tableau", False))
+            draw_curve(ax, report["curves"][kind]["rows"], kind)
             if kind == "observed":
                 ax.set_ylabel("")
             fig.text(left, .188, endpoint_note(report, kind), color=LABELS[kind][2], fontsize=9.5, weight="bold")
