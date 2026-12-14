@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-14T01:17:17.431370+00:00",
+  "status": "Portable test-isolation fix passes focused macOS verification; native Linux confirmation is delegated to the next GitHub Ubuntu CI run.",
+  "failed_ci": {
+    "run_id": 48862435388,
+    "job_id": 150256683612,
+    "job_url": "https://github.com/PeterEFrancis/solitaire-research/actions/runs/48862435388/job/150256683612",
+    "python": "3.11.18",
+    "reported_initial_worker_peak_mib": 274.8,
+    "guard_mib": 256,
+    "failure_stage": "First reference count, before the small-shape comparison workload."
+  },
+  "diagnosis": "Linux getrusage resource accounting survives exec. A direct fork/exec worker can retain the memory-heavy suite image as a pre-exec peak; replacing its address space is insufficient to reset that high-water accounting.",
+  "fix": "The test execs a stdlib-only python -S launcher, which starts the normal counting worker from its small resident image. The worker imports and executes unchanged verify_small. Inner110-second timeout precedes outer120-second timeout.",
+  "scope": "Test/process isolation only. No production counter algorithm, default memory/state limits, policy weights, scientific data, or historical provenance record changed.",
+  "test_source": {
+    "file": "original/brute_force/test_foundation_reference.py",
+    "sha256": "5c905b08f3704a50f1fb09770cfebd79a7771665002f522bb6fdf8d28b597008"
+  },
+  "prior_one_level_test_archive": {
+    "file": "original/brute_force/legacy_sources/foundation_reference_test_20261211.py",
+    "sha256": "c81f218e94b22187d6741b0cf69cd8e6acec5633356548d68d2e651d411ab56f",
+    "preserved_byte_for_byte": true
+  },
+  "unchanged_scientific_source_sha256": {
+    "original/brute_force/foundation_reference.py": "160177fc3218575e35b13c40ba71c60b56f70e473062edf4a62db94813f73679",
+    "original/brute_force/foundation_counting.py": "58f4852219c96bc2af6c88c297921ff011bb62b21a3e40fe67af54aa853885d6"
+  },
+  "unchanged_limits": {
+    "positive_counter_default_memory_mib": 512,
+    "verify_small_memory_mib": 256,
+    "verify_small_state_cap": 200000
+  },
+  "resident_parent_regression": {
+    "direct_guard_rejected": true,
+    "parent_peak_rss_bytes": 335695872,
+    "resident_allocation_bytes": 314572800,
+    "worker": {
+      "comparisons": 420,
+      "destination_symmetry_modes": 2,
+      "maximum_size": 6,
+      "published_terms": [
+        2,
+        16,
+        128,
+        1156,
+        10952,
+        107584
+      ],
+      "state_guard_verified": true,
+      "worker_peak_rss_bytes": 18817024
+    }
+  },
+  "focused_validation": {
+    "platform": "macOS-15.4-x86_64-i386-64bit-Mach-O",
+    "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+    "reference_test_file_tests": 4,
+    "related_reference_counting_history_tests": 20,
+    "all_passed": true,
+    "linux_runtime_available_locally": false,
+    "linux_ci_confirmation_pending": true,
+    "full_research_suite_rerun_locally": false
+  },
+  "reference_urls": [
+    "https://man7.org/linux/man-pages/man2/getrusage.2.html",
+    "https://man7.org/linux/man-pages/man2/fork.2.html",
+    "https://github.com/torvalds/linux/blob/v6.8/kernel/fork.c#L1573-L1592",
+    "https://github.com/torvalds/linux/blob/v6.8/kernel/fork.c#L1742-L1751",
+    "https://github.com/torvalds/linux/blob/v6.8/fs/exec.c#L938-L992"
+  ],
+  "evidence_files": {
+    "focused-tests.log": {
+      "file": "foundation-reference-ci-isolation-20261213/focused-tests.log",
+      "bytes": 842,
+      "sha256": "a1fb1808a67e867d02ecd74446257c5f470304d691e550c788224ec9c2c15d4b"
+    },
+    "github-failure-excerpt.log": {
+      "file": "foundation-reference-ci-isolation-20261213/github-failure-excerpt.log",
+      "bytes": 2155,
+      "sha256": "ce275da6056babfc1ad29a9f691a871df1967c782f98854af53416d7ddf77217"
+    },
+    "memory-probe.json": {
+      "file": "foundation-reference-ci-isolation-20261213/memory-probe.json",
+      "bytes": 311,
+      "sha256": "1daf5d72e62ddff9599a053a688cddce02ddea632e3256ea89d5216aa47cfa3c"
+    },
+    "related-tests.log": {
+      "file": "foundation-reference-ci-isolation-20261213/related-tests.log",
+      "bytes": 3657,
+      "sha256": "3182db6f2ffbea97fb3a54b27c0363a759825aff394e10a60d8cc538c66ffc2e"
+    }
+  },
+  "ordinary_git_index_absent_and_preserved": true,
+  "publication_note": "The three retained *.log evidence files are ignored by the global rule and need exact-path inclusion when publishing; no broad ignored-file addition is needed."
+}

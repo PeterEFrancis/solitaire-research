@@ -1,0 +1,22 @@
+2026-12-11T19:52:05.1764633Z ======================================================================
+2026-12-11T19:52:05.1766225Z FAIL: test_both_independent_recursions_agree_on_all_small_shapes (brute_force.test_foundation_reference.FoundationReferenceTests.test_both_independent_recursions_agree_on_all_small_shapes)
+2026-12-11T19:52:05.1767327Z ----------------------------------------------------------------------
+2026-12-11T19:52:05.1767790Z Traceback (most recent call last):
+2026-12-11T19:52:05.1775131Z   File "/home/runner/work/solitaire-research/solitaire-research/original/brute_force/test_foundation_reference.py", line 28, in test_both_independent_recursions_agree_on_all_small_shapes
+2026-12-11T19:52:05.1776141Z     self.assertEqual(completed.returncode, 0, completed.stderr)
+2026-12-11T19:52:05.1776616Z AssertionError: 1 != 0 : Traceback (most recent call last):
+2026-12-11T19:52:05.1777033Z   File "<string>", line 1, in <module>
+2026-12-11T19:52:05.1777734Z   File "/home/runner/work/solitaire-research/solitaire-research/original/brute_force/foundation_reference.py", line 219, in verify_small
+2026-12-11T19:52:05.1778449Z     observed = counter.count(source, destination)
+2026-12-11T19:52:05.1778771Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T19:52:05.1798910Z   File "/home/runner/work/solitaire-research/solitaire-research/original/brute_force/foundation_reference.py", line 130, in count
+2026-12-11T19:52:05.1799629Z     self._check_limits(force=True)
+2026-12-11T19:52:05.1800607Z   File "/home/runner/work/solitaire-research/solitaire-research/original/brute_force/foundation_reference.py", line 109, in _check_limits
+2026-12-11T19:52:05.1801288Z     raise ReferenceLimitExceeded(
+2026-12-11T19:52:05.1802052Z brute_force.foundation_reference.ReferenceLimitExceeded: process memory guard reached: 274.8 MiB
+2026-12-11T19:52:05.1802482Z 
+2026-12-11T19:52:05.1802489Z 
+2026-12-11T19:52:05.1802650Z ----------------------------------------------------------------------
+2026-12-11T19:52:05.1802999Z Ran 266 tests in 49.697s
+2026-12-11T19:52:05.1803152Z 
+2026-12-11T19:52:05.1803264Z FAILED (failures=1, skipped=1)

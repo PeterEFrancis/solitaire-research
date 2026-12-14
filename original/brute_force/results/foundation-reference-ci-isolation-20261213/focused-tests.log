@@ -1,0 +1,9 @@
+test_both_independent_recursions_agree_on_all_small_shapes (brute_force.test_foundation_reference.FoundationReferenceTests.test_both_independent_recursions_agree_on_all_small_shapes) ... ok
+test_destination_relabeling_retains_counted_assignments (brute_force.test_foundation_reference.FoundationReferenceTests.test_destination_relabeling_retains_counted_assignments) ... ok
+test_limited_reference_does_not_return_an_incomplete_count (brute_force.test_foundation_reference.FoundationReferenceTests.test_limited_reference_does_not_return_an_incomplete_count) ... ok
+test_small_reference_check_isolates_a_resident_parent (brute_force.test_foundation_reference.FoundationReferenceTests.test_small_reference_check_isolates_a_resident_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.176s
+
+OK
